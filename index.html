@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#090d16">
     <title>Save Lira — USD/TRY Canlı Kur Oyunu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -474,8 +475,6 @@
             font-size: 0.88rem;
             font-weight: 700;
             outline: none;
-            user-select: text;
-            -webkit-user-select: text;
         }
 
         .trader-input:focus {
@@ -1042,7 +1041,7 @@
         <div class="hud-stats">
             <div class="stat-box">
                 <span class="stat-label">ANAHTAR</span>
-                <span id="keysDisplay" class="stat-val" style="color: var(--gold-accent);">🔑 0</span>
+                <span id="keysDisplay" class="stat-val" style="color: var(--gold-accent);">🔑 1</span>
             </div>
             <div class="stat-box">
                 <span class="stat-label">KASA</span>
@@ -1208,14 +1207,14 @@
                 </div>
                 <h2 class="card-title" style="font-size: 1.35rem;">MARKET</h2>
                 <p class="card-subtitle">
-                    Kasa: <strong id="marketPortfolioVal" style="color: var(--cyan-accent);">₺0</strong> • Anahtar: <strong id="marketKeysVal" style="color: var(--gold-accent);">🔑 0</strong>
+                    Kasa: <strong id="marketPortfolioVal" style="color: var(--cyan-accent);">₺0</strong> • Anahtar: <strong id="marketKeysVal" style="color: var(--gold-accent);">🔑 1</strong>
                 </p>
 
                 <div class="market-tabs" id="marketTabs">
                     <button type="button" class="market-tab-btn active" data-tab="skins">Skin</button>
                     <button type="button" class="market-tab-btn" data-tab="trails">50 Trail</button>
-                    <button type="button" class="market-tab-btn" data-tab="hats">Şapka</button>
-                    <button type="button" class="market-tab-btn" data-tab="pets">Pet</button>
+                    <button type="button" class="market-tab-btn" data-tab="hats">40 Şapka</button>
+                    <button type="button" class="market-tab-btn" data-tab="pets">40 Pet</button>
                     <button type="button" class="market-tab-btn" data-tab="case">📦 Kasa</button>
                 </div>
 
@@ -1230,28 +1229,28 @@
                     <div class="case-tier-strip" id="caseTierStrip">
                         <button type="button" class="case-tier-btn active" data-case-tier="standard">
                             <span>📦 Standart</span>
-                            <span style="opacity:0.75;">₺28.000</span>
+                            <span style="opacity:0.75;">₺185.000</span>
                         </button>
                         <button type="button" class="case-tier-btn" data-case-tier="vip">
                             <span>👑 VIP Kasa</span>
-                            <span style="opacity:0.75;">₺65.000</span>
+                            <span style="opacity:0.75;">₺420.000</span>
                         </button>
                         <button type="button" class="case-tier-btn" data-case-tier="quantum">
                             <span>⚛️ Kuantum</span>
-                            <span style="opacity:0.75;">₺120.000</span>
+                            <span style="opacity:0.75;">₺780.000</span>
                         </button>
                     </div>
                     <div class="case-reel-viewport">
                         <div class="case-reel-pointer"></div>
                         <div id="caseReelTrack" class="case-reel-track"></div>
                     </div>
-                    <div id="caseResultBanner" class="case-result-banner">Anahtar ile aç veya seçili kasayı nakitle aç.</div>
+                    <div id="caseResultBanner" class="case-result-banner">Anahtar ile ücretsiz aç veya seçili kasayı nakitle aç.</div>
                     <div class="case-actions-grid">
-                        <button id="openCaseKeyBtn" class="primary-btn" type="button" style="padding:9px 6px; font-size:0.74rem;">🔑 Anahtarla Aç (0 🔑)</button>
+                        <button id="openCaseKeyBtn" class="primary-btn" type="button" style="padding:9px 6px; font-size:0.74rem;">🔑 Anahtarla Aç (1 🔑)</button>
                         <button id="buyAndOpenCaseBtn" class="secondary-btn" type="button" style="padding:9px 6px; font-size:0.74rem; border-color: var(--gold-accent); color: var(--gold-accent);">📦 Kasa Al &amp; Aç</button>
                     </div>
                     <div class="action-row">
-                        <button id="buySingleKeyBtn" class="secondary-btn" type="button" style="padding:8px 6px; font-size:0.74rem;">+1 Anahtar Al (₺16.500)</button>
+                        <button id="buySingleKeyBtn" class="secondary-btn" type="button" style="padding:8px 6px; font-size:0.74rem;">+1 Anahtar Al (₺110.000)</button>
                         <button id="casePoolInfoBtn" class="secondary-btn" type="button" style="padding:8px 6px; font-size:0.74rem;">🎁 Kasa İçeriğini Gör</button>
                     </div>
                 </div>
@@ -1265,6 +1264,116 @@
 
     <script>
         (function () {
+            // PWA Manifest & Offline Destekli Service Worker Kurulumu
+            (function setupPWA() {
+                try {
+                    const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#090d16"/><circle cx="96" cy="96" r="64" fill="#f59e0b" stroke="#00e676" stroke-width="8"/><text x="96" y="122" font-size="76" font-family="monospace" font-weight="800" fill="#090d16" text-anchor="middle">₺</text></svg>`;
+                    const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+                    const manifestObj = {
+                        name: 'Save Lira — USD/TRY Canlı Kur Oyunu',
+                        short_name: 'Save Lira ₺',
+                        start_url: './',
+                        scope: './',
+                        display: 'standalone',
+                        background_color: '#090d16',
+                        theme_color: '#090d16',
+                        icons: [
+                            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                        ]
+                    };
+                    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                    const manifestLink = document.createElement('link');
+                    manifestLink.rel = 'manifest';
+                    manifestLink.href = URL.createObjectURL(manifestBlob);
+                    document.head.appendChild(manifestLink);
+
+                    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+                        const docHtmlSnapshot = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                        const swCode = `
+                            const CACHE_NAME = 'save-lira-pwa-offline-v3';
+                            const PRECACHE_URLS = ['./', './index.html'];
+                            const FALLBACK_HTML = ${JSON.stringify(docHtmlSnapshot)};
+
+                            self.addEventListener('install', (event) => {
+                                event.waitUntil(
+                                    caches.open(CACHE_NAME).then(async (cache) => {
+                                        for (const url of PRECACHE_URLS) {
+                                            try {
+                                                const resp = await fetch(url, { cache: 'reload' });
+                                                if (resp && resp.ok) {
+                                                    await cache.put(url, resp);
+                                                }
+                                            } catch (err) {}
+                                        }
+                                        try {
+                                            await cache.put(
+                                                new Request('./__offline_app__'),
+                                                new Response(FALLBACK_HTML, {
+                                                    headers: { 'Content-Type': 'text/html; charset=utf-8' }
+                                                })
+                                            );
+                                        } catch (err) {}
+                                    })
+                                );
+                                self.skipWaiting();
+                            });
+
+                            self.addEventListener('activate', (event) => {
+                                event.waitUntil(
+                                    caches.keys().then((keys) =>
+                                        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+                                    ).then(() => self.clients.claim())
+                                );
+                            });
+
+                            self.addEventListener('fetch', (event) => {
+                                if (event.request.method !== 'GET') return;
+                                const reqUrl = new URL(event.request.url);
+                                if (reqUrl.origin !== self.location.origin) return;
+
+                                if (event.request.mode === 'navigate') {
+                                    event.respondWith(
+                                        fetch(event.request)
+                                            .then((networkResp) => {
+                                                if (networkResp && networkResp.ok) {
+                                                    const copy = networkResp.clone();
+                                                    caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)).catch(() => {});
+                                                }
+                                                return networkResp;
+                                            })
+                                            .catch(async () => {
+                                                const cachedNav = await caches.match(event.request);
+                                                if (cachedNav) return cachedNav;
+                                                const cachedRoot = await caches.match('./') || await caches.match('./index.html');
+                                                if (cachedRoot) return cachedRoot;
+                                                return caches.match('./__offline_app__');
+                                            })
+                                    );
+                                    return;
+                                }
+
+                                event.respondWith(
+                                    caches.match(event.request).then((cachedResp) => {
+                                        const networkFetch = fetch(event.request)
+                                            .then((networkResp) => {
+                                                if (networkResp && networkResp.ok) {
+                                                    const copy = networkResp.clone();
+                                                    caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)).catch(() => {});
+                                                }
+                                                return networkResp;
+                                            })
+                                            .catch(() => cachedResp);
+                                        return cachedResp || networkFetch;
+                                    })
+                                );
+                            });
+                        `;
+                        navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }))).catch(() => {});
+                    }
+                } catch (e) {}
+            })();
+
             const chartContainer = document.getElementById('chartContainer');
             const canvas = document.getElementById('gameCanvas');
             const ctx = canvas.getContext('2d');
@@ -1367,16 +1476,9 @@
                     axisBorder: 'rgba(148, 163, 184, 0.16)',
                     axisText: '#94a3b8',
                     green: '#00e676',
-                    greenFill: 'rgba(0, 230, 118, 0.12)',
-                    greenPulse: 'rgba(0, 230, 118, 0.22)',
                     red: '#ff3b5c',
-                    redFill: 'rgba(255, 59, 92, 0.12)',
-                    redPulse: 'rgba(255, 59, 92, 0.22)',
                     candleGreen: 'rgba(0, 230, 118, 0.12)',
                     candleRed: 'rgba(255, 59, 92, 0.12)',
-                    barBgTop: '#1e293b',
-                    barBgBottom: '#0f172a',
-                    barBorder: 'rgba(255, 59, 92, 0.65)',
                     barText: '#f8fafc',
                     coinGradStart: '#fde68a',
                     coinGradEnd: '#d97706',
@@ -1389,16 +1491,9 @@
                     axisBorder: 'rgba(15, 23, 42, 0.12)',
                     axisText: '#475569',
                     green: '#059669',
-                    greenFill: 'rgba(5, 150, 105, 0.11)',
-                    greenPulse: 'rgba(5, 150, 105, 0.18)',
                     red: '#e11d48',
-                    redFill: 'rgba(225, 29, 72, 0.11)',
-                    redPulse: 'rgba(225, 29, 72, 0.18)',
                     candleGreen: 'rgba(5, 150, 105, 0.10)',
                     candleRed: 'rgba(225, 29, 72, 0.10)',
-                    barBgTop: '#ffffff',
-                    barBgBottom: '#e2e8f0',
-                    barBorder: 'rgba(225, 29, 72, 0.6)',
                     barText: '#0f172a',
                     coinGradStart: '#fef08a',
                     coinGradEnd: '#d97706',
@@ -1410,61 +1505,53 @@
 
             // 30 Market Skini + 20 Sadece Kasadan Çıkan Özel Skin = 50 Skin
             const LIRA_SKINS = [
-                { id: 'classic', name: 'Klasik Lira', icon: '🪙', price: 0, caseOnly: false, tier: 1, ring: '#f59e0b', coinStart: null, coinEnd: null, symbol: null, badge: 'Standart Döküm', aura: null, orbitShape: 'none', fxMode: 'none' },
-                { id: 'bull_king', name: 'Boğa Kralı', icon: '🐂', price: 16500, caseOnly: false, tier: 1, ring: '#10b981', coinStart: '#064e3b', coinEnd: '#022c22', symbol: '#6ee7b7', badge: 'Boğa Boynuz + Yükseliş Dalga FX', aura: 'rgba(16, 185, 129, 0.25)', orbitShape: 'triangle', fxMode: 'pulse_ring' },
-                { id: 'gold_reserve', name: 'Altın Rezerv', icon: '🏆', price: 24000, caseOnly: false, tier: 1, ring: '#fbbf24', coinStart: '#fef08a', coinEnd: '#d97706', symbol: '#451a03', badge: '24 Ayar + Parıltı Kıvılcım FX', aura: 'rgba(251, 191, 36, 0.28)', orbitShape: 'diamond', fxMode: 'sparkle_crown' },
-                { id: 'cyber_swap', name: 'Siber Swap', icon: '💠', price: 32000, caseOnly: false, tier: 1, ring: '#00f0ff', coinStart: '#0f172a', coinEnd: '#1e1b4b', symbol: '#67e8f9', badge: 'Neon Devre + Tarama Çemberi FX', aura: 'rgba(0, 240, 255, 0.25)', orbitShape: 'square', fxMode: 'cyber_scan' },
-                { id: 'bosphorus_bull', name: 'Boğaz Boğası', icon: '🌊', price: 42000, caseOnly: false, tier: 2, ring: '#38bdf8', coinStart: '#0c4a6e', coinEnd: '#082f49', symbol: '#bae6fd', badge: 'Boğaz Dalga + Su Halkası FX', aura: 'rgba(56, 189, 248, 0.24)', orbitShape: 'diamond', fxMode: 'ripple_wave' },
-                { id: 'crypto_cobra', name: 'Kripto Kobra', icon: '🐍', price: 54000, caseOnly: false, tier: 2, ring: '#a855f7', coinStart: '#2e1065', coinEnd: '#090d16', symbol: '#e9d5ff', badge: 'Altıgen Kobra + Mor Aura FX', aura: 'rgba(168, 85, 247, 0.26)', orbitShape: 'hexagon', fxMode: 'hex_shield' },
-                { id: 'central_vault', name: 'Merkez Kasası', icon: '🏦', price: 68000, caseOnly: false, tier: 2, ring: '#eab308', coinStart: '#1e293b', coinEnd: '#090d16', symbol: '#fde047', badge: 'Kasa Mühür + Altın Dişli FX', aura: 'rgba(234, 179, 8, 0.25)', orbitShape: 'square', fxMode: 'gear_ticks' },
-                { id: 'neon_leverage', name: 'Neon Kaldıraç', icon: '⚡', price: 85000, caseOnly: false, tier: 2, ring: '#f43f5e', coinStart: '#3b0764', coinEnd: '#17072b', symbol: '#fda4af', badge: '10x Lazer + Elektrik Arkı FX', aura: 'rgba(244, 63, 94, 0.26)', orbitShape: 'star', fxMode: 'volt_arcs' },
-                { id: 'emerald_futures', name: 'Zümrüt Vade', icon: '❇️', price: 105000, caseOnly: false, tier: 2, ring: '#34d399', coinStart: '#065f46', coinEnd: '#022c22', symbol: '#d1fae5', badge: 'Zümrüt Prizma + Kristal Halka FX', aura: 'rgba(52, 211, 153, 0.28)', orbitShape: 'hexagon', fxMode: 'pulse_ring' },
-                { id: 'diamond_liquidity', name: 'Elmas Likidite', icon: '💎', price: 135000, caseOnly: false, tier: 3, ring: '#e0f2fe', coinStart: '#f8fafc', coinEnd: '#94a3b8', symbol: '#0f172a', badge: 'Saf Elmas + Prizma Işınları FX', aura: 'rgba(224, 242, 254, 0.34)', orbitShape: 'star', fxMode: 'prism_rays' },
-                { id: 'samurai_yen', name: 'Samuray Arbitraj', icon: '⚔️', price: 155000, caseOnly: false, tier: 3, ring: '#ef4444', coinStart: '#450a0a', coinEnd: '#090d16', symbol: '#fca5a5', badge: 'Çift Katana + Kesik İzleri FX', aura: 'rgba(239, 68, 68, 0.28)', orbitShape: 'cross', fxMode: 'slash_ring' },
-                { id: 'astro_lira', name: 'Kozmik Yörünge', icon: '🪐', price: 178000, caseOnly: false, tier: 3, ring: '#818cf8', coinStart: '#1e1b4b', coinEnd: '#090d16', symbol: '#c7d2fe', badge: 'Satürn Çift Halka + Yıldız FX', aura: 'rgba(129, 140, 248, 0.30)', orbitShape: 'dual', fxMode: 'orbit_ring' },
-                { id: 'magma_core', name: 'Magma Çekirdek', icon: '🌋', price: 202000, caseOnly: false, tier: 3, ring: '#f97316', coinStart: '#7c2d12', coinEnd: '#1c1917', symbol: '#fdba74', badge: 'Lav Püsküren + Kor Halesi FX', aura: 'rgba(249, 115, 22, 0.32)', orbitShape: 'triangle', fxMode: 'ember_halo' },
-                { id: 'arctic_matrix', name: 'Buzul Matrisi', icon: '❄️', price: 228000, caseOnly: false, tier: 3, ring: '#67e8f9', coinStart: '#164e63', coinEnd: '#083344', symbol: '#ecfeff', badge: 'Kristal Kar + Buz Prizması FX', aura: 'rgba(103, 232, 249, 0.30)', orbitShape: 'cross', fxMode: 'frost_crystal' },
-                { id: 'pharaoh_gold', name: 'Firavun Hazinesi', icon: '🏺', price: 256000, caseOnly: false, tier: 3, ring: '#eab308', coinStart: '#713f12', coinEnd: '#1c1917', symbol: '#fef08a', badge: 'Piramit Elmas + Güneş Işını FX', aura: 'rgba(234, 179, 8, 0.32)', orbitShape: 'diamond', fxMode: 'prism_rays' },
-                { id: 'matrix_hacker', name: 'Kuantum Kod', icon: '👾', price: 285000, caseOnly: false, tier: 4, ring: '#22c55e', coinStart: '#052e16', coinEnd: '#020617', symbol: '#86efac', badge: 'Yeşil Kod + Siber Tarama FX', aura: 'rgba(34, 197, 94, 0.30)', orbitShape: 'square', fxMode: 'cyber_scan' },
-                { id: 'crimson_wolf', name: 'Kızıl Kurt Fonu', icon: '🐺', price: 318000, caseOnly: false, tier: 4, ring: '#e11d48', coinStart: '#4c0519', coinEnd: '#090d16', symbol: '#fecdd3', badge: 'Avcı Yıldız + Pençe Halkası FX', aura: 'rgba(225, 29, 72, 0.30)', orbitShape: 'star', fxMode: 'slash_ring' },
-                { id: 'steampunk_gear', name: 'Buharlı Çark', icon: '⚙️', price: 352000, caseOnly: false, tier: 4, ring: '#d97706', coinStart: '#451a03', coinEnd: '#1c1917', symbol: '#fde68a', badge: 'Mekanik Dişli + Buhar Nabzı FX', aura: 'rgba(217, 119, 6, 0.28)', orbitShape: 'hexagon', fxMode: 'gear_ticks' },
-                { id: 'eclipse_phantom', name: 'Tutulma Gölgesi', icon: '🌑', price: 390000, caseOnly: false, tier: 4, ring: '#c084fc', coinStart: '#090d16', coinEnd: '#2e1065', symbol: '#e9d5ff', badge: 'Çift Ay + Korona Tutulması FX', aura: 'rgba(192, 132, 252, 0.32)', orbitShape: 'dual', fxMode: 'eclipse_corona' },
-                { id: 'solar_emperor', name: 'Güneş İmparatoru', icon: '🌞', price: 435000, caseOnly: false, tier: 4, ring: '#fde047', coinStart: '#ca8a04', coinEnd: '#713f12', symbol: '#ffffff', badge: 'Süpernova Işın + Alev Tacı FX', aura: 'rgba(253, 224, 71, 0.38)', orbitShape: 'star', fxMode: 'prism_rays' },
-                { id: 'dragon_jade', name: 'Yeşim Ejderi', icon: '🐉', price: 485000, caseOnly: false, tier: 4, ring: '#14b8a6', coinStart: '#042f2e', coinEnd: '#090d16', symbol: '#5eead4', badge: 'Yeşim Halka + Dalga Nabzı FX', aura: 'rgba(20, 184, 166, 0.34)', orbitShape: 'diamond', fxMode: 'ripple_wave' },
-                { id: 'plasma_viper', name: 'Plazma Engerek', icon: '🧪', price: 540000, caseOnly: false, tier: 4, ring: '#a3e635', coinStart: '#1a2e05', coinEnd: '#090d16', symbol: '#ecfccb', badge: 'Asit Plazma + Voltaj Arkı FX', aura: 'rgba(163, 230, 53, 0.34)', orbitShape: 'triangle', fxMode: 'volt_arcs' },
-                { id: 'celestial_owl', name: 'Gece Baykuşu Fonu', icon: '🦉', price: 600000, caseOnly: false, tier: 4, ring: '#60a5fa', coinStart: '#172554', coinEnd: '#090d16', symbol: '#bfdbfe', badge: 'Gece Seansı + Yörünge Halka FX', aura: 'rgba(96, 165, 250, 0.34)', orbitShape: 'dual', fxMode: 'orbit_ring' },
-                { id: 'ruby_bullion', name: 'Yakut Külçe', icon: '♦️', price: 670000, caseOnly: false, tier: 5, ring: '#fb7185', coinStart: '#4c0519', coinEnd: '#1f0711', symbol: '#ffe4e6', badge: 'Yakut Prizma + Işın Demeti FX', aura: 'rgba(251, 113, 133, 0.36)', orbitShape: 'diamond', fxMode: 'prism_rays' },
-                { id: 'thunder_god', name: 'Yıldırım Lordu', icon: '⛈️', price: 750000, caseOnly: false, tier: 5, ring: '#fde047', coinStart: '#1e293b', coinEnd: '#090d16', symbol: '#fef9c3', badge: 'Fırtına Arkı + Yıldız Halesi FX', aura: 'rgba(253, 224, 71, 0.36)', orbitShape: 'star', fxMode: 'volt_arcs' },
-                { id: 'mirage_djinn', name: 'Serap Cini', icon: '🧞', price: 840000, caseOnly: false, tier: 5, ring: '#2dd4bf', coinStart: '#134e4a', coinEnd: '#042f2e', symbol: '#ccfbf1', badge: 'Serap Dalga + Tarama Çemberi FX', aura: 'rgba(45, 212, 191, 0.36)', orbitShape: 'hexagon', fxMode: 'cyber_scan' },
-                { id: 'titan_golem', name: 'Kaya Titanı', icon: '🗿', price: 940000, caseOnly: false, tier: 5, ring: '#a8a29e', coinStart: '#292524', coinEnd: '#0c0a09', symbol: '#e7e5e4', badge: 'Taş Dişli + Sismik Halka FX', aura: 'rgba(168, 162, 158, 0.36)', orbitShape: 'square', fxMode: 'gear_ticks' },
-                { id: 'hyper_comet', name: 'Kuyruklu Kasa', icon: '☄️', price: 1050000, caseOnly: false, tier: 5, ring: '#fb923c', coinStart: '#431407', coinEnd: '#090d16', symbol: '#ffedd5', badge: 'Kuyruklu Kor + Işık Tacı FX', aura: 'rgba(251, 146, 60, 0.38)', orbitShape: 'star', fxMode: 'ember_halo' },
-                { id: 'frost_queen', name: 'Buz Kristali', icon: '🧊', price: 1200000, caseOnly: false, tier: 5, ring: '#7dd3fc', coinStart: '#0c4a6e', coinEnd: '#082f49', symbol: '#e0f2fe', badge: 'Buzul Prizma + Kristal Halka FX', aura: 'rgba(125, 211, 252, 0.38)', orbitShape: 'diamond', fxMode: 'frost_crystal' },
-                { id: 'omega_lira', name: 'Omega Likidite', icon: '🔱', price: 1400000, caseOnly: false, tier: 5, ring: '#00f0ff', coinStart: '#1e1b4b', coinEnd: '#090d16', symbol: '#fef08a', badge: 'Omega Çift Halka + Hiper FX', aura: 'rgba(0, 240, 255, 0.42)', orbitShape: 'dual', fxMode: 'orbit_ring' },
+                { id: 'classic', name: 'Klasik Lira', icon: '🪙', price: 0, caseOnly: false, tier: 1, ring: '#f59e0b', coinStart: null, coinEnd: null, symbol: null, badge: 'Standart Döküm', aura: null },
+                { id: 'bull_king', name: 'Boğa Kralı', icon: '🐂', price: 24000, caseOnly: false, tier: 1, ring: '#10b981', coinStart: '#064e3b', coinEnd: '#022c22', symbol: '#6ee7b7', badge: 'Boğa Boynuz + Yükseliş Dalga FX', aura: 'rgba(16, 185, 129, 0.25)' },
+                { id: 'gold_reserve', name: 'Altın Rezerv', icon: '🏆', price: 36000, caseOnly: false, tier: 1, ring: '#fbbf24', coinStart: '#fef08a', coinEnd: '#d97706', symbol: '#451a03', badge: '24 Ayar + Parıltı Kıvılcım FX', aura: 'rgba(251, 191, 36, 0.28)' },
+                { id: 'cyber_swap', name: 'Siber Swap', icon: '💠', price: 48000, caseOnly: false, tier: 1, ring: '#00f0ff', coinStart: '#0f172a', coinEnd: '#1e1b4b', symbol: '#67e8f9', badge: 'Neon Devre + Tarama Çemberi FX', aura: 'rgba(0, 240, 255, 0.25)' },
+                { id: 'bosphorus_bull', name: 'Boğaz Boğası', icon: '🌊', price: 64000, caseOnly: false, tier: 2, ring: '#38bdf8', coinStart: '#0c4a6e', coinEnd: '#082f49', symbol: '#bae6fd', badge: 'Boğaz Dalga + Su Halkası FX', aura: 'rgba(56, 189, 248, 0.24)' },
+                { id: 'crypto_cobra', name: 'Kripto Kobra', icon: '🐍', price: 84000, caseOnly: false, tier: 2, ring: '#a855f7', coinStart: '#2e1065', coinEnd: '#090d16', symbol: '#e9d5ff', badge: 'Altıgen Kobra + Mor Aura FX', aura: 'rgba(168, 85, 247, 0.26)' },
+                { id: 'central_vault', name: 'Merkez Kasası', icon: '🏦', price: 108000, caseOnly: false, tier: 2, ring: '#eab308', coinStart: '#1e293b', coinEnd: '#090d16', symbol: '#fde047', badge: 'Kasa Mühür + Altın Dişli FX', aura: 'rgba(234, 179, 8, 0.25)' },
+                { id: 'neon_leverage', name: 'Neon Kaldıraç', icon: '⚡', price: 136000, caseOnly: false, tier: 2, ring: '#f43f5e', coinStart: '#3b0764', coinEnd: '#17072b', symbol: '#fda4af', badge: '10x Lazer + Elektrik Arkı FX', aura: 'rgba(244, 63, 94, 0.26)' },
+                { id: 'emerald_futures', name: 'Zümrüt Vade', icon: '❇️', price: 168000, caseOnly: false, tier: 2, ring: '#34d399', coinStart: '#065f46', coinEnd: '#022c22', symbol: '#d1fae5', badge: 'Zümrüt Prizma + Kristal Halka FX', aura: 'rgba(52, 211, 153, 0.28)' },
+                { id: 'diamond_liquidity', name: 'Elmas Likidite', icon: '💎', price: 215000, caseOnly: false, tier: 3, ring: '#e0f2fe', coinStart: '#f8fafc', coinEnd: '#94a3b8', symbol: '#0f172a', badge: 'Saf Elmas + Prizma Işınları FX', aura: 'rgba(224, 242, 254, 0.34)' },
+                { id: 'samurai_yen', name: 'Samuray Arbitraj', icon: '⚔️', price: 250000, caseOnly: false, tier: 3, ring: '#ef4444', coinStart: '#450a0a', coinEnd: '#090d16', symbol: '#fca5a5', badge: 'Çift Katana + Kesik İzleri FX', aura: 'rgba(239, 68, 68, 0.28)' },
+                { id: 'astro_lira', name: 'Kozmik Yörünge', icon: '🪐', price: 290000, caseOnly: false, tier: 3, ring: '#818cf8', coinStart: '#1e1b4b', coinEnd: '#090d16', symbol: '#c7d2fe', badge: 'Satürn Çift Halka + Yıldız FX', aura: 'rgba(129, 140, 248, 0.30)' },
+                { id: 'magma_core', name: 'Magma Çekirdek', icon: '🌋', price: 335000, caseOnly: false, tier: 3, ring: '#f97316', coinStart: '#7c2d12', coinEnd: '#1c1917', symbol: '#fdba74', badge: 'Lav Püsküren + Kor Halesi FX', aura: 'rgba(249, 115, 22, 0.32)' },
+                { id: 'arctic_matrix', name: 'Buzul Matrisi', icon: '❄️', price: 385000, caseOnly: false, tier: 3, ring: '#67e8f9', coinStart: '#164e63', coinEnd: '#083344', symbol: '#ecfeff', badge: 'Kristal Kar + Buz Prizması FX', aura: 'rgba(103, 232, 249, 0.30)' },
+                { id: 'pharaoh_gold', name: 'Firavun Hazinesi', icon: '🏺', price: 440000, caseOnly: false, tier: 3, ring: '#eab308', coinStart: '#713f12', coinEnd: '#1c1917', symbol: '#fef08a', badge: 'Piramit Elmas + Güneş Işını FX', aura: 'rgba(234, 179, 8, 0.32)' },
+                { id: 'matrix_hacker', name: 'Kuantum Kod', icon: '👾', price: 500000, caseOnly: false, tier: 4, ring: '#22c55e', coinStart: '#052e16', coinEnd: '#020617', symbol: '#86efac', badge: 'Yeşil Kod + Siber Tarama FX', aura: 'rgba(34, 197, 94, 0.30)' },
+                { id: 'crimson_wolf', name: 'Kızıl Kurt Fonu', icon: '🐺', price: 565000, caseOnly: false, tier: 4, ring: '#e11d48', coinStart: '#4c0519', coinEnd: '#090d16', symbol: '#fecdd3', badge: 'Avcı Yıldız + Pençe Halkası FX', aura: 'rgba(225, 29, 72, 0.30)' },
+                { id: 'steampunk_gear', name: 'Buharlı Çark', icon: '⚙️', price: 635000, caseOnly: false, tier: 4, ring: '#d97706', coinStart: '#451a03', coinEnd: '#1c1917', symbol: '#fde68a', badge: 'Mekanik Dişli + Buhar Nabzı FX', aura: 'rgba(217, 119, 6, 0.28)' },
+                { id: 'eclipse_phantom', name: 'Tutulma Gölgesi', icon: '🌑', price: 710000, caseOnly: false, tier: 4, ring: '#c084fc', coinStart: '#090d16', coinEnd: '#2e1065', symbol: '#e9d5ff', badge: 'Çift Ay + Korona Tutulması FX', aura: 'rgba(192, 132, 252, 0.32)' },
+                { id: 'solar_emperor', name: 'Güneş İmparatoru', icon: '🌞', price: 790000, caseOnly: false, tier: 4, ring: '#fde047', coinStart: '#ca8a04', coinEnd: '#713f12', symbol: '#ffffff', badge: 'Süpernova Işın + Alev Tacı FX', aura: 'rgba(253, 224, 71, 0.38)' },
+                { id: 'dragon_jade', name: 'Yeşim Ejderi', icon: '🐉', price: 880000, caseOnly: false, tier: 4, ring: '#14b8a6', coinStart: '#042f2e', coinEnd: '#090d16', symbol: '#5eead4', badge: 'Yeşim Halka + Dalga Nabzı FX', aura: 'rgba(20, 184, 166, 0.34)' },
+                { id: 'plasma_viper', name: 'Plazma Engerek', icon: '🧪', price: 980000, caseOnly: false, tier: 4, ring: '#a3e635', coinStart: '#1a2e05', coinEnd: '#090d16', symbol: '#ecfccb', badge: 'Asit Plazma + Voltaj Arkı FX', aura: 'rgba(163, 230, 53, 0.34)' },
+                { id: 'celestial_owl', name: 'Gece Baykuşu Fonu', icon: '🦉', price: 1090000, caseOnly: false, tier: 4, ring: '#60a5fa', coinStart: '#172554', coinEnd: '#090d16', symbol: '#bfdbfe', badge: 'Gece Seansı + Yörünge Halka FX', aura: 'rgba(96, 165, 250, 0.34)' },
+                { id: 'ruby_bullion', name: 'Yakut Külçe', icon: '♦️', price: 1220000, caseOnly: false, tier: 5, ring: '#fb7185', coinStart: '#4c0519', coinEnd: '#1f0711', symbol: '#ffe4e6', badge: 'Yakut Prizma + Işın Demeti FX', aura: 'rgba(251, 113, 133, 0.36)' },
+                { id: 'thunder_god', name: 'Yıldırım Lordu', icon: '⛈️', price: 1360000, caseOnly: false, tier: 5, ring: '#fde047', coinStart: '#1e293b', coinEnd: '#090d16', symbol: '#fef9c3', badge: 'Fırtına Arkı + Yıldız Halesi FX', aura: 'rgba(253, 224, 71, 0.36)' },
+                { id: 'mirage_djinn', name: 'Serap Cini', icon: '🧞', price: 1520000, caseOnly: false, tier: 5, ring: '#2dd4bf', coinStart: '#134e4a', coinEnd: '#042f2e', symbol: '#ccfbf1', badge: 'Serap Dalga + Tarama Çemberi FX', aura: 'rgba(45, 212, 191, 0.36)' },
+                { id: 'titan_golem', name: 'Kaya Titanı', icon: '🗿', price: 1700000, caseOnly: false, tier: 5, ring: '#a8a29e', coinStart: '#292524', coinEnd: '#0c0a09', symbol: '#e7e5e4', badge: 'Taş Dişli + Sismik Halka FX', aura: 'rgba(168, 162, 158, 0.36)' },
+                { id: 'hyper_comet', name: 'Kuyruklu Kasa', icon: '☄️', price: 1920000, caseOnly: false, tier: 5, ring: '#fb923c', coinStart: '#431407', coinEnd: '#090d16', symbol: '#ffedd5', badge: 'Kuyruklu Kor + Işık Tacı FX', aura: 'rgba(251, 146, 60, 0.38)' },
+                { id: 'frost_queen', name: 'Buz Kristali', icon: '🧊', price: 2180000, caseOnly: false, tier: 5, ring: '#7dd3fc', coinStart: '#0c4a6e', coinEnd: '#082f49', symbol: '#e0f2fe', badge: 'Buzul Prizma + Kristal Halka FX', aura: 'rgba(125, 211, 252, 0.38)' },
+                { id: 'omega_lira', name: 'Omega Likidite', icon: '🔱', price: 2500000, caseOnly: false, tier: 5, ring: '#00f0ff', coinStart: '#1e1b4b', coinEnd: '#090d16', symbol: '#fef08a', badge: 'Omega Çift Halka + Hiper FX', aura: 'rgba(0, 240, 255, 0.42)' },
 
-                // 20 Sadece Kasadan Çıkan Özel Skin
-                { id: 'case_s01', name: 'BIST Titanı [KASA]', icon: '🛡️', price: 0, caseOnly: true, tier: 4, ring: '#00e676', coinStart: '#022c22', coinEnd: '#090d16', symbol: '#00e676', badge: 'Kasa Özel • Titan Halesi FX', aura: 'rgba(0, 230, 118, 0.35)', orbitShape: 'star', fxMode: 'hex_shield' },
-                { id: 'case_s02', name: 'Anka Swap [KASA]', icon: '🦅', price: 0, caseOnly: true, tier: 4, ring: '#fb923c', coinStart: '#431407', coinEnd: '#1c1917', symbol: '#fed7aa', badge: 'Kasa Özel • Anka Kor FX', aura: 'rgba(251, 146, 60, 0.35)', orbitShape: 'diamond', fxMode: 'ember_halo' },
-                { id: 'case_s03', name: 'Kuantum Kasa [KASA]', icon: '⚛️', price: 0, caseOnly: true, tier: 4, ring: '#22d3ee', coinStart: '#083344', coinEnd: '#090d16', symbol: '#a5f3fc', badge: 'Kasa Özel • Atom Yörünge FX', aura: 'rgba(34, 211, 238, 0.35)', orbitShape: 'hexagon', fxMode: 'orbit_ring' },
-                { id: 'case_s04', name: 'İmparator Boğa [KASA]', icon: '👑', price: 0, caseOnly: true, tier: 5, ring: '#facc15', coinStart: '#422006', coinEnd: '#090d16', symbol: '#fef08a', badge: 'Kasa Özel • Kraliyet Işını FX', aura: 'rgba(250, 204, 21, 0.38)', orbitShape: 'star', fxMode: 'sparkle_crown' },
-                { id: 'case_s05', name: 'Obsidyen Balina [KASA]', icon: '🐋', price: 0, caseOnly: true, tier: 5, ring: '#c084fc', coinStart: '#1e1b4b', coinEnd: '#090d16', symbol: '#f3e8ff', badge: 'Kasa Özel • Derin Dalga FX', aura: 'rgba(192, 132, 252, 0.36)', orbitShape: 'hexagon', fxMode: 'eclipse_corona' },
-                { id: 'case_s06', name: 'Zümrüt Ejder [KASA]', icon: '🐲', price: 0, caseOnly: true, tier: 4, ring: '#10b981', coinStart: '#064e3b', coinEnd: '#022c22', symbol: '#6ee7b7', badge: 'Kasa Özel • Ejder Halesi FX', aura: 'rgba(16, 185, 129, 0.35)', orbitShape: 'diamond', fxMode: 'pulse_ring' },
-                { id: 'case_s07', name: 'Siber Samurai [KASA]', icon: '🥷', price: 0, caseOnly: true, tier: 4, ring: '#f43f5e', coinStart: '#4c0519', coinEnd: '#090d16', symbol: '#fecdd3', badge: 'Kasa Özel • Lazer Kesik FX', aura: 'rgba(244, 63, 94, 0.35)', orbitShape: 'cross', fxMode: 'slash_ring' },
-                { id: 'case_s08', name: 'Hologram Lira [KASA]', icon: '🪩', price: 0, caseOnly: true, tier: 4, ring: '#38bdf8', coinStart: '#0c4a6e', coinEnd: '#090d16', symbol: '#e0f2fe', badge: 'Kasa Özel • Tarama Halkası FX', aura: 'rgba(56, 189, 248, 0.35)', orbitShape: 'square', fxMode: 'cyber_scan' },
-                { id: 'case_s09', name: 'Güneş Çekirdeği [KASA]', icon: '☀️', price: 0, caseOnly: true, tier: 5, ring: '#fde047', coinStart: '#713f12', coinEnd: '#090d16', symbol: '#ffffff', badge: 'Kasa Özel • Güneş Işını FX', aura: 'rgba(253, 224, 71, 0.40)', orbitShape: 'star', fxMode: 'prism_rays' },
-                { id: 'case_s10', name: 'Karanlık Madde [KASA]', icon: '🌌', price: 0, caseOnly: true, tier: 5, ring: '#a855f7', coinStart: '#2e1065', coinEnd: '#090d16', symbol: '#f3e8ff', badge: 'Kasa Özel • Tutulma Korona FX', aura: 'rgba(168, 85, 247, 0.38)', orbitShape: 'dual', fxMode: 'eclipse_corona' },
-                { id: 'case_s11', name: 'Altın Aslan [KASA]', icon: '🦁', price: 0, caseOnly: true, tier: 4, ring: '#fbbf24', coinStart: '#78350f', coinEnd: '#090d16', symbol: '#fef3c7', badge: 'Kasa Özel • Aslan Tacı FX', aura: 'rgba(251, 191, 36, 0.36)', orbitShape: 'diamond', fxMode: 'sparkle_crown' },
-                { id: 'case_s12', name: 'Buzul Kral [KASA]', icon: '☃️', price: 0, caseOnly: true, tier: 4, ring: '#67e8f9', coinStart: '#164e63', coinEnd: '#090d16', symbol: '#ecfeff', badge: 'Kasa Özel • Buz Prizması FX', aura: 'rgba(103, 232, 249, 0.36)', orbitShape: 'cross', fxMode: 'frost_crystal' },
-                { id: 'case_s13', name: 'Volkan Efendisi [KASA]', icon: '🔥', price: 0, caseOnly: true, tier: 5, ring: '#ef4444', coinStart: '#7f1d1d', coinEnd: '#090d16', symbol: '#fecaca', badge: 'Kasa Özel • Lav Kor FX', aura: 'rgba(239, 68, 68, 0.38)', orbitShape: 'triangle', fxMode: 'ember_halo' },
-                { id: 'case_s14', name: 'Yıldız Gezgini [KASA]', icon: '🌠', price: 0, caseOnly: true, tier: 4, ring: '#818cf8', coinStart: '#1e1b4b', coinEnd: '#090d16', symbol: '#e0e7ff', badge: 'Kasa Özel • Yörünge FX', aura: 'rgba(129, 140, 248, 0.36)', orbitShape: 'dual', fxMode: 'orbit_ring' },
-                { id: 'case_s15', name: 'Kronos Hazine [KASA]', icon: '⏳', price: 0, caseOnly: true, tier: 5, ring: '#f59e0b', coinStart: '#451a03', coinEnd: '#090d16', symbol: '#fde68a', badge: 'Kasa Özel • Zaman Çarkı FX', aura: 'rgba(245, 158, 11, 0.38)', orbitShape: 'hexagon', fxMode: 'gear_ticks' },
-                { id: 'case_s16', name: 'Plazma Kral [KASA]', icon: '🔋', price: 0, caseOnly: true, tier: 4, ring: '#4ade80', coinStart: '#052e16', coinEnd: '#090d16', symbol: '#dcfce7', badge: 'Kasa Özel • Voltaj Arkı FX', aura: 'rgba(74, 222, 128, 0.36)', orbitShape: 'triangle', fxMode: 'volt_arcs' },
-                { id: 'case_s17', name: 'Yakut Ejder [KASA]', icon: '♦️', price: 0, caseOnly: true, tier: 5, ring: '#fb7185', coinStart: '#4c0519', coinEnd: '#090d16', symbol: '#ffe4e6', badge: 'Kasa Özel • Yakut Işın FX', aura: 'rgba(251, 113, 133, 0.38)', orbitShape: 'diamond', fxMode: 'prism_rays' },
-                { id: 'case_s18', name: 'Siber Fırtına [KASA]', icon: '🌩️', price: 0, caseOnly: true, tier: 4, ring: '#2dd4bf', coinStart: '#134e4a', coinEnd: '#042f2e', symbol: '#ccfbf1', badge: 'Kasa Özel • Fırtına Halkası FX', aura: 'rgba(45, 212, 191, 0.36)', orbitShape: 'hexagon', fxMode: 'ripple_wave' },
-                { id: 'case_s19', name: 'Kozmik Taç [KASA]', icon: '🌟', price: 0, caseOnly: true, tier: 5, ring: '#facc15', coinStart: '#422006', coinEnd: '#090d16', symbol: '#ffffff', badge: 'Kasa Özel • Kozmik Işın FX', aura: 'rgba(250, 204, 21, 0.40)', orbitShape: 'star', fxMode: 'prism_rays' },
-                { id: 'case_s20', name: 'Sonsuzluk Lira [KASA]', icon: '♾️', price: 0, caseOnly: true, tier: 5, ring: '#00f0ff', coinStart: '#0f172a', coinEnd: '#1e1b4b', symbol: '#fef08a', badge: 'Kasa Özel • Sonsuz Halka FX', aura: 'rgba(0, 240, 255, 0.42)', orbitShape: 'dual', fxMode: 'orbit_ring' }
+                ...Array.from({ length: 20 }, (_, i) => ({
+                    id: `case_s${String(i + 1).padStart(2, '0')}`,
+                    name: `Kasa Özel Skin #${i + 1}`,
+                    icon: ['🛡️', '🦅', '⚛️', '👑', '🐋', '🐲', '🥷', '🪩', '☀️', '🌌', '🦁', '☃️', '🔥', '🌠', '⏳', '🔋', '♦️', '🌩️', '🌟', '♾️'][i % 20],
+                    price: 0,
+                    caseOnly: true,
+                    tier: i >= 10 ? 5 : 4,
+                    ring: ['#00e676', '#fb923c', '#22d3ee', '#facc15', '#c084fc'][i % 5],
+                    coinStart: '#0f172a',
+                    coinEnd: '#090d16',
+                    symbol: '#fef08a',
+                    badge: 'Sadece 📦 Kasadan Düşer',
+                    aura: 'rgba(250, 204, 21, 0.35)'
+                }))
             ];
 
-            // 50 Farklı Trail
             const TRAIL_FX_LIST = [
                 'diamond_gems', 'four_point_stars', 'radar_pulse', 'rising_embers', 'mini_coins',
                 'slash_shards', 'floating_petals', 'ice_crystals', 'pixel_squares', 'bubble_pops',
@@ -1527,8 +1614,6 @@
                             tier: 1,
                             color: null,
                             secondaryColor: null,
-                            fillDark: null,
-                            fillLight: null,
                             width: 3.4,
                             style: 'solid',
                             fxType: 'market_ticker',
@@ -1536,7 +1621,7 @@
                         };
                     }
                     const tier = Math.min(5, Math.floor(idx / 6) + 1);
-                    const price = Math.round(18000 * Math.pow(1.135, idx));
+                    const price = Math.round(18500 * Math.pow(1.145, idx));
                     const c1 = palette[idx % palette.length];
                     const c2 = secondaryPalette[idx % secondaryPalette.length];
                     return {
@@ -1548,8 +1633,6 @@
                         tier,
                         color: c1,
                         secondaryColor: c2,
-                        fillDark: `rgba(56, 189, 248, ${0.10 + tier * 0.03})`,
-                        fillLight: `rgba(2, 132, 199, ${0.08 + tier * 0.025})`,
                         width: 3.2 + tier * 0.45,
                         style: styles[idx % styles.length],
                         fxType: item[2],
@@ -1572,8 +1655,6 @@
                         tier,
                         color: col,
                         secondaryColor: sec,
-                        fillDark: 'rgba(245, 158, 11, 0.20)',
-                        fillLight: 'rgba(217, 119, 6, 0.15)',
                         width: 4.8 + (tier === 5 ? 0.6 : 0),
                         style: cIdx % 2 === 0 ? 'solid' : 'dashed',
                         fxType: fx,
@@ -1585,28 +1666,27 @@
 
             const CUSTOM_TRAILS = buildAllTrails();
 
-            // 20 Market Şapkası + 20 Sadece Kasadan Çıkan Özel Şapka = 40 Şapka
             const LIRA_HATS = [
                 { id: 'none', name: 'Şapkasız', icon: '○', price: 0, caseOnly: false, tier: 1, badge: 'Sade ₺ karakteri' },
-                { id: 'cap', name: 'Borsa Kasketi', icon: '🧢', price: 14000, caseOnly: false, tier: 1, color: '#00f0ff', brim: '#0284c7', badge: 'Siperlikli trader kasketi' },
-                { id: 'horns', name: 'Boğa Boynuzları', icon: '🐂', price: 26000, caseOnly: false, tier: 1, color: '#f59e0b', brim: '#b45309', badge: 'Yükseliş boynuzları' },
-                { id: 'visor', name: 'Siber Vizör', icon: '🕶️', price: 40000, caseOnly: false, tier: 2, color: '#10b981', brim: '#047857', badge: 'Kayan taramalı neon vizör' },
-                { id: 'tophat', name: 'Fon Silindiri', icon: '🎩', price: 58000, caseOnly: false, tier: 2, color: '#334155', brim: '#eab308', badge: 'Kurumsal fon yöneticisi silindiri' },
-                { id: 'crown', name: 'Likidite Tacı', icon: '👑', price: 78000, caseOnly: false, tier: 2, color: '#fbbf24', brim: '#f43f5e', badge: 'Altın & yakut kraliyet tacı' },
-                { id: 'headset', name: 'Algo Kulaklığı', icon: '🎧', price: 96000, caseOnly: false, tier: 2, color: '#38bdf8', brim: '#0369a1', badge: 'Gece seansı analiz kulaklığı' },
-                { id: 'halo', name: 'Ralli Halesi', icon: '😇', price: 115000, caseOnly: false, tier: 3, color: '#fde047', brim: '#eab308', badge: 'Parlayan boğa ralli halesi' },
-                { id: 'wizard', name: 'Piyasa Kahini', icon: '🧙', price: 136000, caseOnly: false, tier: 3, color: '#a855f7', brim: '#f59e0b', badge: 'Grafik okuyucu kahin şapkası' },
-                { id: 'laurel', name: 'BIST Defne Tacı', icon: '🌿', price: 160000, caseOnly: false, tier: 3, color: '#22c55e', brim: '#fde047', badge: 'Şampiyon trader defne tacı' },
-                { id: 'astronaut', name: 'Ay Kaskı', icon: '👨‍🚀', price: 185000, caseOnly: false, tier: 3, color: '#e2e8f0', brim: '#38bdf8', badge: 'Cam vizörlü astronot başlığı' },
-                { id: 'pirate', name: 'Korsan Şapkası', icon: '🏴‍☠️', price: 210000, caseOnly: false, tier: 3, color: '#1e293b', brim: '#f59e0b', badge: 'Altın şeritli kaptan şapkası' },
-                { id: 'samurai_helm', name: 'Kabuto Miğferi', icon: '⛩️', price: 238000, caseOnly: false, tier: 4, color: '#dc2626', brim: '#fbbf24', badge: 'Hilal armalı samuray miğferi' },
-                { id: 'viking', name: 'Kuzey Miğferi', icon: '🪓', price: 268000, caseOnly: false, tier: 4, color: '#94a3b8', brim: '#fef08a', badge: 'Çift boynuzlu demir miğfer' },
-                { id: 'antenna', name: 'Uydu Anteni', icon: '📡', price: 298000, caseOnly: false, tier: 4, color: '#00f0ff', brim: '#f43f5e', badge: 'Sinyal yayan borsa anteni' },
-                { id: 'chef', name: 'Kar Payı Şefi', icon: '👨‍🍳', price: 330000, caseOnly: false, tier: 4, color: '#ffffff', brim: '#cbd5e1', badge: 'Piyasa mutfağı şef şapkası' },
-                { id: 'detective', name: 'Dedektif Fötrü', icon: '🕵️', price: 365000, caseOnly: false, tier: 4, color: '#78350f', brim: '#d97706', badge: 'Klasik fötr dedektif şapkası' },
-                { id: 'propeller', name: 'FOMO Pervanesi', icon: '🚁', price: 402000, caseOnly: false, tier: 5, color: '#3b82f6', brim: '#facc15', badge: 'Dönen renkli pervaneli şapka' },
-                { id: 'bunny', name: 'Tavşan Kulakları', icon: '🐰', price: 440000, caseOnly: false, tier: 5, color: '#f472b6', brim: '#fbcfe8', badge: 'Uzun neon tavşan kulakları' },
-                { id: 'flame_crown', name: 'Anka Alev Tacı', icon: '🔥', price: 485000, caseOnly: false, tier: 5, color: '#f97316', brim: '#fde047', badge: 'Alevli şampiyonluk tacı' },
+                { id: 'cap', name: 'Borsa Kasketi', icon: '🧢', price: 18500, caseOnly: false, tier: 1, color: '#00f0ff', brim: '#0284c7', badge: 'Siperlikli trader kasketi' },
+                { id: 'horns', name: 'Boğa Boynuzları', icon: '🐂', price: 32500, caseOnly: false, tier: 1, color: '#f59e0b', brim: '#b45309', badge: 'Yükseliş boynuzları' },
+                { id: 'visor', name: 'Siber Vizör', icon: '🕶️', price: 49500, caseOnly: false, tier: 2, color: '#10b981', brim: '#047857', badge: 'Kayan taramalı neon vizör' },
+                { id: 'tophat', name: 'Fon Silindiri', icon: '🎩', price: 69500, caseOnly: false, tier: 2, color: '#334155', brim: '#eab308', badge: 'Kurumsal fon yöneticisi silindiri' },
+                { id: 'crown', name: 'Likidite Tacı', icon: '👑', price: 92000, caseOnly: false, tier: 2, color: '#fbbf24', brim: '#f43f5e', badge: 'Altın & yakut kraliyet tacı' },
+                { id: 'headset', name: 'Algo Kulaklığı', icon: '🎧', price: 116000, caseOnly: false, tier: 2, color: '#38bdf8', brim: '#0369a1', badge: 'Gece seansı analiz kulaklığı' },
+                { id: 'halo', name: 'Ralli Halesi', icon: '😇', price: 143000, caseOnly: false, tier: 3, color: '#fde047', brim: '#eab308', badge: 'Parlayan boğa ralli halesi' },
+                { id: 'wizard', name: 'Piyasa Kahini', icon: '🧙', price: 173000, caseOnly: false, tier: 3, color: '#a855f7', brim: '#f59e0b', badge: 'Grafik okuyucu kahin şapkası' },
+                { id: 'laurel', name: 'BIST Defne Tacı', icon: '🌿', price: 205000, caseOnly: false, tier: 3, color: '#22c55e', brim: '#fde047', badge: 'Şampiyon trader defne tacı' },
+                { id: 'astronaut', name: 'Ay Kaskı', icon: '👨‍🚀', price: 240000, caseOnly: false, tier: 3, color: '#e2e8f0', brim: '#38bdf8', badge: 'Cam vizörlü astronot başlığı' },
+                { id: 'pirate', name: 'Korsan Şapkası', icon: '🏴‍☠️', price: 278000, caseOnly: false, tier: 3, color: '#1e293b', brim: '#f59e0b', badge: 'Altın şeritli kaptan şapkası' },
+                { id: 'samurai_helm', name: 'Kabuto Miğferi', icon: '⛩️', price: 320000, caseOnly: false, tier: 4, color: '#dc2626', brim: '#fbbf24', badge: 'Hilal armalı samuray miğferi' },
+                { id: 'viking', name: 'Kuzey Miğferi', icon: '🪓', price: 365000, caseOnly: false, tier: 4, color: '#94a3b8', brim: '#fef08a', badge: 'Çift boynuzlu demir miğfer' },
+                { id: 'antenna', name: 'Uydu Anteni', icon: '📡', price: 415000, caseOnly: false, tier: 4, color: '#00f0ff', brim: '#f43f5e', badge: 'Sinyal yayan borsa anteni' },
+                { id: 'chef', name: 'Kar Payı Şefi', icon: '👨‍🍳', price: 468000, caseOnly: false, tier: 4, color: '#ffffff', brim: '#cbd5e1', badge: 'Piyasa mutfağı şef şapkası' },
+                { id: 'detective', name: 'Dedektif Fötrü', icon: '🕵️', price: 525000, caseOnly: false, tier: 4, color: '#78350f', brim: '#d97706', badge: 'Klasik fötr dedektif şapkası' },
+                { id: 'propeller', name: 'FOMO Pervanesi', icon: '🚁', price: 585000, caseOnly: false, tier: 5, color: '#3b82f6', brim: '#facc15', badge: 'Dönen renkli pervaneli şapka' },
+                { id: 'bunny', name: 'Tavşan Kulakları', icon: '🐰', price: 650000, caseOnly: false, tier: 5, color: '#f472b6', brim: '#fbcfe8', badge: 'Uzun neon tavşan kulakları' },
+                { id: 'flame_crown', name: 'Anka Alev Tacı', icon: '🔥', price: 720000, caseOnly: false, tier: 5, color: '#f97316', brim: '#fde047', badge: 'Alevli şampiyonluk tacı' },
 
                 ...Array.from({ length: 20 }, (_, i) => ({
                     id: `case_h${String(i + 1).padStart(2, '0')}`,
@@ -1621,28 +1701,27 @@
                 }))
             ];
 
-            // 20 Market Peti + 20 Sadece Kasadan Çıkan Özel Pet = 40 Pet
             const LIRA_PETS = [
                 { id: 'pet_none', name: 'Petsiz', icon: '○', price: 0, caseOnly: false, ring: '#94a3b8', perk: 'none', val: 0, badge: 'Sade uçuş' },
-                { id: 'pet_bull_calf', name: 'Minik Boğa', icon: '🐮', price: 22000, caseOnly: false, ring: '#10b981', perk: 'barrier_cash', val: 850, badge: 'Her bariyer geçişinde +₺850 temettü' },
-                { id: 'pet_owl', name: 'Gece Baykuşu', icon: '🦉', price: 38000, caseOnly: false, ring: '#38bdf8', perk: 'word_bonus', val: 4500, badge: 'Kelime bitirince +₺4.500 ekstra nakit' },
-                { id: 'pet_fox', name: 'Kurnaz Tilki', icon: '🦊', price: 56000, caseOnly: false, ring: '#f97316', perk: 'magnet_pull', val: 145, badge: 'Yakındaki yıldız & harfleri mıknatıssız çeker' },
-                { id: 'pet_dragon', name: 'Borsa Ejderi', icon: '🐉', price: 78000, caseOnly: false, ring: '#ef4444', perk: 'rocket_boost', val: 1.5, badge: '🚀 Roket süresini %50 uzatır' },
-                { id: 'pet_panda', name: 'Bambu Panda', icon: '🐼', price: 102000, caseOnly: false, ring: '#22c55e', perk: 'slow_boost', val: 1.5, badge: '🐢 Piyasa Freni süresini %50 uzatır' },
-                { id: 'pet_penguin', name: 'Buz Pengueni', icon: '🐧', price: 128000, caseOnly: false, ring: '#67e8f9', perk: 'shield_grace', val: 36, badge: '🛡️ Kalkan sekmesinden sonra +0.6s koruma' },
-                { id: 'pet_phoenix', name: 'Altın Anka', icon: '🦅', price: 158000, caseOnly: false, ring: '#fbbf24', perk: 'double_boost', val: 1.5, badge: '💎 2X Kazanç süresini %50 uzatır' },
-                { id: 'pet_cat', name: 'Şans Kedisi', icon: '🐱', price: 192000, caseOnly: false, ring: '#f472b6', perk: 'star_bonus_tl', val: 950, badge: 'Her ★ jetonunda +₺950 ekstra kasa' },
-                { id: 'pet_wolf', name: 'Alfa Kurt', icon: '🐺', price: 230000, caseOnly: false, ring: '#818cf8', perk: 'streak_score', val: 5, badge: 'Her 5x seride +1 ekstra skor' },
-                { id: 'pet_octopus', name: 'Ahtapot Broker', icon: '🐙', price: 272000, caseOnly: false, ring: '#c084fc', perk: 'letter_bonus_tl', val: 1400, badge: 'Her harf jetonunda +₺1.400 ekstra nakit' },
-                { id: 'pet_unicorn', name: 'Ralli Unicorn', icon: '🦄', price: 318000, caseOnly: false, ring: '#e879f9', perk: 'barrier_cash', val: 1650, badge: 'Her bariyer geçişinde +₺1.650 temettü' },
-                { id: 'pet_turtle', name: 'Zırh Kaplumbağa', icon: '🐢', price: 368000, caseOnly: false, ring: '#34d399', perk: 'slow_boost', val: 1.75, badge: '🐢 Piyasa Freni süresini %75 uzatır' },
-                { id: 'pet_eagle', name: 'Kartal Gözcü', icon: '🦅', price: 422000, caseOnly: false, ring: '#eab308', perk: 'magnet_pull', val: 210, badge: 'Geniş menzilde ödülleri kendine çeker' },
-                { id: 'pet_bee', name: 'Bal Arısı', icon: '🐝', price: 480000, caseOnly: false, ring: '#fde047', perk: 'star_bonus_tl', val: 1600, badge: 'Her ★ jetonunda +₺1.600 ekstra kasa' },
-                { id: 'pet_alien', name: 'Uzaylı Quant', icon: '👽', price: 545000, caseOnly: false, ring: '#4ade80', perk: 'word_bonus', val: 9500, badge: 'Kelime bitirince +₺9.500 ekstra nakit' },
-                { id: 'pet_shark', name: 'Köpekbalığı Fon', icon: '🦈', price: 615000, caseOnly: false, ring: '#00f0ff', perk: 'rocket_boost', val: 1.75, badge: '🚀 Roket süresini %75 uzatır' },
-                { id: 'pet_bat', name: 'Sonar Yarasa', icon: '🦇', price: 690000, caseOnly: false, ring: '#a855f7', perk: 'shield_grace', val: 54, badge: '🛡️ Kalkan sekmesinden sonra +0.9s koruma' },
-                { id: 'pet_dino', name: 'T-Rex Ralli', icon: '🦖', price: 775000, caseOnly: false, ring: '#fb923c', perk: 'double_boost', val: 1.75, badge: '💎 2X Kazanç süresini %75 uzatır' },
-                { id: 'pet_cosmic_whale', name: 'Kozmik Balina', icon: '🐳', price: 880000, caseOnly: false, ring: '#38bdf8', perk: 'whale_combo', val: 1.5, badge: 'Tüm güçlendirme süreleri +50% ve +₺1.200/bariyer' },
+                { id: 'pet_bull_calf', name: 'Minik Boğa', icon: '🐮', price: 27000, caseOnly: false, ring: '#10b981', perk: 'barrier_cash', val: 850, badge: 'Her bariyer geçişinde +₺850 temettü' },
+                { id: 'pet_owl', name: 'Gece Baykuşu', icon: '🦉', price: 47000, caseOnly: false, ring: '#38bdf8', perk: 'word_bonus', val: 4500, badge: 'Kelime bitirince +₺4.500 ekstra nakit' },
+                { id: 'pet_fox', name: 'Kurnaz Tilki', icon: '🦊', price: 70000, caseOnly: false, ring: '#f97316', perk: 'magnet_pull', val: 145, badge: 'Yakındaki yıldız & harfleri mıknatıssız çeker' },
+                { id: 'pet_dragon', name: 'Borsa Ejderi', icon: '🐉', price: 97000, caseOnly: false, ring: '#ef4444', perk: 'rocket_boost', val: 1.5, badge: '🚀 Roket süresini %50 uzatır' },
+                { id: 'pet_panda', name: 'Bambu Panda', icon: '🐼', price: 128000, caseOnly: false, ring: '#22c55e', perk: 'slow_boost', val: 1.5, badge: '🐢 Piyasa Freni süresini %50 uzatır' },
+                { id: 'pet_penguin', name: 'Buz Pengueni', icon: '🐧', price: 164000, caseOnly: false, ring: '#67e8f9', perk: 'shield_grace', val: 36, badge: '🛡️ Kalkan sekmesinden sonra +0.6s koruma' },
+                { id: 'pet_phoenix', name: 'Altın Anka', icon: '🦅', price: 204000, caseOnly: false, ring: '#fbbf24', perk: 'double_boost', val: 1.5, badge: '💎 2X Kazanç süresini %50 uzatır' },
+                { id: 'pet_cat', name: 'Şans Kedisi', icon: '🐱', price: 248000, caseOnly: false, ring: '#f472b6', perk: 'star_bonus_tl', val: 950, badge: 'Her ★ jetonunda +₺950 ekstra kasa' },
+                { id: 'pet_wolf', name: 'Alfa Kurt', icon: '🐺', price: 296000, caseOnly: false, ring: '#818cf8', perk: 'streak_score', val: 5, badge: 'Her 5x seride +1 ekstra skor' },
+                { id: 'pet_octopus', name: 'Ahtapot Broker', icon: '🐙', price: 350000, caseOnly: false, ring: '#c084fc', perk: 'letter_bonus_tl', val: 1400, badge: 'Her harf jetonunda +₺1.400 ekstra nakit' },
+                { id: 'pet_unicorn', name: 'Ralli Unicorn', icon: '🦄', price: 410000, caseOnly: false, ring: '#e879f9', perk: 'barrier_cash', val: 1650, badge: 'Her bariyer geçişinde +₺1.650 temettü' },
+                { id: 'pet_turtle', name: 'Zırh Kaplumbağa', icon: '🐢', price: 476000, caseOnly: false, ring: '#34d399', perk: 'slow_boost', val: 1.75, badge: '🐢 Piyasa Freni süresini %75 uzatır' },
+                { id: 'pet_eagle', name: 'Kartal Gözcü', icon: '🦅', price: 547000, caseOnly: false, ring: '#eab308', perk: 'magnet_pull', val: 210, badge: 'Geniş menzilde ödülleri kendine çeker' },
+                { id: 'pet_bee', name: 'Bal Arısı', icon: '🐝', price: 624000, caseOnly: false, ring: '#fde047', perk: 'star_bonus_tl', val: 1600, badge: 'Her ★ jetonunda +₺1.600 ekstra kasa' },
+                { id: 'pet_alien', name: 'Uzaylı Quant', icon: '👽', price: 707000, caseOnly: false, ring: '#4ade80', perk: 'word_bonus', val: 9500, badge: 'Kelime bitirince +₺9.500 ekstra nakit' },
+                { id: 'pet_shark', name: 'Köpekbalığı Fon', icon: '🦈', price: 798000, caseOnly: false, ring: '#00f0ff', perk: 'rocket_boost', val: 1.75, badge: '🚀 Roket süresini %75 uzatır' },
+                { id: 'pet_bat', name: 'Sonar Yarasa', icon: '🦇', price: 898000, caseOnly: false, ring: '#a855f7', perk: 'shield_grace', val: 54, badge: '🛡️ Kalkan sekmesinden sonra +0.9s koruma' },
+                { id: 'pet_dino', name: 'T-Rex Ralli', icon: '🦖', price: 1012000, caseOnly: false, ring: '#fb923c', perk: 'double_boost', val: 1.75, badge: '💎 2X Kazanç süresini %75 uzatır' },
+                { id: 'pet_cosmic_whale', name: 'Kozmik Balina', icon: '🐳', price: 1140000, caseOnly: false, ring: '#38bdf8', perk: 'whale_combo', val: 1.5, badge: 'Tüm güçlendirme süreleri +50% ve +₺1.200/bariyer' },
 
                 ...Array.from({ length: 20 }, (_, i) => ({
                     id: `case_p${String(i + 1).padStart(2, '0')}`,
@@ -1656,6 +1735,36 @@
                     badge: i % 2 === 0 ? 'Kasa Özel • Süre +65% & +₺1.200/bariyer' : 'Kasa Özel • Kelimede +₺12.000 nakit'
                 }))
             ];
+
+            const CASE_TIERS = {
+                standard: {
+                    id: 'standard',
+                    title: '📦 BIST / FX STANDART KASA',
+                    subtitle: 'Her kategoriden 20 özel eşya (Toplam 80 Kasa Özel Eşyası)',
+                    oddsBadge: '%82 EŞYA',
+                    cashPrice: 185000,
+                    itemChance: 0.82,
+                    cashBonusMult: 1.0
+                },
+                vip: {
+                    id: 'vip',
+                    title: '👑 VIP FON KASASI',
+                    subtitle: 'Yüksek Eşya Şansı • 2x Nakit Ödül Havuzu',
+                    oddsBadge: '%90 EŞYA',
+                    cashPrice: 420000,
+                    itemChance: 0.90,
+                    cashBonusMult: 2.0
+                },
+                quantum: {
+                    id: 'quantum',
+                    title: '⚛️ KUANTUM LİKİDİTE KASASI',
+                    subtitle: 'Neredeyse Kesin Özel Eşya • +2 Anahtar İhtimali',
+                    oddsBadge: '%96 EŞYA',
+                    cashPrice: 780000,
+                    itemChance: 0.96,
+                    cashBonusMult: 3.0
+                }
+            };
 
             const BARRIER_PAIRS = [
                 ['ENFLASYON', 'FAİZ ŞOKU'],
@@ -1686,9 +1795,7 @@
             function applyTheme(theme) {
                 currentTheme = theme === 'light' ? 'light' : 'dark';
                 document.documentElement.setAttribute('data-theme', currentTheme);
-                try {
-                    localStorage.setItem(STORAGE_KEYS.theme, currentTheme);
-                } catch (e) {}
+                localStorage.setItem(STORAGE_KEYS.theme, currentTheme);
                 if (themeIcon) themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
                 if (themeLabel) themeLabel.textContent = currentTheme === 'dark' ? 'Aydınlık' : 'Karanlık';
             }
@@ -1736,13 +1843,6 @@
             let highScore = parseInt(localStorage.getItem(STORAGE_KEYS.highScore) || '0', 10) || 0;
             highScoreDisplay.textContent = String(highScore);
 
-            function syncScoreStorage() {
-                try {
-                    localStorage.setItem(STORAGE_KEYS.highScore, String(Math.max(0, Math.round(highScore))));
-                } catch (e) {}
-            }
-            syncScoreStorage();
-
             let leverage = 1;
             let greenRiseStreak = 0;
             let tokensCollectedInRun = 0;
@@ -1768,9 +1868,7 @@
             nicknameInput.value = savedNick;
             nicknameInput.addEventListener('input', () => {
                 const clean = nicknameInput.value.trim() || 'Trader_TR';
-                try {
-                    localStorage.setItem(STORAGE_KEYS.nick, clean);
-                } catch (e) {}
+                localStorage.setItem(STORAGE_KEYS.nick, clean);
             });
 
             leverageGroup.addEventListener('click', (e) => {
@@ -1783,8 +1881,8 @@
                 playSound('jump');
             });
 
-            const savedPortfolioRaw = localStorage.getItem(STORAGE_KEYS.portfolio);
-            let portfolioTL = savedPortfolioRaw !== null ? Math.max(0, parseInt(savedPortfolioRaw, 10) || 0) : 0;
+            const savedPortfolioRaw = parseInt(localStorage.getItem(STORAGE_KEYS.portfolio) || '0', 10);
+            let portfolioTL = Number.isFinite(savedPortfolioRaw) && savedPortfolioRaw >= 0 ? savedPortfolioRaw : 0;
 
             function formatTL(amount) {
                 const num = Number(amount) || 0;
@@ -1823,8 +1921,8 @@
             let fxEnabled = localStorage.getItem(STORAGE_KEYS.fxEnabled) !== 'false';
             let activeMarketTab = 'skins';
 
-            const savedKeysRaw = localStorage.getItem(STORAGE_KEYS.caseKeys);
-            let caseKeys = savedKeysRaw !== null ? Math.max(0, parseInt(savedKeysRaw, 10) || 0) : 0;
+            let caseKeys = parseInt(localStorage.getItem(STORAGE_KEYS.caseKeys) || '1', 10);
+            if (!Number.isFinite(caseKeys) || caseKeys < 0) caseKeys = 1;
             let isCaseSpinning = false;
             let showingCasePoolList = false;
             let selectedCaseTier = 'standard';
@@ -1856,9 +1954,8 @@
                 actionTimer: 0
             };
 
-            function persistAllProgress() {
+            function persistMarketState() {
                 try {
-                    localStorage.setItem(STORAGE_KEYS.highScore, String(Math.max(0, Math.round(highScore))));
                     localStorage.setItem(STORAGE_KEYS.portfolio, String(Math.max(0, Math.round(portfolioTL))));
                     localStorage.setItem(STORAGE_KEYS.caseKeys, String(Math.max(0, Math.round(caseKeys))));
                     localStorage.setItem(STORAGE_KEYS.ownedSkins, JSON.stringify(ownedSkins));
@@ -1877,7 +1974,7 @@
                 const label = fxEnabled ? 'FX: AÇIK' : 'FX: KAPALI';
                 if (fxToggleBtn) fxToggleBtn.textContent = `✨ ${label}`;
                 if (topFxLabel) topFxLabel.textContent = label;
-                persistAllProgress();
+                persistMarketState();
             }
 
             function toggleFxSetting(e) {
@@ -1890,36 +1987,6 @@
             if (fxToggleBtn) fxToggleBtn.addEventListener('click', toggleFxSetting);
             if (topFxToggleBtn) topFxToggleBtn.addEventListener('click', toggleFxSetting);
 
-            const CASE_TIERS = {
-                standard: {
-                    id: 'standard',
-                    title: '📦 BIST / FX STANDART KASA',
-                    subtitle: 'Her kategoriden 20 özel eşya (Toplam 80 Kasa Özel Eşyası)',
-                    oddsBadge: '%82 EŞYA',
-                    cashPrice: 28000,
-                    itemChance: 0.82,
-                    cashBonusMult: 1.0
-                },
-                vip: {
-                    id: 'vip',
-                    title: '👑 VIP FON KASASI',
-                    subtitle: 'Yüksek Eşya Şansı • 2x Nakit Ödül Havuzu',
-                    oddsBadge: '%90 EŞYA',
-                    cashPrice: 65000,
-                    itemChance: 0.90,
-                    cashBonusMult: 2.0
-                },
-                quantum: {
-                    id: 'quantum',
-                    title: '⚛️ KUANTUM LİKİDİTE KASASI',
-                    subtitle: 'Neredeyse Kesin Özel Eşya • +2 Anahtar İhtimali',
-                    oddsBadge: '%96 EŞYA',
-                    cashPrice: 120000,
-                    itemChance: 0.96,
-                    cashBonusMult: 3.0
-                }
-            };
-
             function updatePortfolioUI() {
                 portfolioDisplay.textContent = formatTL(portfolioTL);
                 if (keysDisplay) keysDisplay.textContent = `🔑 ${caseKeys}`;
@@ -1931,7 +1998,7 @@
                 if (caseTierTitle) caseTierTitle.textContent = tierCfg.title;
                 if (caseTierSubtitle) caseTierSubtitle.textContent = tierCfg.subtitle;
                 if (caseTierOddsBadge) caseTierOddsBadge.textContent = tierCfg.oddsBadge;
-                persistAllProgress();
+                persistMarketState();
             }
 
             function buildCasePrizePool() {
@@ -2189,7 +2256,7 @@
                 buySingleKeyBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     if (isCaseSpinning) return;
-                    const keyCost = 16500;
+                    const keyCost = 110000;
                     if (portfolioTL < keyCost) {
                         showToast('Anahtar almak için yeterli TL yok!');
                         return;
@@ -2393,9 +2460,7 @@
                         if (m.id === 'm3') m.progress = Math.max(m.progress, Math.min(m.target, runStats.maxStreak));
                     });
                 }
-                try {
-                    localStorage.setItem(STORAGE_KEYS.missions, JSON.stringify(dailyMissions));
-                } catch (e) {}
+                localStorage.setItem(STORAGE_KEYS.missions, JSON.stringify(dailyMissions));
                 let completedCount = 0;
                 dailyMissionsList.innerHTML = dailyMissions.items.map(m => {
                     const isDone = m.progress >= m.target;
@@ -2432,9 +2497,7 @@
                     isUser: true
                 });
                 list.sort((a, b) => b.score - a.score);
-                try {
-                    localStorage.setItem(STORAGE_KEYS.localScores, JSON.stringify(list.slice(0, 20)));
-                } catch (e) {}
+                localStorage.setItem(STORAGE_KEYS.localScores, JSON.stringify(list.slice(0, 20)));
             }
 
             function getCombinedLeaderboard() {
@@ -2520,8 +2583,11 @@
                 } catch (e) {}
             }
 
+            let viewWidth = 800;
+            let viewHeight = 500;
             let width = 800;
             let height = 500;
+            let zoomScale = 1;
             let dpr = 1;
             let isMobileViewport = false;
             const rightAxisWidth = 64;
@@ -2643,14 +2709,17 @@
             function resizeCanvas() {
                 if (!chartContainer || !canvas) return;
                 const rect = chartContainer.getBoundingClientRect();
-                width = Math.max(300, Math.floor(rect.width || window.innerWidth));
-                height = Math.max(300, Math.floor(rect.height || (window.innerHeight - 80)));
+                viewWidth = Math.max(300, Math.floor(rect.width || window.innerWidth));
+                viewHeight = Math.max(300, Math.floor(rect.height || (window.innerHeight - 80)));
                 dpr = Math.min(window.devicePixelRatio || 1, 2);
-                isMobileViewport = width < 640;
+                isMobileViewport = viewWidth < 640;
+                zoomScale = isMobileViewport ? 0.78 : 1;
 
-                canvas.width = Math.floor(width * dpr);
-                canvas.height = Math.floor(height * dpr);
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                width = viewWidth / zoomScale;
+                height = viewHeight / zoomScale;
+
+                canvas.width = Math.floor(viewWidth * dpr);
+                canvas.height = Math.floor(viewHeight * dpr);
 
                 player.x = isMobileViewport ? Math.round(width * 0.24) : Math.min(180, Math.round(width * 0.22));
                 player.radius = isMobileViewport ? 16 : 18;
@@ -2661,6 +2730,7 @@
                 }
             }
             window.addEventListener('resize', resizeCanvas);
+            window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
 
             function yToExchangeRate(yPos) {
                 const playableHeight = Math.max(100, height - bottomAxisHeight);
@@ -2882,7 +2952,6 @@
                 player.y = Math.max(player.radius + 16, Math.min(playableH - player.radius - 16, player.y + (bounceUp ? -18 : 16)));
                 screenShake = 6;
                 updateActiveBuffsHUD();
-                persistAllProgress();
                 playSound('score');
                 showToast('🛡️ Kalkan sekmesi! Bariyer kırıldı ve koruma aktif.');
             }
@@ -2896,6 +2965,7 @@
                 const currentRate = yToExchangeRate(player.y);
                 if (score > highScore) {
                     highScore = score;
+                    localStorage.setItem(STORAGE_KEYS.highScore, String(highScore));
                     highScoreDisplay.textContent = String(highScore);
                 }
 
@@ -2905,8 +2975,6 @@
                     tokens: tokensCollectedInRun,
                     maxStreak: maxStreakInRun
                 });
-                persistAllProgress();
-                updatePortfolioUI();
 
                 crashReasonText.textContent = reason || 'Kur direncine takıldın.';
                 finalScoreVal.textContent = String(score);
@@ -2923,36 +2991,18 @@
                 const { perk: petPerk, val: petVal, pet: activePet } = getPetPerkInfo();
                 const petDurationMult = (petPerk === 'whale_combo') ? (petVal || 1.5) : 1.0;
 
-                if (shieldGraceTimer > 0) {
-                    shieldGraceTimer = Math.max(0, shieldGraceTimer - stepScale);
-                    buffHudDirty = true;
-                }
-                if (magnetTimer > 0) {
-                    magnetTimer = Math.max(0, magnetTimer - stepScale);
-                    buffHudDirty = true;
-                }
-                if (slowMotionTimer > 0) {
-                    slowMotionTimer = Math.max(0, slowMotionTimer - stepScale);
-                    buffHudDirty = true;
-                }
+                if (shieldGraceTimer > 0) { shieldGraceTimer = Math.max(0, shieldGraceTimer - stepScale); buffHudDirty = true; }
+                if (magnetTimer > 0) { magnetTimer = Math.max(0, magnetTimer - stepScale); buffHudDirty = true; }
+                if (slowMotionTimer > 0) { slowMotionTimer = Math.max(0, slowMotionTimer - stepScale); buffHudDirty = true; }
                 if (goldRushTimer > 0) {
                     goldRushTimer = Math.max(0, goldRushTimer - stepScale);
                     buffHudDirty = true;
                     clearAllObstaclesForSpecialMode();
-
                     if (Math.random() < 0.22 * stepScale) {
                         const safePos = findSafeCoinSpawnPosition();
-                        rushCoins.push({
-                            x: safePos.x,
-                            y: safePos.y,
-                            radius: 10,
-                            collected: false,
-                            phase: Math.random() * Math.PI * 2
-                        });
+                        rushCoins.push({ x: safePos.x, y: safePos.y, radius: 10, collected: false, phase: Math.random() * Math.PI * 2 });
                     }
-                    if (goldRushTimer <= 0) {
-                        spawnObstacle(width + 90);
-                    }
+                    if (goldRushTimer <= 0) spawnObstacle(width + 90);
                 }
                 if (rocketTimer > 0) {
                     const prevRocketTick = Math.ceil(rocketTimer / 35);
@@ -2960,13 +3010,11 @@
                     const currRocketTick = Math.ceil(rocketTimer / 35);
                     buffHudDirty = true;
                     clearAllObstaclesForSpecialMode();
-
                     const playableH = Math.max(160, height - bottomAxisHeight);
                     const waveOffset = Math.sin(frameCount * 0.08) * (playableH * 0.14);
                     const targetY = playableH * 0.44 + waveOffset;
                     player.y += (targetY - player.y) * Math.min(1, 0.16 * stepScale);
                     player.vy = -1.6;
-
                     if (fxEnabled && Math.random() < 0.75 * stepScale) {
                         fxParticles.push({
                             x: player.x - player.radius - 6,
@@ -2978,39 +3026,20 @@
                             color: Math.random() > 0.45 ? '#fb923c' : '#fde047'
                         });
                     }
-
                     if (currRocketTick < prevRocketTick) {
                         score += 1;
                         scoreDisplay.textContent = String(score);
-                        if (score > highScore) {
-                            highScore = score;
-                            highScoreDisplay.textContent = String(highScore);
-                        }
                         portfolioTL += 650;
                         updatePortfolioUI();
                     }
-
                     if (Math.random() < 0.24 * stepScale) {
                         const streamY = Math.max(46, Math.min(playableH - 46, targetY + Math.sin(frameCount * 0.14) * 55));
                         if (Math.random() < 0.35) {
-                            insiderTokens.push({
-                                x: width + 24,
-                                y: streamY,
-                                radius: isMobileViewport ? 11 : 12,
-                                collected: false,
-                                bobPhase: frameCount * 0.1
-                            });
+                            insiderTokens.push({ x: width + 24, y: streamY, radius: isMobileViewport ? 11 : 12, collected: false, bobPhase: frameCount * 0.1 });
                         } else {
-                            rushCoins.push({
-                                x: width + 24,
-                                y: streamY,
-                                radius: 10,
-                                collected: false,
-                                phase: frameCount * 0.12
-                            });
+                            rushCoins.push({ x: width + 24, y: streamY, radius: 10, collected: false, phase: frameCount * 0.12 });
                         }
                     }
-
                     if (rocketTimer <= 0) {
                         rocketGraceTimer = 72;
                         player.vy = -2.4;
@@ -3020,48 +3049,21 @@
                         showToast('🚀 Roket ayrıldı! Güvenli iniş koruması aktif.');
                     }
                 }
-                if (rocketGraceTimer > 0) {
-                    rocketGraceTimer = Math.max(0, rocketGraceTimer - stepScale);
-                    buffHudDirty = true;
-                }
-                if (doubleScoreTimer > 0) {
-                    doubleScoreTimer = Math.max(0, doubleScoreTimer - stepScale);
-                    buffHudDirty = true;
-                }
-                if (ghostPhaseTimer > 0) {
-                    ghostPhaseTimer = Math.max(0, ghostPhaseTimer - stepScale);
-                    buffHudDirty = true;
-                }
-                if (blackHoleTimer > 0) {
-                    blackHoleTimer = Math.max(0, blackHoleTimer - stepScale);
-                    buffHudDirty = true;
-                }
+                if (rocketGraceTimer > 0) { rocketGraceTimer = Math.max(0, rocketGraceTimer - stepScale); buffHudDirty = true; }
+                if (doubleScoreTimer > 0) { doubleScoreTimer = Math.max(0, doubleScoreTimer - stepScale); buffHudDirty = true; }
+                if (ghostPhaseTimer > 0) { ghostPhaseTimer = Math.max(0, ghostPhaseTimer - stepScale); buffHudDirty = true; }
+                if (blackHoleTimer > 0) { blackHoleTimer = Math.max(0, blackHoleTimer - stepScale); buffHudDirty = true; }
                 if (cloverRainTimer > 0) {
                     cloverRainTimer = Math.max(0, cloverRainTimer - stepScale);
                     buffHudDirty = true;
                     if (Math.random() < 0.16 * stepScale) {
                         const safePos = findSafeCoinSpawnPosition();
-                        insiderTokens.push({
-                            x: safePos.x,
-                            y: safePos.y,
-                            radius: isMobileViewport ? 11 : 12,
-                            collected: false,
-                            bobPhase: Math.random() * Math.PI * 2
-                        });
+                        insiderTokens.push({ x: safePos.x, y: safePos.y, radius: isMobileViewport ? 11 : 12, collected: false, bobPhase: Math.random() * Math.PI * 2 });
                     }
                 }
-                if (rallyTimer > 0) {
-                    rallyTimer = Math.max(0, rallyTimer - stepScale);
-                    buffHudDirty = true;
-                }
-                if (megaMagnetTimer > 0) {
-                    megaMagnetTimer = Math.max(0, megaMagnetTimer - stepScale);
-                    buffHudDirty = true;
-                }
-                if (freezeTimer > 0) {
-                    freezeTimer = Math.max(0, freezeTimer - stepScale);
-                    buffHudDirty = true;
-                }
+                if (rallyTimer > 0) { rallyTimer = Math.max(0, rallyTimer - stepScale); buffHudDirty = true; }
+                if (megaMagnetTimer > 0) { megaMagnetTimer = Math.max(0, megaMagnetTimer - stepScale); buffHudDirty = true; }
+                if (freezeTimer > 0) { freezeTimer = Math.max(0, freezeTimer - stepScale); buffHudDirty = true; }
                 if (dividendTimer > 0) {
                     dividendTimer = Math.max(0, dividendTimer - stepScale);
                     dividendTickAcc += stepScale;
@@ -3085,7 +3087,6 @@
                     const targetY = nextObs ? (nextObs.gapTop + nextObs.gapHeight * 0.5) : (playableH * 0.46);
                     player.y += (targetY - player.y) * Math.min(1, 0.15 * stepScale);
                     player.vy = (targetY - player.y) * 0.12;
-
                     if (prevAutoPilot > 0 && autoPilotTimer <= 0) {
                         for (let idx = obstacles.length - 1; idx >= 0; idx--) {
                             const o = obstacles[idx];
@@ -3253,10 +3254,6 @@
                         }
                         score += pts;
                         scoreDisplay.textContent = String(score);
-                        if (score > highScore) {
-                            highScore = score;
-                            highScoreDisplay.textContent = String(highScore);
-                        }
 
                         let barrierCash = 450 * pts;
                         if (rallyTimer > 0) barrierCash += 900 * pts;
@@ -3321,10 +3318,6 @@
                                 portfolioTL += 7500 + wordBonus;
                                 score += 2 * rewardMult;
                                 scoreDisplay.textContent = String(score);
-                                if (score > highScore) {
-                                    highScore = score;
-                                    highScoreDisplay.textContent = String(highScore);
-                                }
                                 showToast(`🔤 "${word}" tamamlandı! +${formatTL(7500 + wordBonus)} & +1 🔑 Anahtar!`);
                                 activeWordIndex = (activeWordIndex + 1) % FINANCE_WORDS.length;
                                 collectedLetterCount = 0;
@@ -3362,15 +3355,11 @@
                             tokensCollectedInRun++;
                             score += 2 * rewardMult;
                             scoreDisplay.textContent = String(score);
-                            if (score > highScore) {
-                                highScore = score;
-                                highScoreDisplay.textContent = String(highScore);
-                            }
                             const starExtra = petPerk === 'star_bonus_tl' ? petVal : 0;
                             const rallyExtra = rallyTimer > 0 ? 1200 : 0;
                             portfolioTL += ((goldRushTimer > 0 ? 3000 : 1500) + starExtra + rallyExtra) * rewardMult;
-                            updatePortfolioUI();
                             spawnFxBurst(tok.x, tok.y, '#fbbf24', 8);
+                            updatePortfolioUI();
                             playSound('score');
                         }
                     }
@@ -3400,13 +3389,9 @@
                             rc.collected = true;
                             score += 1 * rewardMult;
                             scoreDisplay.textContent = String(score);
-                            if (score > highScore) {
-                                highScore = score;
-                                highScoreDisplay.textContent = String(highScore);
-                            }
                             portfolioTL += 1200 * rewardMult;
-                            updatePortfolioUI();
                             spawnFxBurst(rc.x, rc.y, '#fde047', 6);
+                            updatePortfolioUI();
                             playSound('score');
                         }
                     }
@@ -3489,6 +3474,26 @@
                 }
             }
 
+            function hexToRgba(hex, alpha) {
+                if (!hex || typeof hex !== 'string') return `rgba(0, 240, 255, ${alpha})`;
+                const clean = hex.replace('#', '').trim();
+                if (clean.length === 3) {
+                    const r = parseInt(clean[0] + clean[0], 16);
+                    const g = parseInt(clean[1] + clean[1], 16);
+                    const b = parseInt(clean[2] + clean[2], 16);
+                    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+                }
+                if (clean.length === 6) {
+                    const r = parseInt(clean.slice(0, 2), 16);
+                    const g = parseInt(clean.slice(2, 4), 16);
+                    const b = parseInt(clean.slice(4, 6), 16);
+                    if (!Number.isNaN(r) && !Number.isNaN(g) && !Number.isNaN(b)) {
+                        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+                    }
+                }
+                return `rgba(0, 240, 255, ${alpha})`;
+            }
+
             function drawGridAndCandles() {
                 const pal = THEMES[currentTheme] || THEMES.dark;
                 const chartW = Math.max(100, width - rightAxisWidth);
@@ -3530,26 +3535,6 @@
                     ctx.fillStyle = c.isGreen ? pal.candleGreen : pal.candleRed;
                     ctx.fillRect(c.x, c.y, 10, c.h);
                 }
-            }
-
-            function hexToRgba(hex, alpha) {
-                if (!hex || typeof hex !== 'string') return `rgba(0, 240, 255, ${alpha})`;
-                const clean = hex.replace('#', '').trim();
-                if (clean.length === 3) {
-                    const r = parseInt(clean[0] + clean[0], 16);
-                    const g = parseInt(clean[1] + clean[1], 16);
-                    const b = parseInt(clean[2] + clean[2], 16);
-                    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-                }
-                if (clean.length === 6) {
-                    const r = parseInt(clean.slice(0, 2), 16);
-                    const g = parseInt(clean.slice(2, 4), 16);
-                    const b = parseInt(clean.slice(4, 6), 16);
-                    if (!Number.isNaN(r) && !Number.isNaN(g) && !Number.isNaN(b)) {
-                        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-                    }
-                }
-                return `rgba(0, 240, 255, ${alpha})`;
             }
 
             function drawExchangeTrail() {
@@ -3785,18 +3770,11 @@
                     ctx.strokeStyle = '#fde68a';
                     ctx.stroke();
 
-                    ctx.beginPath();
-                    ctx.arc(tok.x, by, tok.radius * 0.74, 0, Math.PI * 2);
-                    ctx.strokeStyle = 'rgba(120, 53, 15, 0.28)';
-                    ctx.lineWidth = 1;
-                    ctx.stroke();
-
                     ctx.font = '800 12px sans-serif';
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
                     ctx.fillText('★', tok.x, by - 0.3);
-
                     ctx.fillStyle = pal.coinSymbol;
                     ctx.fillText('★', tok.x, by + 0.8);
                     ctx.restore();
@@ -3826,38 +3804,14 @@
                     if (pup.collected) continue;
                     const bobY = pup.y + Math.sin(pup.bobPhase) * 4;
                     const colorMap = {
-                        shield: '#38bdf8',
-                        magnet: '#f43f5e',
-                        slow: '#34d399',
-                        goldrush: '#fbbf24',
-                        rocket: '#fb923c',
-                        double2x: '#38bdf8',
-                        ghost: '#c084fc',
-                        blackhole: '#818cf8',
-                        clover: '#4ade80',
-                        autopilot: '#22d3ee',
-                        rally: '#10b981',
-                        megamagnet: '#fb7185',
-                        megashield: '#60a5fa',
-                        freeze: '#67e8f9',
-                        dividend: '#facc15'
+                        shield: '#38bdf8', magnet: '#f43f5e', slow: '#34d399', goldrush: '#fbbf24', rocket: '#fb923c',
+                        double2x: '#38bdf8', ghost: '#c084fc', blackhole: '#818cf8', clover: '#4ade80', autopilot: '#22d3ee',
+                        rally: '#10b981', megamagnet: '#fb7185', megashield: '#60a5fa', freeze: '#67e8f9', dividend: '#facc15'
                     };
                     const glyphMap = {
-                        shield: '🛡️',
-                        magnet: '🧲',
-                        slow: '🐢',
-                        goldrush: '⚡',
-                        rocket: '🚀',
-                        double2x: '💎',
-                        ghost: '🌀',
-                        blackhole: '🕳️',
-                        clover: '🍀',
-                        autopilot: '🎯',
-                        rally: '📈',
-                        megamagnet: '🧲',
-                        megashield: '🔰',
-                        freeze: '⏳',
-                        dividend: '💰'
+                        shield: '🛡️', magnet: '🧲', slow: '🐢', goldrush: '⚡', rocket: '🚀',
+                        double2x: '💎', ghost: '🌀', blackhole: '🕳️', clover: '🍀', autopilot: '🎯',
+                        rally: '📈', megamagnet: '🧲', megashield: '🔰', freeze: '⏳', dividend: '💰'
                     };
 
                     ctx.save();
@@ -4127,6 +4081,7 @@
             function renderFrame() {
                 try {
                     ctx.save();
+                    ctx.scale(dpr * zoomScale, dpr * zoomScale);
                     if (screenShake > 0.2) {
                         const sx = (Math.random() - 0.5) * screenShake;
                         const sy = (Math.random() - 0.5) * screenShake;
@@ -4304,14 +4259,9 @@
             });
             resetLocalScoresBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                try {
-                    localStorage.removeItem(STORAGE_KEYS.localScores);
-                } catch (err) {}
-                highScore = 0;
-                highScoreDisplay.textContent = '0';
-                persistAllProgress();
+                localStorage.removeItem(STORAGE_KEYS.localScores);
                 renderLeaderboards();
-                showToast('🗑️ Yerel skorlar ve rekor sıfırlandı.');
+                showToast('🗑️ Yerel skorlar sıfırlandı.');
             });
 
             shareCardBtn.addEventListener('click', (e) => {
