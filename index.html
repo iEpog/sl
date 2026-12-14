@@ -474,6 +474,8 @@
             font-size: 0.88rem;
             font-weight: 700;
             outline: none;
+            user-select: text;
+            -webkit-user-select: text;
         }
 
         .trader-input:focus {
@@ -1040,11 +1042,11 @@
         <div class="hud-stats">
             <div class="stat-box">
                 <span class="stat-label">ANAHTAR</span>
-                <span id="keysDisplay" class="stat-val" style="color: var(--gold-accent);">🔑 1</span>
+                <span id="keysDisplay" class="stat-val" style="color: var(--gold-accent);">🔑 0</span>
             </div>
             <div class="stat-box">
                 <span class="stat-label">KASA</span>
-                <span id="portfolioDisplay" class="stat-val" style="color: var(--cyan-accent);">₺10.000</span>
+                <span id="portfolioDisplay" class="stat-val" style="color: var(--cyan-accent);">₺0</span>
             </div>
             <div class="stat-box">
                 <span class="stat-label">SERİ</span>
@@ -1198,7 +1200,7 @@
         <div id="marketModal" class="overlay-screen hidden">
             <div class="terminal-card market-card-fixed">
                 <div class="leaderboard-header-row">
-                    <span class="card-header-tag">50 TRAİL • 40+ SKİN • 20 ŞAPKA • 20 PET</span>
+                    <span class="card-header-tag">50 TRAİL • 50 SKİN • 40 ŞAPKA • 40 PET</span>
                     <div style="display:flex; gap:6px;">
                         <button id="fxToggleBtn" class="hud-btn" type="button" title="Özel Efektler">✨ FX: AÇIK</button>
                         <button id="closeMarketBtn" class="hud-btn" type="button">✕ Kapat</button>
@@ -1206,14 +1208,14 @@
                 </div>
                 <h2 class="card-title" style="font-size: 1.35rem;">MARKET</h2>
                 <p class="card-subtitle">
-                    Kasa: <strong id="marketPortfolioVal" style="color: var(--cyan-accent);">₺10.000</strong> • Anahtar: <strong id="marketKeysVal" style="color: var(--gold-accent);">🔑 1</strong>
+                    Kasa: <strong id="marketPortfolioVal" style="color: var(--cyan-accent);">₺0</strong> • Anahtar: <strong id="marketKeysVal" style="color: var(--gold-accent);">🔑 0</strong>
                 </p>
 
                 <div class="market-tabs" id="marketTabs">
                     <button type="button" class="market-tab-btn active" data-tab="skins">Skin</button>
                     <button type="button" class="market-tab-btn" data-tab="trails">50 Trail</button>
-                    <button type="button" class="market-tab-btn" data-tab="hats">20 Şapka</button>
-                    <button type="button" class="market-tab-btn" data-tab="pets">20 Pet</button>
+                    <button type="button" class="market-tab-btn" data-tab="hats">Şapka</button>
+                    <button type="button" class="market-tab-btn" data-tab="pets">Pet</button>
                     <button type="button" class="market-tab-btn" data-tab="case">📦 Kasa</button>
                 </div>
 
@@ -1243,9 +1245,9 @@
                         <div class="case-reel-pointer"></div>
                         <div id="caseReelTrack" class="case-reel-track"></div>
                     </div>
-                    <div id="caseResultBanner" class="case-result-banner">Anahtar ile ücretsiz aç veya seçili kasayı nakitle aç.</div>
+                    <div id="caseResultBanner" class="case-result-banner">Anahtar ile aç veya seçili kasayı nakitle aç.</div>
                     <div class="case-actions-grid">
-                        <button id="openCaseKeyBtn" class="primary-btn" type="button" style="padding:9px 6px; font-size:0.74rem;">🔑 Anahtarla Aç (1 🔑)</button>
+                        <button id="openCaseKeyBtn" class="primary-btn" type="button" style="padding:9px 6px; font-size:0.74rem;">🔑 Anahtarla Aç (0 🔑)</button>
                         <button id="buyAndOpenCaseBtn" class="secondary-btn" type="button" style="padding:9px 6px; font-size:0.74rem; border-color: var(--gold-accent); color: var(--gold-accent);">📦 Kasa Al &amp; Aç</button>
                     </div>
                     <div class="action-row">
@@ -1457,12 +1459,12 @@
                 { id: 'case_s15', name: 'Kronos Hazine [KASA]', icon: '⏳', price: 0, caseOnly: true, tier: 5, ring: '#f59e0b', coinStart: '#451a03', coinEnd: '#090d16', symbol: '#fde68a', badge: 'Kasa Özel • Zaman Çarkı FX', aura: 'rgba(245, 158, 11, 0.38)', orbitShape: 'hexagon', fxMode: 'gear_ticks' },
                 { id: 'case_s16', name: 'Plazma Kral [KASA]', icon: '🔋', price: 0, caseOnly: true, tier: 4, ring: '#4ade80', coinStart: '#052e16', coinEnd: '#090d16', symbol: '#dcfce7', badge: 'Kasa Özel • Voltaj Arkı FX', aura: 'rgba(74, 222, 128, 0.36)', orbitShape: 'triangle', fxMode: 'volt_arcs' },
                 { id: 'case_s17', name: 'Yakut Ejder [KASA]', icon: '♦️', price: 0, caseOnly: true, tier: 5, ring: '#fb7185', coinStart: '#4c0519', coinEnd: '#090d16', symbol: '#ffe4e6', badge: 'Kasa Özel • Yakut Işın FX', aura: 'rgba(251, 113, 133, 0.38)', orbitShape: 'diamond', fxMode: 'prism_rays' },
-                { id: 'case_s18', name: 'Siber Fırtına [KASA]', icon: '🌩️', price: 0, caseOnly: true, tier: 4, ring: '#2dd4bf', coinStart: '#134e4a', coinEnd: '#090d16', symbol: '#ccfbf1', badge: 'Kasa Özel • Fırtına Halkası FX', aura: 'rgba(45, 212, 191, 0.36)', orbitShape: 'hexagon', fxMode: 'ripple_wave' },
+                { id: 'case_s18', name: 'Siber Fırtına [KASA]', icon: '🌩️', price: 0, caseOnly: true, tier: 4, ring: '#2dd4bf', coinStart: '#134e4a', coinEnd: '#042f2e', symbol: '#ccfbf1', badge: 'Kasa Özel • Fırtına Halkası FX', aura: 'rgba(45, 212, 191, 0.36)', orbitShape: 'hexagon', fxMode: 'ripple_wave' },
                 { id: 'case_s19', name: 'Kozmik Taç [KASA]', icon: '🌟', price: 0, caseOnly: true, tier: 5, ring: '#facc15', coinStart: '#422006', coinEnd: '#090d16', symbol: '#ffffff', badge: 'Kasa Özel • Kozmik Işın FX', aura: 'rgba(250, 204, 21, 0.40)', orbitShape: 'star', fxMode: 'prism_rays' },
                 { id: 'case_s20', name: 'Sonsuzluk Lira [KASA]', icon: '♾️', price: 0, caseOnly: true, tier: 5, ring: '#00f0ff', coinStart: '#0f172a', coinEnd: '#1e1b4b', symbol: '#fef08a', badge: 'Kasa Özel • Sonsuz Halka FX', aura: 'rgba(0, 240, 255, 0.42)', orbitShape: 'dual', fxMode: 'orbit_ring' }
             ];
 
-            // 50 Farklı Trail (İlk trail: yukarı çıkarken yeşil, aşağı inerken kırmızı borsa çizgisi + 29 Market Traili + 20 Kasa Traili)
+            // 50 Farklı Trail
             const TRAIL_FX_LIST = [
                 'diamond_gems', 'four_point_stars', 'radar_pulse', 'rising_embers', 'mini_coins',
                 'slash_shards', 'floating_petals', 'ice_crystals', 'pixel_squares', 'bubble_pops',
@@ -1555,7 +1557,6 @@
                     };
                 });
 
-                // 20 Sadece Kasadan Çıkan Özel Trail
                 for (let cIdx = 0; cIdx < 20; cIdx++) {
                     const fx = TRAIL_FX_LIST[cIdx % TRAIL_FX_LIST.length];
                     const tier = cIdx >= 12 ? 5 : 4;
@@ -1685,7 +1686,9 @@
             function applyTheme(theme) {
                 currentTheme = theme === 'light' ? 'light' : 'dark';
                 document.documentElement.setAttribute('data-theme', currentTheme);
-                localStorage.setItem(STORAGE_KEYS.theme, currentTheme);
+                try {
+                    localStorage.setItem(STORAGE_KEYS.theme, currentTheme);
+                } catch (e) {}
                 if (themeIcon) themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
                 if (themeLabel) themeLabel.textContent = currentTheme === 'dark' ? 'Aydınlık' : 'Karanlık';
             }
@@ -1733,6 +1736,13 @@
             let highScore = parseInt(localStorage.getItem(STORAGE_KEYS.highScore) || '0', 10) || 0;
             highScoreDisplay.textContent = String(highScore);
 
+            function syncScoreStorage() {
+                try {
+                    localStorage.setItem(STORAGE_KEYS.highScore, String(Math.max(0, Math.round(highScore))));
+                } catch (e) {}
+            }
+            syncScoreStorage();
+
             let leverage = 1;
             let greenRiseStreak = 0;
             let tokensCollectedInRun = 0;
@@ -1758,7 +1768,9 @@
             nicknameInput.value = savedNick;
             nicknameInput.addEventListener('input', () => {
                 const clean = nicknameInput.value.trim() || 'Trader_TR';
-                localStorage.setItem(STORAGE_KEYS.nick, clean);
+                try {
+                    localStorage.setItem(STORAGE_KEYS.nick, clean);
+                } catch (e) {}
             });
 
             leverageGroup.addEventListener('click', (e) => {
@@ -1771,7 +1783,8 @@
                 playSound('jump');
             });
 
-            let portfolioTL = 0;
+            const savedPortfolioRaw = localStorage.getItem(STORAGE_KEYS.portfolio);
+            let portfolioTL = savedPortfolioRaw !== null ? Math.max(0, parseInt(savedPortfolioRaw, 10) || 0) : 0;
 
             function formatTL(amount) {
                 const num = Number(amount) || 0;
@@ -1810,8 +1823,8 @@
             let fxEnabled = localStorage.getItem(STORAGE_KEYS.fxEnabled) !== 'false';
             let activeMarketTab = 'skins';
 
-            let caseKeys = parseInt(localStorage.getItem(STORAGE_KEYS.caseKeys) || '1', 10);
-            if (!Number.isFinite(caseKeys) || caseKeys < 0) caseKeys = 1;
+            const savedKeysRaw = localStorage.getItem(STORAGE_KEYS.caseKeys);
+            let caseKeys = savedKeysRaw !== null ? Math.max(0, parseInt(savedKeysRaw, 10) || 0) : 0;
             let isCaseSpinning = false;
             let showingCasePoolList = false;
             let selectedCaseTier = 'standard';
@@ -1843,8 +1856,9 @@
                 actionTimer: 0
             };
 
-            function persistMarketState() {
+            function persistAllProgress() {
                 try {
+                    localStorage.setItem(STORAGE_KEYS.highScore, String(Math.max(0, Math.round(highScore))));
                     localStorage.setItem(STORAGE_KEYS.portfolio, String(Math.max(0, Math.round(portfolioTL))));
                     localStorage.setItem(STORAGE_KEYS.caseKeys, String(Math.max(0, Math.round(caseKeys))));
                     localStorage.setItem(STORAGE_KEYS.ownedSkins, JSON.stringify(ownedSkins));
@@ -1863,7 +1877,7 @@
                 const label = fxEnabled ? 'FX: AÇIK' : 'FX: KAPALI';
                 if (fxToggleBtn) fxToggleBtn.textContent = `✨ ${label}`;
                 if (topFxLabel) topFxLabel.textContent = label;
-                persistMarketState();
+                persistAllProgress();
             }
 
             function toggleFxSetting(e) {
@@ -1917,7 +1931,7 @@
                 if (caseTierTitle) caseTierTitle.textContent = tierCfg.title;
                 if (caseTierSubtitle) caseTierSubtitle.textContent = tierCfg.subtitle;
                 if (caseTierOddsBadge) caseTierOddsBadge.textContent = tierCfg.oddsBadge;
-                persistMarketState();
+                persistAllProgress();
             }
 
             function buildCasePrizePool() {
@@ -2379,7 +2393,9 @@
                         if (m.id === 'm3') m.progress = Math.max(m.progress, Math.min(m.target, runStats.maxStreak));
                     });
                 }
-                localStorage.setItem(STORAGE_KEYS.missions, JSON.stringify(dailyMissions));
+                try {
+                    localStorage.setItem(STORAGE_KEYS.missions, JSON.stringify(dailyMissions));
+                } catch (e) {}
                 let completedCount = 0;
                 dailyMissionsList.innerHTML = dailyMissions.items.map(m => {
                     const isDone = m.progress >= m.target;
@@ -2416,7 +2432,9 @@
                     isUser: true
                 });
                 list.sort((a, b) => b.score - a.score);
-                localStorage.setItem(STORAGE_KEYS.localScores, JSON.stringify(list.slice(0, 20)));
+                try {
+                    localStorage.setItem(STORAGE_KEYS.localScores, JSON.stringify(list.slice(0, 20)));
+                } catch (e) {}
             }
 
             function getCombinedLeaderboard() {
@@ -2864,6 +2882,7 @@
                 player.y = Math.max(player.radius + 16, Math.min(playableH - player.radius - 16, player.y + (bounceUp ? -18 : 16)));
                 screenShake = 6;
                 updateActiveBuffsHUD();
+                persistAllProgress();
                 playSound('score');
                 showToast('🛡️ Kalkan sekmesi! Bariyer kırıldı ve koruma aktif.');
             }
@@ -2877,7 +2896,6 @@
                 const currentRate = yToExchangeRate(player.y);
                 if (score > highScore) {
                     highScore = score;
-                    localStorage.setItem(STORAGE_KEYS.highScore, String(highScore));
                     highScoreDisplay.textContent = String(highScore);
                 }
 
@@ -2887,6 +2905,8 @@
                     tokens: tokensCollectedInRun,
                     maxStreak: maxStreakInRun
                 });
+                persistAllProgress();
+                updatePortfolioUI();
 
                 crashReasonText.textContent = reason || 'Kur direncine takıldın.';
                 finalScoreVal.textContent = String(score);
@@ -2962,6 +2982,10 @@
                     if (currRocketTick < prevRocketTick) {
                         score += 1;
                         scoreDisplay.textContent = String(score);
+                        if (score > highScore) {
+                            highScore = score;
+                            highScoreDisplay.textContent = String(highScore);
+                        }
                         portfolioTL += 650;
                         updatePortfolioUI();
                     }
@@ -3229,6 +3253,10 @@
                         }
                         score += pts;
                         scoreDisplay.textContent = String(score);
+                        if (score > highScore) {
+                            highScore = score;
+                            highScoreDisplay.textContent = String(highScore);
+                        }
 
                         let barrierCash = 450 * pts;
                         if (rallyTimer > 0) barrierCash += 900 * pts;
@@ -3293,6 +3321,10 @@
                                 portfolioTL += 7500 + wordBonus;
                                 score += 2 * rewardMult;
                                 scoreDisplay.textContent = String(score);
+                                if (score > highScore) {
+                                    highScore = score;
+                                    highScoreDisplay.textContent = String(highScore);
+                                }
                                 showToast(`🔤 "${word}" tamamlandı! +${formatTL(7500 + wordBonus)} & +1 🔑 Anahtar!`);
                                 activeWordIndex = (activeWordIndex + 1) % FINANCE_WORDS.length;
                                 collectedLetterCount = 0;
@@ -3330,11 +3362,15 @@
                             tokensCollectedInRun++;
                             score += 2 * rewardMult;
                             scoreDisplay.textContent = String(score);
+                            if (score > highScore) {
+                                highScore = score;
+                                highScoreDisplay.textContent = String(highScore);
+                            }
                             const starExtra = petPerk === 'star_bonus_tl' ? petVal : 0;
                             const rallyExtra = rallyTimer > 0 ? 1200 : 0;
                             portfolioTL += ((goldRushTimer > 0 ? 3000 : 1500) + starExtra + rallyExtra) * rewardMult;
-                            spawnFxBurst(tok.x, tok.y, '#fbbf24', 8);
                             updatePortfolioUI();
+                            spawnFxBurst(tok.x, tok.y, '#fbbf24', 8);
                             playSound('score');
                         }
                     }
@@ -3364,9 +3400,13 @@
                             rc.collected = true;
                             score += 1 * rewardMult;
                             scoreDisplay.textContent = String(score);
+                            if (score > highScore) {
+                                highScore = score;
+                                highScoreDisplay.textContent = String(highScore);
+                            }
                             portfolioTL += 1200 * rewardMult;
-                            spawnFxBurst(rc.x, rc.y, '#fde047', 6);
                             updatePortfolioUI();
+                            spawnFxBurst(rc.x, rc.y, '#fde047', 6);
                             playSound('score');
                         }
                     }
@@ -3521,7 +3561,6 @@
                 const tier = activeTrail.tier || 1;
                 const baseWidth = activeTrail.width || (3.2 + tier * 0.45);
 
-                // 1) Görseldeki gibi her trail segmentinin altında belirgin dikey borsa alanı dolgusu
                 for (let i = 1; i < trailPoints.length; i++) {
                     const p0 = trailPoints[i - 1];
                     const p1 = trailPoints[i];
@@ -3548,7 +3587,6 @@
                     ctx.restore();
                 }
 
-                // 2) Ana trail çizgisi (varsayılan: yukarı yeşil, aşağı kırmızı; diğerleri kademeli ve desenli)
                 ctx.save();
                 ctx.lineCap = 'round';
                 ctx.lineJoin = 'round';
@@ -3578,7 +3616,6 @@
                 }
                 ctx.restore();
 
-                // 3) FX açıksa trail boyunca kademeli özel efektler
                 if (fxEnabled) {
                     const step = Math.max(2, 7 - tier);
                     for (let i = 2; i < trailPoints.length; i += step) {
@@ -3641,7 +3678,6 @@
                     const bottomH = Math.max(0, playableH - bottomTop);
 
                     ctx.save();
-                    // Üst bariyer (sade arz / direnç bloğu)
                     if (obs.gapTop > 0) {
                         const topGrad = ctx.createLinearGradient(0, 0, 0, obs.gapTop);
                         topGrad.addColorStop(0, hexToRgba(pal.red, currentTheme === 'dark' ? 0.16 : 0.11));
@@ -3653,7 +3689,6 @@
                         ctx.lineWidth = 1.5;
                         ctx.strokeRect(obs.x + 0.5, 0.5, Math.max(2, obs.width - 1), Math.max(2, obs.gapTop - 1));
 
-                        // Alt kenar direnç çizgisi
                         ctx.strokeStyle = pal.red;
                         ctx.lineWidth = 2.2;
                         ctx.beginPath();
@@ -3675,7 +3710,6 @@
                         }
                     }
 
-                    // Alt bariyer (sade talep / destek bloğu)
                     if (bottomH > 0) {
                         const botGrad = ctx.createLinearGradient(0, bottomTop, 0, playableH);
                         botGrad.addColorStop(0, hexToRgba(pal.green, currentTheme === 'dark' ? 0.16 : 0.11));
@@ -3687,7 +3721,6 @@
                         ctx.lineWidth = 1.5;
                         ctx.strokeRect(obs.x + 0.5, bottomTop + 0.5, Math.max(2, obs.width - 1), Math.max(2, bottomH - 1));
 
-                        // Üst kenar destek çizgisi
                         ctx.strokeStyle = pal.green;
                         ctx.lineWidth = 2.2;
                         ctx.beginPath();
@@ -3711,7 +3744,6 @@
                     ctx.restore();
                 }
 
-                // Harf jetonları
                 for (let lt of letterTokens) {
                     if (lt.collected) continue;
                     const by = lt.y + Math.sin(frameCount * 0.08 + lt.bobPhase) * 4;
@@ -3732,7 +3764,6 @@
                     ctx.restore();
                 }
 
-                // Yıldız (★) altın jetonları
                 for (let tok of insiderTokens) {
                     if (tok.collected) continue;
                     const by = tok.y + Math.sin(frameCount * 0.09 + tok.bobPhase) * 4;
@@ -3771,7 +3802,6 @@
                     ctx.restore();
                 }
 
-                // Gold Rush / Roket altınları
                 for (let rc of rushCoins) {
                     if (rc.collected) continue;
                     const ry = rc.y + Math.sin(frameCount * 0.12 + rc.phase) * 3;
@@ -3792,7 +3822,6 @@
                     ctx.restore();
                 }
 
-                // Power-up küreleri
                 for (let pup of powerUps) {
                     if (pup.collected) continue;
                     const bobY = pup.y + Math.sin(pup.bobPhase) * 4;
@@ -3963,7 +3992,6 @@
                 bodyGrad.addColorStop(0.7, skin.coinEnd || pal.coinGradEnd);
                 bodyGrad.addColorStop(1, '#111827');
 
-                // Dış metalik kasa
                 ctx.beginPath();
                 ctx.arc(0, 0, r, 0, Math.PI * 2);
                 ctx.fillStyle = bodyGrad;
@@ -3972,14 +4000,12 @@
                 ctx.strokeStyle = skin.ring || pal.green;
                 ctx.stroke();
 
-                // İç sade bezel halkası
                 ctx.beginPath();
                 ctx.arc(0, 0, r * 0.78, 0, Math.PI * 2);
                 ctx.strokeStyle = currentTheme === 'dark' ? 'rgba(255, 255, 255, 0.24)' : 'rgba(15, 23, 42, 0.16)';
                 ctx.lineWidth = 1.1;
                 ctx.stroke();
 
-                // Üst cam parlama yansıması
                 ctx.save();
                 ctx.beginPath();
                 ctx.ellipse(-r * 0.18, -r * 0.42, r * 0.46, r * 0.19, -0.22, 0, Math.PI * 2);
@@ -3987,7 +4013,6 @@
                 ctx.fill();
                 ctx.restore();
 
-                // Merkez ₺ simgesi (hafif derinlik gölgesi ile)
                 const symColor = skin.symbol || pal.coinSymbol;
                 ctx.font = `800 ${Math.round(r * 1.02)}px "JetBrains Mono", monospace`;
                 ctx.textAlign = 'center';
@@ -4000,7 +4025,6 @@
                 drawPlayerHat(r);
                 ctx.restore();
 
-                // FX parçacıkları
                 for (let pt of fxParticles) {
                     ctx.save();
                     ctx.globalAlpha = Math.max(0, Math.min(1, pt.life));
@@ -4017,7 +4041,6 @@
                 const chartW = Math.max(100, width - rightAxisWidth);
                 const playableH = Math.max(100, height - bottomAxisHeight);
 
-                // Alt zaman sütunu (sade terminal çizgisi + ince tick işaretleri)
                 ctx.fillStyle = pal.axisBg;
                 ctx.fillRect(0, playableH, width, bottomAxisHeight);
                 ctx.strokeStyle = pal.axisBorder;
@@ -4046,7 +4069,6 @@
                     ctx.fillText(label, tx, playableH + bottomAxisHeight * 0.5 + 2);
                 }
 
-                // Sağ fiyat sütunu (sade borsa kademeleri + ince tick çizgileri)
                 ctx.fillStyle = pal.axisBg;
                 ctx.fillRect(chartW, 0, rightAxisWidth, playableH);
                 ctx.strokeStyle = pal.axisBorder;
@@ -4075,7 +4097,6 @@
                     ctx.fillText(rateVal.toFixed(2), chartW + 8, labelY);
                 }
 
-                // Yatay kesikli kur çizgisi ve sade sağ fiyat etiketi
                 const currentRate = yToExchangeRate(player.y);
                 const isRising = player.vy <= 0;
                 const markerColor = isRising ? pal.green : pal.red;
@@ -4153,7 +4174,6 @@
                 requestAnimationFrame(gameLoop);
             }
 
-            // Etkileşim & Modal Kontrolleri
             function anyModalOpen() {
                 return !leaderboardModal.classList.contains('hidden') || !marketModal.classList.contains('hidden');
             }
@@ -4284,9 +4304,14 @@
             });
             resetLocalScoresBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                localStorage.removeItem(STORAGE_KEYS.localScores);
+                try {
+                    localStorage.removeItem(STORAGE_KEYS.localScores);
+                } catch (err) {}
+                highScore = 0;
+                highScoreDisplay.textContent = '0';
+                persistAllProgress();
                 renderLeaderboards();
-                showToast('🗑️ Yerel skorlar sıfırlandı.');
+                showToast('🗑️ Yerel skorlar ve rekor sıfırlandı.');
             });
 
             shareCardBtn.addEventListener('click', (e) => {
@@ -4331,7 +4356,6 @@
                 window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
             });
 
-            // Bülten & Seans Sayacı
             let tickerIdx = 0;
             setInterval(() => {
                 tickerIdx = (tickerIdx + 1) % NEWS_HEADLINES.length;
@@ -4352,7 +4376,6 @@
             updateSessionCountdown();
             setInterval(updateSessionCountdown, 1000);
 
-            // İlk açılış kurulumu
             resizeCanvas();
             resetGame();
             updateFxUI();
