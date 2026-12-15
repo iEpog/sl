@@ -1,0 +1,3369 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#090d16">
+    <meta name="description" content="Save Lira ₺ — Dolar/TL grafiğiyle dalga geçen mizahi ekonomi parodisi ve Kur Kalkanı Savunma oyunu. Zam etiketlerini sektir, kelimeleri tamamla ve kasa aç!">
+    <meta name="keywords" content="Save Lira, USD TRY oyunu, dolar tl parodi, zam savunma oyunu, tarayıcı oyunu, ekonomi mizah">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://lira.qd.je/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lira.qd.je/">
+    <meta property="og:title" content="Save Lira ₺ — Kur Kalkanı Kulesi">
+    <meta property="og:description" content="Dolar/TL grafiğiyle dalga geçen mizahi savunma oyunu! Üzerine gelen zamları dönen kalkanla sektir ve yastık altı kasasını büyüt.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://lira.qd.je/">
+    <meta name="twitter:title" content="Save Lira ₺ — Kur Kalkanı Kulesi">
+    <meta name="twitter:description" content="Dolar/TL grafiğiyle dalga geçen mizahi savunma oyunu! Üzerine gelen zamları dönen kalkanla sektir ve yastık altı kasasını büyüt.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23090d16'/%3E%3Ccircle cx='64' cy='64' r='42' fill='%23f59e0b' stroke='%2300e676' stroke-width='6'/%3E%3Ctext x='64' y='82' font-size='52' font-family='monospace' font-weight='800' fill='%23090d16' text-anchor='middle'%3E%E2%82%BA%3C/text%3E%3C/svg%3E">
+    <title>Save Lira ₺ — Kur Kalkanı Kulesi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Save Lira ₺ — Kur Kalkanı Kulesi",
+      "url": "https://lira.qd.je/",
+      "genre": ["Arcade", "Parody"],
+      "playMode": "SinglePlayer",
+      "applicationCategory": "Game",
+      "operatingSystem": "Web Browser",
+      "inLanguage": "tr",
+      "author": {
+        "@type": "Person",
+        "name": "@kys.xd",
+        "url": "https://instagram.com/kys.xd"
+      }
+    }
+    </script>
+    <style>
+        :root {
+            --bg-main: #090d16;
+            --bg-panel: rgba(15, 22, 36, 0.96);
+            --bg-header: rgba(11, 16, 28, 0.97);
+            --bg-subcard: rgba(20, 29, 47, 0.85);
+            --border-color: rgba(255, 255, 255, 0.12);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --green-up: #00e676;
+            --red-down: #ff3b5c;
+            --gold-accent: #f59e0b;
+            --cyan-accent: #00f0ff;
+            --btn-bg: rgba(255, 255, 255, 0.06);
+            --btn-hover: rgba(255, 255, 255, 0.13);
+            --input-bg: rgba(9, 13, 22, 0.85);
+            --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.75);
+        }
+
+        [data-theme="light"] {
+            --bg-main: #f4f7fb;
+            --bg-panel: rgba(255, 255, 255, 0.98);
+            --bg-header: rgba(255, 255, 255, 0.97);
+            --bg-subcard: #eef3f9;
+            --border-color: rgba(15, 23, 42, 0.14);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --green-up: #059669;
+            --red-down: #e11d48;
+            --gold-accent: #d97706;
+            --cyan-accent: #0284c7;
+            --btn-bg: #e2e8f0;
+            --btn-hover: #cbd5e1;
+            --input-bg: #ffffff;
+            --shadow-card: 0 20px 50px rgba(15, 23, 42, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            touch-action: none;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        button, input {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .terminal-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 14px;
+            background: var(--bg-header);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 20;
+            flex-shrink: 0;
+        }
+
+        .pair-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .pair-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 9px;
+            border-radius: 8px;
+            background: rgba(0, 230, 118, 0.12);
+            border: 1px solid rgba(0, 230, 118, 0.35);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 0.8rem;
+            color: var(--green-up);
+            white-space: nowrap;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green-up);
+            box-shadow: 0 0 8px var(--green-up);
+            animation: pulseDot 1.4s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.8); }
+        }
+
+        .live-rate-pill {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .rate-source-tag {
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 4px;
+            background: var(--btn-bg);
+            color: var(--text-secondary);
+        }
+
+        .hud-stats {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            padding: 3px 8px;
+            border-radius: 8px;
+            background: var(--bg-subcard);
+            border: 1px solid var(--border-color);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .stat-box.clickable-stat {
+            cursor: pointer;
+            transition: border-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .stat-box.clickable-stat:hover {
+            border-color: var(--gold-accent);
+        }
+
+        .stat-box.clickable-stat:active {
+            transform: scale(0.96);
+        }
+
+        .stat-label {
+            font-size: 0.55rem;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            font-weight: 700;
+        }
+
+        .stat-val {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .hud-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hud-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 7px 10px;
+            border-radius: 9px;
+            background-color: var(--btn-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+
+        .hud-btn:hover {
+            background-color: var(--btn-hover);
+        }
+
+        .hud-btn:active {
+            transform: scale(0.96);
+        }
+
+        .news-ticker-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 4px 14px;
+            background: var(--bg-subcard);
+            border-bottom: 1px solid var(--border-color);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            overflow: hidden;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .ticker-tag {
+            color: var(--gold-accent);
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .ticker-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+        }
+
+        .session-countdown {
+            color: var(--cyan-accent);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        #chartContainer {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        #gameCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .active-buffs-hud {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .buff-pill {
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .word-tracker-hud {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 12px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            z-index: 10;
+            pointer-events: none;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        .word-pill-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            font-weight: 800;
+            color: var(--cyan-accent);
+            margin-right: 2px;
+        }
+
+        .word-slot {
+            width: 22px;
+            height: 24px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 800;
+            background: var(--bg-subcard);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .word-slot.collected {
+            background: rgba(0, 230, 118, 0.18);
+            border-color: var(--green-up);
+            color: var(--green-up);
+        }
+
+        .overlay-screen {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            background: rgba(5, 8, 15, 0.72);
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
+            z-index: 30;
+            overflow-y: auto;
+        }
+
+        .disclaimer-overlay {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(5, 8, 15, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 80;
+        }
+
+        .terminal-card {
+            width: 100%;
+            max-width: 540px;
+            max-height: 90dvh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .terminal-card::-webkit-scrollbar {
+            display: none;
+        }
+
+        .market-card-fixed {
+            overflow: hidden;
+        }
+
+        .card-header-tag {
+            display: inline-flex;
+            align-self: flex-start;
+            padding: 4px 8px;
+            border-radius: 7px;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.28);
+            color: var(--cyan-accent);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 800;
+        }
+
+        .card-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            color: var(--text-primary);
+        }
+
+        .card-subtitle {
+            font-size: 0.8rem;
+            line-height: 1.45;
+            color: var(--text-secondary);
+        }
+
+        .legal-scroll-box {
+            background: var(--bg-subcard);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 0.74rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            max-height: 210px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .legal-scroll-box strong {
+            color: var(--text-primary);
+        }
+
+        .legal-check-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 9px 11px;
+            border-radius: 10px;
+            background: var(--bg-subcard);
+            border: 1px solid var(--border-color);
+            font-size: 0.76rem;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .legal-check-row input {
+            margin-top: 2px;
+            width: 16px;
+            height: 16px;
+            accent-color: var(--green-up);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .loader-track {
+            width: 100%;
+            height: 7px;
+            border-radius: 999px;
+            background: var(--bg-subcard);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .loader-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--cyan-accent), var(--green-up));
+            transition: width 0.2s ease;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .trader-input {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .trader-input:focus {
+            border-color: var(--cyan-accent);
+        }
+
+        .leverage-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .lev-btn {
+            padding: 8px 6px;
+            border-radius: 9px;
+            background-color: var(--btn-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .lev-btn.active {
+            background-color: var(--green-up);
+            border-color: var(--green-up);
+            color: #04130a;
+        }
+
+        .missions-box {
+            background: var(--bg-subcard);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .missions-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--gold-accent);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .mission-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.74rem;
+            color: var(--text-primary);
+        }
+
+        .mission-item.done {
+            color: var(--green-up);
+            text-decoration: line-through;
+            opacity: 0.85;
+        }
+
+        .mission-prog {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .primary-btn {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #00e676 0%, #00b862 100%);
+            color: #03150b;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(0, 230, 118, 0.32);
+            transition: transform 0.12s ease, filter 0.15s ease;
+        }
+
+        .primary-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .primary-btn:hover:not(:disabled) {
+            filter: brightness(1.06);
+        }
+
+        .primary-btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .action-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .secondary-btn {
+            padding: 9px 12px;
+            border-radius: 10px;
+            background-color: var(--btn-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .secondary-btn:hover {
+            background-color: var(--btn-hover);
+        }
+
+        .danger-btn {
+            color: var(--red-down);
+            border-color: rgba(255, 59, 92, 0.35);
+        }
+
+        .controls-hint {
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--text-secondary);
+        }
+
+        .gameover-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .metric-card {
+            background: var(--bg-subcard);
+            border: 1px solid var(--border-color);
+            border-radius: 11px;
+            padding: 9px 8px;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .metric-label {
+            font-size: 0.62rem;
+            color: var(--text-secondary);
+            margin-bottom: 3px;
+        }
+
+        .metric-val {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .rank-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: var(--bg-subcard);
+            border: 1px solid var(--border-color);
+            font-size: 0.76rem;
+        }
+
+        .link-btn {
+            background: none;
+            border: none;
+            color: var(--cyan-accent);
+            font-weight: 700;
+            font-size: 0.74rem;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .share-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .share-mini-btn {
+            padding: 8px 6px;
+            border-radius: 9px;
+            background-color: var(--btn-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .leaderboard-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .market-tabs {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
+        }
+
+        .market-tab-btn {
+            padding: 7px 3px;
+            border-radius: 9px;
+            background: var(--btn-bg);
+            border: 1px solid var(--border-color);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .market-tab-btn.active {
+            background: var(--cyan-accent);
+            border-color: var(--cyan-accent);
+            color: #04121a;
+        }
+
+        .case-panel-box {
+            background: var(--bg-subcard);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .case-hero-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: rgba(245, 158, 11, 0.10);
+            border: 1px solid rgba(245, 158, 11, 0.32);
+        }
+
+        .case-hero-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--gold-accent);
+        }
+
+        .case-guide-text {
+            font-size: 0.72rem;
+            line-height: 1.4;
+            color: var(--text-secondary);
+        }
+
+        .case-reel-viewport {
+            position: relative;
+            height: 80px;
+            border-radius: 11px;
+            background: var(--bg-main);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .case-reel-pointer {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            transform: translateX(-50%);
+            background: var(--gold-accent);
+            box-shadow: 0 0 10px var(--gold-accent);
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .case-reel-track {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-left: 16px;
+            transition: transform 1.8s cubic-bezier(0.12, 0.85, 0.22, 1);
+            will-change: transform;
+        }
+
+        .case-reel-chip {
+            flex-shrink: 0;
+            width: 110px;
+            height: 64px;
+            padding: 6px;
+            border-radius: 9px;
+            background: var(--bg-subcard);
+            border: 1px solid var(--border-color);
+            font-family: 'JetBrains Mono', monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            text-align: center;
+            color: var(--text-primary);
+        }
+
+        .case-chip-icon {
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        .case-chip-name {
+            font-size: 0.64rem;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .case-chip-tag {
+            font-size: 0.55rem;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-secondary);
+        }
+
+        .case-result-banner {
+            padding: 8px 10px;
+            border-radius: 9px;
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid rgba(0, 240, 255, 0.25);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-align: center;
+        }
+
+        .case-actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .case-tier-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .case-tier-btn {
+            padding: 7px 6px;
+            border-radius: 9px;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .case-tier-btn.active {
+            border-color: var(--gold-accent);
+            background: rgba(245, 158, 11, 0.14);
+            color: var(--gold-accent);
+        }
+
+        .leaderboard-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1 1 auto;
+            min-height: 0;
+            max-height: 270px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-right: 2px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-color) transparent;
+        }
+
+        .leaderboard-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .leaderboard-list::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 999px;
+        }
+
+        .lb-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 10px;
+            border-radius: 10px;
+            background: var(--bg-subcard);
+            border: 1px solid var(--border-color);
+            min-width: 0;
+        }
+
+        .lb-row.is-user {
+            border-color: var(--green-up);
+        }
+
+        .lb-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .lb-left > div {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .lb-pos {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .item-preview-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .lb-name {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .lb-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            color: var(--text-secondary);
+        }
+
+        .lb-score {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 0.84rem;
+            color: var(--green-up);
+            flex-shrink: 0;
+        }
+
+        .toast-banner {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--bg-panel);
+            color: var(--text-primary);
+            border: 1px solid var(--green-up);
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 90;
+            white-space: nowrap;
+        }
+
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            .terminal-topbar {
+                padding: 5px 8px;
+                gap: 4px;
+                flex-wrap: wrap;
+            }
+            .pair-group {
+                gap: 5px;
+            }
+            .pair-badge {
+                padding: 4px 6px;
+                font-size: 0.68rem;
+                gap: 4px;
+            }
+            .live-rate-pill {
+                font-size: 0.7rem;
+            }
+            .btn-text-hide, .rate-source-tag {
+                display: none;
+            }
+            .hud-stats {
+                gap: 4px;
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+            .hud-stats::-webkit-scrollbar {
+                display: none;
+            }
+            .stat-box {
+                padding: 2px 5px;
+                border-radius: 6px;
+                flex: 1 1 0;
+                min-width: 0;
+                align-items: center;
+            }
+            .stat-label {
+                font-size: 0.46rem;
+            }
+            .stat-val {
+                font-size: 0.66rem;
+                white-space: nowrap;
+            }
+            .hud-actions {
+                gap: 4px;
+            }
+            .hud-btn {
+                padding: 5px 7px;
+                border-radius: 7px;
+                font-size: 0.72rem;
+                min-height: 32px;
+            }
+            .news-ticker-bar {
+                padding: 3px 8px;
+                gap: 6px;
+                font-size: 0.6rem;
+            }
+            .session-countdown {
+                display: none;
+            }
+            .word-tracker-hud {
+                right: 8px;
+                top: 8px;
+                padding: 4px 6px;
+                gap: 3px;
+                border-radius: 9px;
+            }
+            .word-pill-badge {
+                display: none;
+            }
+            .word-slot {
+                width: 17px;
+                height: 19px;
+                font-size: 0.64rem;
+                border-radius: 4px;
+            }
+            .active-buffs-hud {
+                top: 8px;
+                left: 8px;
+                gap: 4px;
+                max-width: calc(100% - 145px);
+            }
+            .buff-pill {
+                padding: 3px 6px;
+                font-size: 0.6rem;
+            }
+            .terminal-card {
+                padding: 13px;
+                max-height: 92dvh;
+                border-radius: 14px;
+                gap: 8px;
+            }
+            .card-title {
+                font-size: 1.28rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="terminal-topbar">
+        <div class="pair-group">
+            <div class="pair-badge">
+                <span class="live-dot"></span>
+                <span>USD/TRY</span>
+            </div>
+            <div class="live-rate-pill">
+                <span id="liveRateHeader">₺51.2316</span>
+                <span id="rateSourceBadge" class="rate-source-tag">CANLI</span>
+            </div>
+        </div>
+
+        <div class="hud-stats">
+            <div class="stat-box">
+                <span class="stat-label">CAN</span>
+                <span id="livesDisplay" class="stat-val" style="color: var(--red-down);">❤️❤️❤️</span>
+            </div>
+            <div class="stat-box clickable-stat" id="yastikBozdurBox" title="Yastık altından bozdur (+₺2.500)">
+                <span class="stat-label">YASTIK ALTI</span>
+                <span id="portfolioDisplay" class="stat-val" style="color: var(--cyan-accent);">₺0</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">ANAHTAR</span>
+                <span id="keysDisplay" class="stat-val" style="color: var(--gold-accent);">🔑 1</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">SERİ</span>
+                <span id="streakDisplay" class="stat-val" style="color: var(--green-up);">0x</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">DALGA</span>
+                <span id="scoreDisplay" class="stat-val">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">REKOR</span>
+                <span id="highScoreDisplay" class="stat-val" style="color: var(--gold-accent);">0</span>
+            </div>
+        </div>
+
+        <div class="hud-actions">
+            <button id="leaderboardOpenBtn" class="hud-btn" type="button" title="Liderlik Tablosu">
+                <span>🏆</span>
+                <span class="btn-text-hide">Sıralama</span>
+            </button>
+            <button id="marketOpenBtn" class="hud-btn" type="button" title="Market">
+                <span>🛒</span>
+                <span class="btn-text-hide">Market</span>
+            </button>
+            <button id="topFxToggleBtn" class="hud-btn" type="button" title="Efektleri Aç/Kapat">
+                <span>✨</span>
+                <span id="topFxLabel" class="btn-text-hide">FX: AÇIK</span>
+            </button>
+            <button id="themeToggleBtn" class="hud-btn" type="button" title="Temayı Değiştir">
+                <span id="themeIcon">☀️</span>
+                <span id="themeLabel" class="btn-text-hide">Aydınlık</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="news-ticker-bar">
+        <span class="ticker-tag">PİYASA BÜLTENİ</span>
+        <span id="newsTickerText" class="ticker-text">Dönen kalkanla gelen zamları sektir! BIST, SWAP, BOĞA, KASA, FAİZ kelimelerini tamamla ve 🔑 anahtar kap.</span>
+        <span id="sessionTimerDisplay" class="session-countdown">SEANS 23:59:59</span>
+    </div>
+
+    <main id="chartContainer">
+        <canvas id="gameCanvas"></canvas>
+        <div id="activeBuffsHud" class="active-buffs-hud"></div>
+        <div id="wordTrackerHud" class="word-tracker-hud"></div>
+
+        <!-- Başlangıç Ekranı -->
+        <div id="startScreen" class="overlay-screen hidden">
+            <div class="terminal-card">
+                <span class="card-header-tag">KUR KALKANI &amp; ZAM SAVUNMA KULESİ</span>
+                <h1 class="card-title">SAVE LIRA ₺</h1>
+                <p class="card-subtitle">
+                    Merkezdeki <strong style="color: var(--gold-accent);">₺</strong> çekirdeğini koru! Dört bir yandan üzerine uçuşan <strong>ZAM ETİKETLERİ</strong>ni dönen kalkanla sektirip patlat, harfleri topla ve yastık altı kasasını büyüt.
+                </p>
+
+                <div class="input-group">
+                    <label class="input-label" for="nicknameInput">Savunmacı Rumuzu</label>
+                    <input id="nicknameInput" class="trader-input" type="text" maxlength="18" placeholder="YastikAlti_TR" autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <span class="input-label">Piyasa Modu (Zam Hızı &amp; Kazanç)</span>
+                    <div class="leverage-row" id="leverageGroup">
+                        <button type="button" class="lev-btn active" data-lev="1">1x SİNİRLİ</button>
+                        <button type="button" class="lev-btn" data-lev="5">5x GECE 03:00</button>
+                        <button type="button" class="lev-btn" data-lev="10">10x FOMO</button>
+                    </div>
+                </div>
+
+                <div class="missions-box">
+                    <div class="missions-title">
+                        <span>📋 GÜNLÜK SAVUNMA GÖREVLERİ</span>
+                        <span id="missionsDoneBadge">0/3</span>
+                    </div>
+                    <div id="dailyMissionsList"></div>
+                </div>
+
+                <button id="startBtn" class="primary-btn" type="button">KALKANI DEVREYE AL (BAŞLA)</button>
+
+                <div class="action-row">
+                    <button id="startLeaderboardBtn" class="secondary-btn" type="button">🏆 Liderlik Tablosu</button>
+                    <button id="startMarketBtn" class="secondary-btn" type="button">🛒 Market &amp; Kasa</button>
+                </div>
+
+                <a href="https://instagram.com/kys.xd" target="_blank" rel="noopener noreferrer" class="secondary-btn">
+                    <span>📸 Yapımcı: @kys.xd</span>
+                </a>
+
+                <div class="controls-hint">[FARE / DOKUNMATİK AÇI] • [A/D veya ←/→] • [BOŞLUK ŞOK DALGASI]</div>
+            </div>
+        </div>
+
+        <!-- Oyun Bitiş Ekranı -->
+        <div id="gameOverScreen" class="overlay-screen hidden">
+            <div class="terminal-card">
+                <span class="card-header-tag" style="color: var(--red-down); border-color: rgba(255,59,92,0.35); background: rgba(255,59,92,0.12);">SAVUNMA DELİNDİ</span>
+                <h2 class="card-title">MAAŞ ERİDİ!</h2>
+                <p id="crashReasonText" class="card-subtitle">Zam dalgası çekirdeğe ulaştı.</p>
+
+                <div class="gameover-metrics">
+                    <div class="metric-card">
+                        <div class="metric-label">DALGA</div>
+                        <div id="finalScoreVal" class="metric-val" style="color: var(--green-up);">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">EN İYİ</div>
+                        <div id="finalHighScoreVal" class="metric-val" style="color: var(--gold-accent);">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">SON KUR</div>
+                        <div id="finalRateVal" class="metric-val">₺51.23</div>
+                    </div>
+                </div>
+
+                <div class="rank-banner">
+                    <span>Rütbe: <strong id="traderRankText" style="color: var(--cyan-accent);">İlk Zamda Devrilen</strong></span>
+                    <button id="viewFullLeaderboardLink" class="link-btn" type="button">Sıralamayı Gör</button>
+                </div>
+
+                <button id="restartBtn" class="primary-btn" type="button">YENİ VARDİYA BAŞLAT</button>
+
+                <div class="action-row">
+                    <button id="copyScoreBtn" class="secondary-btn" type="button">📋 Skoru Kopyala</button>
+                    <button id="gameOverMarketBtn" class="secondary-btn" type="button">🛒 Market</button>
+                </div>
+
+                <div class="share-strip">
+                    <button id="shareCardBtn" class="share-mini-btn" type="button">🖼️ PNG Kart</button>
+                    <button id="shareXBtn" class="share-mini-btn" type="button">𝕏 Paylaş</button>
+                    <button id="shareWaBtn" class="share-mini-btn" type="button">💬 WhatsApp</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Liderlik Tablosu Modalı -->
+        <div id="leaderboardModal" class="overlay-screen hidden">
+            <div class="terminal-card">
+                <div class="leaderboard-header-row">
+                    <span class="card-header-tag">SAVUNMA LİDERLİK TABLOSU</span>
+                    <button id="closeLeaderboardBtn" class="hud-btn" type="button">✕ Kapat</button>
+                </div>
+                <h2 class="card-title" style="font-size: 1.3rem;">EN İYİ SAVUNMACILAR</h2>
+                <p class="card-subtitle">Yerel dalga rekorların piyasa rakipleriyle yarışır.</p>
+
+                <div id="leaderboardList" class="leaderboard-list"></div>
+
+                <div class="action-row">
+                    <button id="modalCopyBtn" class="secondary-btn" type="button">📋 Rekoru Kopyala</button>
+                    <button id="resetLocalScoresBtn" class="secondary-btn danger-btn" type="button">🗑️ Skorları Sıfırla</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Modalı -->
+        <div id="marketModal" class="overlay-screen hidden">
+            <div class="terminal-card market-card-fixed">
+                <div class="leaderboard-header-row">
+                    <span class="card-header-tag">50 TRAİL • 50 SKİN • 40 ŞAPKA • 40 PET</span>
+                    <div style="display:flex; gap:6px;">
+                        <button id="fxToggleBtn" class="hud-btn" type="button" title="Özel Efektler">✨ FX: AÇIK</button>
+                        <button id="closeMarketBtn" class="hud-btn" type="button">✕ Kapat</button>
+                    </div>
+                </div>
+                <h2 class="card-title" style="font-size: 1.3rem;">MARKET</h2>
+                <p class="card-subtitle">
+                    Yastık Altı: <strong id="marketPortfolioVal" style="color: var(--cyan-accent);">₺0</strong> • Anahtar: <strong id="marketKeysVal" style="color: var(--gold-accent);">🔑 1</strong>
+                </p>
+
+                <div class="market-tabs" id="marketTabs">
+                    <button type="button" class="market-tab-btn active" data-tab="skins">Skin</button>
+                    <button type="button" class="market-tab-btn" data-tab="trails">50 Trail</button>
+                    <button type="button" class="market-tab-btn" data-tab="hats">40 Şapka</button>
+                    <button type="button" class="market-tab-btn" data-tab="pets">40 Pet</button>
+                    <button type="button" class="market-tab-btn" data-tab="case">📦 Kasa</button>
+                </div>
+
+                <div id="caseSectionPanel" class="case-panel-box hidden">
+                    <div class="case-hero-header">
+                        <div>
+                            <div id="caseTierTitle" class="case-hero-title">📦 STANDART KASA</div>
+                            <div id="caseTierSubtitle" class="case-guide-text">Her kategoriden 20 özel eşya (Toplam 80 Kasa Özel Eşyası)</div>
+                        </div>
+                        <span id="caseTierOddsBadge" class="card-header-tag" style="margin:0;">%82 EŞYA</span>
+                    </div>
+                    <div class="case-tier-strip" id="caseTierStrip">
+                        <button type="button" class="case-tier-btn active" data-case-tier="standard">
+                            <span>📦 Standart</span>
+                            <span style="opacity:0.75;">₺185.000</span>
+                        </button>
+                        <button type="button" class="case-tier-btn" data-case-tier="vip">
+                            <span>👑 VIP Kasa</span>
+                            <span style="opacity:0.75;">₺420.000</span>
+                        </button>
+                        <button type="button" class="case-tier-btn" data-case-tier="quantum">
+                            <span>⚛️ Kuantum</span>
+                            <span style="opacity:0.75;">₺780.000</span>
+                        </button>
+                    </div>
+                    <div class="case-reel-viewport">
+                        <div class="case-reel-pointer"></div>
+                        <div id="caseReelTrack" class="case-reel-track"></div>
+                    </div>
+                    <div id="caseResultBanner" class="case-result-banner">Anahtar ile ücretsiz aç veya seçili kasayı nakitle aç.</div>
+                    <div class="case-actions-grid">
+                        <button id="openCaseKeyBtn" class="primary-btn" type="button" style="padding:9px 6px; font-size:0.72rem;">🔑 Anahtarla Aç (1 🔑)</button>
+                        <button id="buyAndOpenCaseBtn" class="secondary-btn" type="button" style="padding:9px 6px; font-size:0.72rem; border-color: var(--gold-accent); color: var(--gold-accent);">📦 Kasa Al &amp; Aç</button>
+                    </div>
+                    <div class="action-row">
+                        <button id="buySingleKeyBtn" class="secondary-btn" type="button" style="padding:8px 6px; font-size:0.72rem;">+1 Anahtar Al (₺110.000)</button>
+                        <button id="casePoolInfoBtn" class="secondary-btn" type="button" style="padding:8px 6px; font-size:0.72rem;">🎁 Kasa İçeriğini Gör</button>
+                    </div>
+                </div>
+
+                <div id="marketSkinsList" class="leaderboard-list"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Giriş Yükleme ve Mizah/Sorumluluk Onay Ekranı -->
+    <div id="disclaimerModal" class="disclaimer-overlay">
+        <div class="terminal-card">
+            <span class="card-header-tag">PARODİ &amp; MİZAH BİLDİRİMİ • LIRA.QD.JE</span>
+            <h2 class="card-title">SAVE LIRA ₺ AÇILIYOR</h2>
+            <p class="card-subtitle" id="loaderStatusText">Piyasa mizah motoru ve kalkan fiziği hazırlanıyor...</p>
+            <div class="loader-track">
+                <div id="loaderBarFill" class="loader-fill"></div>
+            </div>
+
+            <div class="legal-scroll-box">
+                <p><strong>1. Tamamıyla Mizah ve Parodi Amaçlıdır:</strong> Bu uygulama tamamen kurgusal, hiciv ve mizah amacıyla oluşturulmuş bir tarayıcı oyunudur; herhangi bir kurum, kişi veya resmi otoriteye yönelik bağlayıcı ya da ciddi bir iddia taşımaz.</p>
+                <p><strong>2. Yatırım veya Finans Tavsiyesi Değildir:</strong> Ekranda görünen kur değerleri, sanal bakiyeler, kaldıraç modları ve piyasa bültenleri oyun mekaniğinin parçasıdır; gerçek yatırım, alım-satım veya finansal tavsiye niteliği taşımaz.</p>
+                <p><strong>3. Sanal Puan ve Kasa Sistemi:</strong> Oyundaki yastık altı bakiyesi, anahtarlar, kasalar, skinler, trailler, şapkalar ve petler tamamen sanal oyun öğeleridir; gerçek parasal karşılığı yoktur.</p>
+                <p><strong>4. Sorumluluk Reddi:</strong> Oyunun oynanmasından veya arayüzdeki esprili metinlerden doğabilecek yorum ve kararların sorumluluğu kullanıcıya aittir.</p>
+                <p><strong>5. Yapımcı Kredisi:</strong> Oyun tasarımı ve arayüz parodisi <strong>@kys.xd</strong> tarafından mizah amaçlı hazırlanmıştır.</p>
+            </div>
+
+            <label class="legal-check-row" for="disclaimerCheckbox">
+                <input id="disclaimerCheckbox" type="checkbox">
+                <span>Bu sitenin tamamen mizah/parodi amaçlı olduğunu ve yatırım tavsiyesi içermediğini okudum, anladım ve kabul ediyorum.</span>
+            </label>
+
+            <button id="acceptDisclaimerBtn" class="primary-btn" type="button" disabled>ONAYLA VE OYUNA GEÇ</button>
+        </div>
+    </div>
+
+    <div id="toastBanner" class="toast-banner">Pano'ya kopyalandı!</div>
+
+    <script>
+        (function () {
+            const STORAGE_KEYS = {
+                theme: 'saveLiraThemeV1',
+                nick: 'saveLiraNickname',
+                highScore: 'saveLiraShieldHighScoreV1',
+                localScores: 'saveLiraShieldLeaderboardV1',
+                missions: 'saveLiraShieldMissionsV1',
+                portfolio: 'saveLiraPortfolioTL',
+                caseKeys: 'saveLiraCaseKeysV1',
+                ownedSkins: 'saveLiraOwnedSkinsV1',
+                equippedSkin: 'saveLiraEquippedSkinV1',
+                ownedTrails: 'saveLiraOwnedTrailsV3',
+                equippedTrail: 'saveLiraEquippedTrailV3',
+                ownedHats: 'saveLiraOwnedHatsV2',
+                equippedHat: 'saveLiraEquippedHatV2',
+                ownedPets: 'saveLiraOwnedPetsV2',
+                equippedPet: 'saveLiraEquippedPetV2',
+                fxEnabled: 'saveLiraFxEnabledV1',
+                legalAccepted: 'saveLiraLegalAcceptedV1'
+            };
+
+            const THEMES = {
+                dark: {
+                    bg: '#090d16',
+                    grid: 'rgba(148, 163, 184, 0.08)',
+                    axisBg: 'rgba(11, 16, 28, 0.92)',
+                    axisBorder: 'rgba(148, 163, 184, 0.16)',
+                    axisText: '#94a3b8',
+                    green: '#00e676',
+                    red: '#ff3b5c',
+                    candleGreen: 'rgba(0, 230, 118, 0.12)',
+                    candleRed: 'rgba(255, 59, 92, 0.12)',
+                    coinGradStart: '#fde68a',
+                    coinGradEnd: '#d97706',
+                    coinSymbol: '#1e1b08'
+                },
+                light: {
+                    bg: '#f4f7fb',
+                    grid: 'rgba(15, 23, 42, 0.07)',
+                    axisBg: 'rgba(255, 255, 255, 0.94)',
+                    axisBorder: 'rgba(15, 23, 42, 0.12)',
+                    axisText: '#475569',
+                    green: '#059669',
+                    red: '#e11d48',
+                    candleGreen: 'rgba(5, 150, 105, 0.10)',
+                    candleRed: 'rgba(225, 29, 72, 0.10)',
+                    coinGradStart: '#fef08a',
+                    coinGradEnd: '#d97706',
+                    coinSymbol: '#451a03'
+                }
+            };
+
+            const FINANCE_WORDS = ['BIST', 'SWAP', 'BOĞA', 'KASA', 'FAİZ'];
+
+            const ZAM_LABELS = [
+                'SİMİT ZAMMI', 'ÇAY ZAMMI', 'KİRA ARTIŞI', 'GECE 03:00',
+                '100 TL GEYİĞİ', 'PAZAR FİYATI', 'DİP YOK', 'PSİKOLOJİK SINIR'
+            ];
+
+            const LIRA_SKINS = [
+                { id: 'classic', name: 'Klasik Lira', icon: '🪙', price: 0, caseOnly: false, tier: 1, ring: '#f59e0b', coinStart: null, coinEnd: null, symbol: null, badge: 'Standart Döküm', aura: null },
+                { id: 'bull_king', name: 'Boğa Kralı', icon: '🐂', price: 24000, caseOnly: false, tier: 1, ring: '#10b981', coinStart: '#064e3b', coinEnd: '#022c22', symbol: '#6ee7b7', badge: 'Boğa Boynuz + Yükseliş FX', aura: 'rgba(16, 185, 129, 0.25)' },
+                { id: 'gold_reserve', name: 'Yastık Altı Rezerv', icon: '🏆', price: 36000, caseOnly: false, tier: 1, ring: '#fbbf24', coinStart: '#fef08a', coinEnd: '#d97706', symbol: '#451a03', badge: '24 Ayar + Parıltı FX', aura: 'rgba(251, 191, 36, 0.28)' },
+                { id: 'cyber_swap', name: 'Siber Swap', icon: '💠', price: 48000, caseOnly: false, tier: 1, ring: '#00f0ff', coinStart: '#0f172a', coinEnd: '#1e1b4b', symbol: '#67e8f9', badge: 'Neon Devre + Halka FX', aura: 'rgba(0, 240, 255, 0.25)' },
+                { id: 'diamond_liquidity', name: 'Elmas Kalkan', icon: '💎', price: 140000, caseOnly: false, tier: 3, ring: '#e0f2fe', coinStart: '#f8fafc', coinEnd: '#94a3b8', symbol: '#0f172a', badge: 'Saf Elmas + Prizma FX', aura: 'rgba(224, 242, 254, 0.34)' },
+                { id: 'omega_lira', name: 'Omega Lira', icon: '🔱', price: 450000, caseOnly: false, tier: 5, ring: '#00f0ff', coinStart: '#1e1b4b', coinEnd: '#090d16', symbol: '#fef08a', badge: 'Omega Çift Halka + Hiper FX', aura: 'rgba(0, 240, 255, 0.42)' },
+                ...Array.from({ length: 20 }, (_, i) => ({
+                    id: `case_s${String(i + 1).padStart(2, '0')}`,
+                    name: `Kasa Özel Skin #${i + 1}`,
+                    icon: ['🛡️', '🦅', '⚛️', '👑', '🐋', '🐲', '🥷', '🪩', '☀️', '🌌', '🦁', '☃️', '🔥', '🌠', '⏳', '🔋', '♦️', '🌩️', '🌟', '♾️'][i % 20],
+                    price: 0,
+                    caseOnly: true,
+                    tier: i >= 10 ? 5 : 4,
+                    ring: ['#00e676', '#fb923c', '#22d3ee', '#facc15', '#c084fc'][i % 5],
+                    coinStart: '#0f172a',
+                    coinEnd: '#090d16',
+                    symbol: '#fef08a',
+                    badge: 'Sadece 📦 Kasadan Düşer',
+                    aura: 'rgba(250, 204, 21, 0.35)'
+                }))
+            ];
+
+            const TRAIL_FX_LIST = [
+                'diamond_gems', 'four_point_stars', 'radar_pulse', 'rising_embers', 'mini_coins',
+                'slash_shards', 'floating_petals', 'ice_crystals', 'pixel_squares', 'bubble_pops',
+                'orbit_satellites', 'constellation_web', 'matrix_bits', 'rainbow_ribbon', 'solar_flare'
+            ];
+
+            function buildAllTrails() {
+                const palette = [
+                    '#00f0ff', '#fbbf24', '#10b981', '#f97316', '#facc15',
+                    '#f43f5e', '#ec4899', '#67e8f9', '#a855f7', '#38bdf8'
+                ];
+                const secondaryPalette = [
+                    '#38bdf8', '#fef08a', '#34d399', '#ef4444', '#fde047',
+                    '#fb7185', '#fbcfe8', '#e0f2fe', '#fde047', '#2dd4bf'
+                ];
+                const trails = [
+                    {
+                        id: 't00_market_ticker',
+                        name: 'Kalkan Kavis İzi',
+                        icon: '🛡️',
+                        price: 0,
+                        caseOnly: false,
+                        tier: 1,
+                        color: '#00e676',
+                        secondaryColor: '#00f0ff',
+                        width: 3.4,
+                        fxType: 'radar_pulse',
+                        badge: 'Varsayılan Kalkan İzi'
+                    }
+                ];
+                for (let idx = 1; idx < 30; idx++) {
+                    const tier = Math.min(5, Math.floor(idx / 6) + 1);
+                    const fx = TRAIL_FX_LIST[idx % TRAIL_FX_LIST.length];
+                    trails.push({
+                        id: `t${String(idx).padStart(2, '0')}_${fx}`,
+                        name: `Kur İzi #${idx + 1}`,
+                        icon: ['✦', '📡', '🔥', '🪙', '⚔️', '🌸', '❄️', '👾', '🫧', '🛰️'][idx % 10],
+                        price: Math.round(18000 * Math.pow(1.13, idx)),
+                        caseOnly: false,
+                        tier,
+                        color: palette[idx % palette.length],
+                        secondaryColor: secondaryPalette[idx % secondaryPalette.length],
+                        width: 3.2 + tier * 0.4,
+                        fxType: fx,
+                        badge: `Seviye ${tier} Efekt`
+                    });
+                }
+                for (let cIdx = 0; cIdx < 20; cIdx++) {
+                    const fx = TRAIL_FX_LIST[cIdx % TRAIL_FX_LIST.length];
+                    trails.push({
+                        id: `case_t${String(cIdx + 1).padStart(2, '0')}`,
+                        name: `Kasa Özel Trail #${cIdx + 1}`,
+                        icon: '📦',
+                        price: 0,
+                        caseOnly: true,
+                        tier: cIdx >= 12 ? 5 : 4,
+                        color: palette[(cIdx + 2) % palette.length],
+                        secondaryColor: secondaryPalette[(cIdx + 4) % secondaryPalette.length],
+                        width: 4.8,
+                        fxType: fx,
+                        badge: 'Sadece 📦 Kasadan Düşer'
+                    });
+                }
+                return trails;
+            }
+
+            const CUSTOM_TRAILS = buildAllTrails();
+
+            const LIRA_HATS = [
+                { id: 'none', name: 'Şapkasız', icon: '○', price: 0, caseOnly: false, tier: 1, badge: 'Sade ₺ çekirdeği' },
+                { id: 'cap', name: 'Pazar Kasketi', icon: '🧢', price: 18500, caseOnly: false, tier: 1, color: '#00f0ff', brim: '#0284c7', badge: 'Pazar savunmacı kasketi' },
+                { id: 'crown', name: 'Yastık Altı Tacı', icon: '👑', price: 92000, caseOnly: false, tier: 2, color: '#fbbf24', brim: '#f43f5e', badge: 'Altın kraliyet tacı' },
+                { id: 'halo', name: 'Ralli Halesi', icon: '😇', price: 143000, caseOnly: false, tier: 3, color: '#fde047', brim: '#eab308', badge: 'Parlayan ralli halesi' },
+                ...Array.from({ length: 20 }, (_, i) => ({
+                    id: `case_h${String(i + 1).padStart(2, '0')}`,
+                    name: `Kasa Özel Şapka #${i + 1}`,
+                    icon: ['👑', '🎩', '🦄', '⚡', '💎', '🐉', '🛸', '🌟', '🔥', '❄️'][i % 10],
+                    price: 0,
+                    caseOnly: true,
+                    tier: i >= 10 ? 5 : 4,
+                    color: ['#fbbf24', '#00f0ff', '#f43f5e', '#a855f7', '#10b981'][i % 5],
+                    brim: '#fde047',
+                    badge: 'Sadece 📦 Kasadan Düşer'
+                }))
+            ];
+
+            const LIRA_PETS = [
+                { id: 'pet_none', name: 'Petsiz', icon: '○', price: 0, caseOnly: false, ring: '#94a3b8', perk: 'none', val: 0, badge: 'Sade savunma' },
+                { id: 'pet_bull_calf', name: 'Minik Boğa', icon: '🐮', price: 27000, caseOnly: false, ring: '#10b981', perk: 'block_cash', val: 850, badge: 'Her sektirmede +₺850 ekstra nakit' },
+                { id: 'pet_owl', name: 'Gece Baykuşu', icon: '🦉', price: 47000, caseOnly: false, ring: '#38bdf8', perk: 'word_bonus', val: 4500, badge: 'Kelime bitirince +₺4.500 ekstra nakit' },
+                { id: 'pet_cosmic_whale', name: 'Kozmik Balina', icon: '🐳', price: 520000, caseOnly: false, ring: '#38bdf8', perk: 'block_cash', val: 1600, badge: 'Her sektirmede +₺1.600 ekstra nakit' },
+                ...Array.from({ length: 20 }, (_, i) => ({
+                    id: `case_p${String(i + 1).padStart(2, '0')}`,
+                    name: `Kasa Özel Pet #${i + 1}`,
+                    icon: ['🐲', '🦄', '🦅', '🐺', '🐳', '🦊', '🦉', '🐉', '🐼', '🦈'][i % 10],
+                    price: 0,
+                    caseOnly: true,
+                    ring: ['#00e676', '#fbbf24', '#00f0ff', '#f43f5e', '#c084fc'][i % 5],
+                    perk: i % 2 === 0 ? 'block_cash' : 'word_bonus',
+                    val: i % 2 === 0 ? 1400 : 9000,
+                    badge: i % 2 === 0 ? 'Kasa Özel • +₺1.400 sektirme' : 'Kasa Özel • +₺9.000 kelime'
+                }))
+            ];
+
+            const CASE_TIERS = {
+                standard: {
+                    id: 'standard',
+                    title: '📦 STANDART KASA',
+                    subtitle: 'Her kategoriden 20 özel eşya (Toplam 80 Kasa Özel Eşyası)',
+                    oddsBadge: '%82 EŞYA',
+                    cashPrice: 185000,
+                    itemChance: 0.82,
+                    cashBonusMult: 1.0
+                },
+                vip: {
+                    id: 'vip',
+                    title: '👑 VIP KASA',
+                    subtitle: 'Yüksek Eşya Şansı • 2x Nakit Ödül Havuzu',
+                    oddsBadge: '%90 EŞYA',
+                    cashPrice: 420000,
+                    itemChance: 0.90,
+                    cashBonusMult: 2.0
+                },
+                quantum: {
+                    id: 'quantum',
+                    title: '⚛️ KUANTUM KASA',
+                    subtitle: 'Neredeyse Kesin Özel Eşya • +2 Anahtar İhtimali',
+                    oddsBadge: '%96 EŞYA',
+                    cashPrice: 780000,
+                    itemChance: 0.96,
+                    cashBonusMult: 3.0
+                }
+            };
+
+            const NEWS_HEADLINES = [
+                'Zamlar dört bir yandan geliyor! Kalkanı çevirip üstlerine sektir, kelimeleri tamamla ve 🔑 kap.',
+                'Üstteki YASTIK ALTI kutusuna tıklayarak anlık harçlık/bozdurma yapabilirsin!',
+                'BOŞLUK tuşuyla veya çift tıklamayla çevredeki zam etiketlerini iten ŞOK DALGASI patlat!',
+                'Gece 03:00 modunda veya yüksek dalgalarda zamlar hızlanır, dikkatli sektir!'
+            ];
+
+            const RIVAL_TRADERS = [
+                { name: 'Gece_03_Nöbetçisi', score: 44, rate: 51.40, date: 'Bugün', isUser: false },
+                { name: 'Simit_Kalkanı', score: 32, rate: 51.18, date: 'Bugün', isUser: false },
+                { name: 'YastikAlti_Lord', score: 24, rate: 51.32, date: 'Bugün', isUser: false },
+                { name: 'Pazar_Savunmacısı', score: 15, rate: 51.05, date: 'Bugün', isUser: false },
+                { name: 'AySonu_Savaşçısı', score: 8, rate: 51.25, date: 'Bugün', isUser: false }
+            ];
+
+            // DOM Referansları
+            const chartContainer = document.getElementById('chartContainer');
+            const canvas = document.getElementById('gameCanvas');
+            const ctx = canvas.getContext('2d');
+
+            const disclaimerModal = document.getElementById('disclaimerModal');
+            const loaderBarFill = document.getElementById('loaderBarFill');
+            const loaderStatusText = document.getElementById('loaderStatusText');
+            const disclaimerCheckbox = document.getElementById('disclaimerCheckbox');
+            const acceptDisclaimerBtn = document.getElementById('acceptDisclaimerBtn');
+
+            const startScreen = document.getElementById('startScreen');
+            const gameOverScreen = document.getElementById('gameOverScreen');
+            const leaderboardModal = document.getElementById('leaderboardModal');
+            const marketModal = document.getElementById('marketModal');
+
+            const startBtn = document.getElementById('startBtn');
+            const restartBtn = document.getElementById('restartBtn');
+            const leaderboardOpenBtn = document.getElementById('leaderboardOpenBtn');
+            const marketOpenBtn = document.getElementById('marketOpenBtn');
+            const startLeaderboardBtn = document.getElementById('startLeaderboardBtn');
+            const startMarketBtn = document.getElementById('startMarketBtn');
+            const gameOverMarketBtn = document.getElementById('gameOverMarketBtn');
+            const viewFullLeaderboardLink = document.getElementById('viewFullLeaderboardLink');
+            const closeLeaderboardBtn = document.getElementById('closeLeaderboardBtn');
+            const closeMarketBtn = document.getElementById('closeMarketBtn');
+
+            const fxToggleBtn = document.getElementById('fxToggleBtn');
+            const topFxToggleBtn = document.getElementById('topFxToggleBtn');
+            const topFxLabel = document.getElementById('topFxLabel');
+            const marketTabs = document.getElementById('marketTabs');
+            const marketSkinsList = document.getElementById('marketSkinsList');
+            const marketPortfolioVal = document.getElementById('marketPortfolioVal');
+            const marketKeysVal = document.getElementById('marketKeysVal');
+
+            const caseSectionPanel = document.getElementById('caseSectionPanel');
+            const caseTierStrip = document.getElementById('caseTierStrip');
+            const caseTierTitle = document.getElementById('caseTierTitle');
+            const caseTierSubtitle = document.getElementById('caseTierSubtitle');
+            const caseTierOddsBadge = document.getElementById('caseTierOddsBadge');
+            const caseReelTrack = document.getElementById('caseReelTrack');
+            const caseResultBanner = document.getElementById('caseResultBanner');
+            const openCaseKeyBtn = document.getElementById('openCaseKeyBtn');
+            const buyAndOpenCaseBtn = document.getElementById('buyAndOpenCaseBtn');
+            const buySingleKeyBtn = document.getElementById('buySingleKeyBtn');
+            const casePoolInfoBtn = document.getElementById('casePoolInfoBtn');
+
+            const themeToggleBtn = document.getElementById('themeToggleBtn');
+            const themeIcon = document.getElementById('themeIcon');
+            const themeLabel = document.getElementById('themeLabel');
+
+            const nicknameInput = document.getElementById('nicknameInput');
+            const leverageGroup = document.getElementById('leverageGroup');
+            const dailyMissionsList = document.getElementById('dailyMissionsList');
+            const missionsDoneBadge = document.getElementById('missionsDoneBadge');
+            const leaderboardList = document.getElementById('leaderboardList');
+
+            const liveRateHeader = document.getElementById('liveRateHeader');
+            const rateSourceBadge = document.getElementById('rateSourceBadge');
+            const livesDisplay = document.getElementById('livesDisplay');
+            const yastikBozdurBox = document.getElementById('yastikBozdurBox');
+            const portfolioDisplay = document.getElementById('portfolioDisplay');
+            const keysDisplay = document.getElementById('keysDisplay');
+            const streakDisplay = document.getElementById('streakDisplay');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const highScoreDisplay = document.getElementById('highScoreDisplay');
+            const activeBuffsHud = document.getElementById('activeBuffsHud');
+            const wordTrackerHud = document.getElementById('wordTrackerHud');
+            const newsTickerText = document.getElementById('newsTickerText');
+            const sessionTimerDisplay = document.getElementById('sessionTimerDisplay');
+
+            const crashReasonText = document.getElementById('crashReasonText');
+            const finalScoreVal = document.getElementById('finalScoreVal');
+            const finalHighScoreVal = document.getElementById('finalHighScoreVal');
+            const finalRateVal = document.getElementById('finalRateVal');
+            const traderRankText = document.getElementById('traderRankText');
+
+            const copyScoreBtn = document.getElementById('copyScoreBtn');
+            const modalCopyBtn = document.getElementById('modalCopyBtn');
+            const resetLocalScoresBtn = document.getElementById('resetLocalScoresBtn');
+            const shareCardBtn = document.getElementById('shareCardBtn');
+            const shareXBtn = document.getElementById('shareXBtn');
+            const shareWaBtn = document.getElementById('shareWaBtn');
+            const toastBanner = document.getElementById('toastBanner');
+
+            // Yardımcılar ve Toast
+            let toastTimer = null;
+            function showToast(msg) {
+                if (!toastBanner) return;
+                toastBanner.textContent = msg;
+                toastBanner.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastBanner.classList.remove('show');
+                }, 2300);
+            }
+
+            // Tema Yönetimi
+            let currentTheme = localStorage.getItem(STORAGE_KEYS.theme) === 'light' ? 'light' : 'dark';
+            function applyTheme(theme) {
+                currentTheme = theme === 'light' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', currentTheme);
+                localStorage.setItem(STORAGE_KEYS.theme, currentTheme);
+                if (themeIcon) themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+                if (themeLabel) themeLabel.textContent = currentTheme === 'dark' ? 'Aydınlık' : 'Karanlık';
+            }
+            applyTheme(currentTheme);
+
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+                });
+            }
+
+            // Canlı USD/TRY Kuru
+            let baseUsdTryRate = 51.2316;
+            async function fetchLiveUsdTryRate() {
+                try {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 3500);
+                    const res = await fetch('https://open.er-api.com/v6/latest/USD', { signal: controller.signal });
+                    clearTimeout(timer);
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    const tryRate = data && data.rates && Number(data.rates.TRY);
+                    if (Number.isFinite(tryRate) && tryRate > 10 && tryRate < 500) {
+                        baseUsdTryRate = tryRate;
+                        if (liveRateHeader) liveRateHeader.textContent = `₺${baseUsdTryRate.toFixed(4)}`;
+                        if (rateSourceBadge) rateSourceBadge.textContent = 'CANLI';
+                    }
+                } catch (e) {
+                    if (liveRateHeader) liveRateHeader.textContent = `₺${baseUsdTryRate.toFixed(4)}`;
+                }
+            }
+            fetchLiveUsdTryRate();
+
+            // Giriş Yükleme Barı ve Mizah/Yasal Onay
+            let disclaimerAccepted = localStorage.getItem(STORAGE_KEYS.legalAccepted) === 'true';
+            (function runDisclaimerLoader() {
+                let pct = 0;
+                const steps = [
+                    'Zam etiketleri yükleniyor...',
+                    'Yastık altı kasası kontrol ediliyor...',
+                    'Dönen kalkan açısı kalibre ediliyor...',
+                    'Parodi bildirimi hazır!'
+                ];
+                const iv = setInterval(() => {
+                    pct = Math.min(100, pct + 25);
+                    if (loaderBarFill) loaderBarFill.style.width = `${pct}%`;
+                    if (loaderStatusText) loaderStatusText.textContent = steps[Math.min(steps.length - 1, Math.floor((pct - 1) / 25))];
+                    if (pct >= 100) clearInterval(iv);
+                }, 140);
+
+                if (disclaimerAccepted) {
+                    if (disclaimerCheckbox) disclaimerCheckbox.checked = true;
+                    if (acceptDisclaimerBtn) acceptDisclaimerBtn.disabled = false;
+                    if (disclaimerModal) disclaimerModal.classList.add('hidden');
+                    if (startScreen) startScreen.classList.remove('hidden');
+                }
+            })();
+
+            if (disclaimerCheckbox && acceptDisclaimerBtn) {
+                disclaimerCheckbox.addEventListener('change', () => {
+                    acceptDisclaimerBtn.disabled = !disclaimerCheckbox.checked;
+                });
+                acceptDisclaimerBtn.addEventListener('click', () => {
+                    if (!disclaimerCheckbox.checked) return;
+                    disclaimerAccepted = true;
+                    localStorage.setItem(STORAGE_KEYS.legalAccepted, 'true');
+                    if (disclaimerModal) disclaimerModal.classList.add('hidden');
+                    if (startScreen) startScreen.classList.remove('hidden');
+                    showToast('😄 Mizah bildirimi onaylandı, kalkan sende!');
+                });
+            }
+
+            // Ses Efektleri
+            let audioCtx = null;
+            function initAudio() {
+                try {
+                    if (!audioCtx) {
+                        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                        if (AudioContextClass) audioCtx = new AudioContextClass();
+                    }
+                    if (audioCtx && audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+                } catch (e) {}
+            }
+
+            function playSound(type) {
+                try {
+                    if (!audioCtx) return;
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    if (type === 'block') {
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(420, now);
+                        osc.frequency.exponentialRampToValueAtTime(740, now + 0.08);
+                        gain.gain.setValueAtTime(0.09, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+                        osc.start(now);
+                        osc.stop(now + 0.1);
+                    } else if (type === 'score') {
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(587.33, now);
+                        osc.frequency.setValueAtTime(880, now + 0.06);
+                        gain.gain.setValueAtTime(0.1, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                        osc.start(now);
+                        osc.stop(now + 0.18);
+                    } else if (type === 'crash') {
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(190, now);
+                        osc.frequency.exponentialRampToValueAtTime(55, now + 0.28);
+                        gain.gain.setValueAtTime(0.13, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                        osc.start(now);
+                        osc.stop(now + 0.3);
+                    }
+                } catch (e) {}
+            }
+
+            // Envanter & Kasa Durumu
+            let score = 0;
+            let highScore = parseInt(localStorage.getItem(STORAGE_KEYS.highScore) || '0', 10) || 0;
+            if (highScoreDisplay) highScoreDisplay.textContent = String(highScore);
+
+            let leverage = 1;
+            let blockStreak = 0;
+            let tokensCollectedInRun = 0;
+            let maxStreakInRun = 0;
+
+            let activeWordIndex = 0;
+            let collectedLetterCount = 0;
+            function getActiveWord() {
+                return FINANCE_WORDS[activeWordIndex % FINANCE_WORDS.length];
+            }
+
+            function renderWordTrackerHUD() {
+                if (!wordTrackerHud) return;
+                const word = getActiveWord();
+                const slotsHtml = word.split('').map((ch, idx) => {
+                    const done = idx < collectedLetterCount;
+                    return `<span class="word-slot ${done ? 'collected' : ''}">${ch}</span>`;
+                }).join('');
+                wordTrackerHud.innerHTML = `<span class="word-pill-badge">KELİME</span>${slotsHtml}`;
+            }
+
+            if (nicknameInput) {
+                nicknameInput.value = localStorage.getItem(STORAGE_KEYS.nick) || 'YastikAlti_TR';
+                nicknameInput.addEventListener('input', () => {
+                    const clean = nicknameInput.value.trim() || 'YastikAlti_TR';
+                    localStorage.setItem(STORAGE_KEYS.nick, clean);
+                });
+            }
+
+            if (leverageGroup) {
+                leverageGroup.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const btn = e.target.closest('button[data-lev]');
+                    if (!btn) return;
+                    leverage = parseInt(btn.dataset.lev, 10) || 1;
+                    leverageGroup.querySelectorAll('.lev-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    playSound('block');
+                });
+            }
+
+            const savedPortfolioRaw = parseInt(localStorage.getItem(STORAGE_KEYS.portfolio) || '0', 10);
+            let portfolioTL = Number.isFinite(savedPortfolioRaw) && savedPortfolioRaw >= 0 ? savedPortfolioRaw : 0;
+
+            function formatTL(amount) {
+                return `₺${Math.round(Number(amount) || 0).toLocaleString('tr-TR')}`;
+            }
+
+            function loadStringArray(key, fallbackArr) {
+                try {
+                    const parsed = JSON.parse(localStorage.getItem(key) || 'null');
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                } catch (e) {}
+                return [...fallbackArr];
+            }
+
+            let ownedSkins = loadStringArray(STORAGE_KEYS.ownedSkins, ['classic']);
+            let equippedSkinId = localStorage.getItem(STORAGE_KEYS.equippedSkin) || 'classic';
+            if (!LIRA_SKINS.some(s => s.id === equippedSkinId)) equippedSkinId = 'classic';
+
+            let ownedTrails = loadStringArray(STORAGE_KEYS.ownedTrails, [CUSTOM_TRAILS[0].id]);
+            let equippedTrailId = localStorage.getItem(STORAGE_KEYS.equippedTrail) || CUSTOM_TRAILS[0].id;
+            if (!CUSTOM_TRAILS.some(t => t.id === equippedTrailId)) equippedTrailId = CUSTOM_TRAILS[0].id;
+
+            let ownedHats = loadStringArray(STORAGE_KEYS.ownedHats, ['none']);
+            let equippedHatId = localStorage.getItem(STORAGE_KEYS.equippedHat) || 'none';
+            if (!LIRA_HATS.some(h => h.id === equippedHatId)) equippedHatId = 'none';
+
+            let ownedPets = loadStringArray(STORAGE_KEYS.ownedPets, ['pet_none']);
+            let equippedPetId = localStorage.getItem(STORAGE_KEYS.equippedPet) || 'pet_none';
+            if (!LIRA_PETS.some(p => p.id === equippedPetId)) equippedPetId = 'pet_none';
+
+            let fxEnabled = localStorage.getItem(STORAGE_KEYS.fxEnabled) !== 'false';
+            let activeMarketTab = 'skins';
+
+            let caseKeys = parseInt(localStorage.getItem(STORAGE_KEYS.caseKeys) || '1', 10);
+            if (!Number.isFinite(caseKeys) || caseKeys < 0) caseKeys = 1;
+            let isCaseSpinning = false;
+            let showingCasePoolList = false;
+            let selectedCaseTier = 'standard';
+
+            function getActiveSkin() {
+                return LIRA_SKINS.find(s => s.id === equippedSkinId) || LIRA_SKINS[0];
+            }
+            function getActiveTrail() {
+                return CUSTOM_TRAILS.find(t => t.id === equippedTrailId) || CUSTOM_TRAILS[0];
+            }
+            function getActiveHat() {
+                return LIRA_HATS.find(h => h.id === equippedHatId) || LIRA_HATS[0];
+            }
+            function getActivePet() {
+                return LIRA_PETS.find(p => p.id === equippedPetId) || LIRA_PETS[0];
+            }
+
+            function persistMarketState() {
+                try {
+                    localStorage.setItem(STORAGE_KEYS.portfolio, String(Math.max(0, Math.round(portfolioTL))));
+                    localStorage.setItem(STORAGE_KEYS.caseKeys, String(Math.max(0, Math.round(caseKeys))));
+                    localStorage.setItem(STORAGE_KEYS.ownedSkins, JSON.stringify(ownedSkins));
+                    localStorage.setItem(STORAGE_KEYS.equippedSkin, equippedSkinId);
+                    localStorage.setItem(STORAGE_KEYS.ownedTrails, JSON.stringify(ownedTrails));
+                    localStorage.setItem(STORAGE_KEYS.equippedTrail, equippedTrailId);
+                    localStorage.setItem(STORAGE_KEYS.ownedHats, JSON.stringify(ownedHats));
+                    localStorage.setItem(STORAGE_KEYS.equippedHat, equippedHatId);
+                    localStorage.setItem(STORAGE_KEYS.ownedPets, JSON.stringify(ownedPets));
+                    localStorage.setItem(STORAGE_KEYS.equippedPet, equippedPetId);
+                    localStorage.setItem(STORAGE_KEYS.fxEnabled, String(fxEnabled));
+                } catch (e) {}
+            }
+
+            function updateFxUI() {
+                const label = fxEnabled ? 'FX: AÇIK' : 'FX: KAPALI';
+                if (fxToggleBtn) fxToggleBtn.textContent = `✨ ${label}`;
+                if (topFxLabel) topFxLabel.textContent = label;
+                persistMarketState();
+            }
+
+            function toggleFxSetting(e) {
+                if (e) e.stopPropagation();
+                fxEnabled = !fxEnabled;
+                updateFxUI();
+                showToast(fxEnabled ? '✨ Efektler açık!' : '⚡ Düşük güç modu: FX kapalı.');
+            }
+
+            if (fxToggleBtn) fxToggleBtn.addEventListener('click', toggleFxSetting);
+            if (topFxToggleBtn) topFxToggleBtn.addEventListener('click', toggleFxSetting);
+
+            function updatePortfolioUI() {
+                if (portfolioDisplay) portfolioDisplay.textContent = formatTL(portfolioTL);
+                if (keysDisplay) keysDisplay.textContent = `🔑 ${caseKeys}`;
+                if (marketPortfolioVal) marketPortfolioVal.textContent = formatTL(portfolioTL);
+                if (marketKeysVal) marketKeysVal.textContent = `🔑 ${caseKeys}`;
+                if (openCaseKeyBtn) openCaseKeyBtn.textContent = `🔑 Anahtarla Aç (${caseKeys} 🔑)`;
+                const tierCfg = CASE_TIERS[selectedCaseTier] || CASE_TIERS.standard;
+                if (buyAndOpenCaseBtn) buyAndOpenCaseBtn.textContent = `📦 Kasa Al & Aç (${formatTL(tierCfg.cashPrice)})`;
+                if (caseTierTitle) caseTierTitle.textContent = tierCfg.title;
+                if (caseTierSubtitle) caseTierSubtitle.textContent = tierCfg.subtitle;
+                if (caseTierOddsBadge) caseTierOddsBadge.textContent = tierCfg.oddsBadge;
+                persistMarketState();
+            }
+
+            if (yastikBozdurBox) {
+                yastikBozdurBox.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    portfolioTL += 2500;
+                    updatePortfolioUI();
+                    playSound('score');
+                    showToast('🛏️ Yastık altından +₺2.500 bozduruldu!');
+                });
+            }
+
+            function buildCasePrizePool() {
+                const tierCfg = CASE_TIERS[selectedCaseTier] || CASE_TIERS.standard;
+                const mult = tierCfg.cashBonusMult;
+                return [
+                    ...LIRA_SKINS.filter(s => s.caseOnly).map(s => ({ kind: 'skin', id: s.id, icon: s.icon, name: s.name, tag: 'ÖZEL SKİN', color: s.ring, sub: 'Kasa Özel Skin' })),
+                    ...CUSTOM_TRAILS.filter(t => t.caseOnly).map(t => ({ kind: 'trail', id: t.id, icon: t.icon, name: t.name, tag: 'ÖZEL TRAİL', color: t.color, sub: 'Kasa Özel Trail' })),
+                    ...LIRA_HATS.filter(h => h.caseOnly).map(h => ({ kind: 'hat', id: h.id, icon: h.icon, name: h.name, tag: 'ÖZEL ŞAPKA', color: h.color || '#f59e0b', sub: 'Kasa Özel Şapka' })),
+                    ...LIRA_PETS.filter(p => p.caseOnly).map(p => ({ kind: 'pet', id: p.id, icon: p.icon, name: p.name, tag: 'ÖZEL PET', color: p.ring || '#10b981', sub: 'Kasa Özel Pet' })),
+                    { kind: 'cash', amount: Math.round(15000 * mult), icon: '💵', name: `+${formatTL(15000 * mult)}`, tag: 'NAKİT', color: '#00e676', sub: 'Kasa Nakit Ödülü' },
+                    { kind: 'key', amount: selectedCaseTier === 'quantum' ? 2 : 1, icon: '🔑', name: selectedCaseTier === 'quantum' ? '+2 Anahtar' : '+1 Anahtar', tag: 'ANAHTAR', color: '#00f0ff', sub: 'Ekstra Anahtar' }
+                ];
+            }
+
+            function renderCaseReelPreview(highlightPrize) {
+                if (!caseReelTrack) return;
+                const pool = buildCasePrizePool();
+                const items = Array.from({ length: 18 }, (_, i) => pool[i % pool.length]);
+                if (highlightPrize) items[13] = highlightPrize;
+                caseReelTrack.style.transition = 'none';
+                caseReelTrack.style.transform = 'translateX(0px)';
+                caseReelTrack.innerHTML = items.map(it => `
+                    <div class="case-reel-chip" style="border-color:${it.color || 'var(--border-color)'};">
+                        <span class="case-chip-icon">${it.icon}</span>
+                        <span class="case-chip-name">${it.name}</span>
+                        <span class="case-chip-tag" style="color:${it.color || 'var(--text-secondary)'};">${it.tag}</span>
+                    </div>
+                `).join('');
+            }
+
+            function renderMarketList() {
+                if (!marketSkinsList) return;
+                const isCaseTab = activeMarketTab === 'case';
+                if (caseSectionPanel) caseSectionPanel.classList.toggle('hidden', !isCaseTab);
+
+                if (isCaseTab) {
+                    if (!caseReelTrack.children.length) renderCaseReelPreview(null);
+                    if (!showingCasePoolList) {
+                        marketSkinsList.innerHTML = `
+                            <div class="lb-row">
+                                <div class="lb-left">
+                                    <span class="item-preview-badge">🔑</span>
+                                    <div>
+                                        <div class="lb-name">Kelime Tamamla = +1 Anahtar</div>
+                                        <div class="lb-meta">BIST, SWAP, BOĞA, KASA, FAİZ harflerini topla.</div>
+                                    </div>
+                                </div>
+                                <span class="lb-score" style="color:var(--gold-accent);">${caseKeys} 🔑</span>
+                            </div>
+                        `;
+                        return;
+                    }
+                    const pool = buildCasePrizePool();
+                    marketSkinsList.innerHTML = pool.map(p => `
+                        <div class="lb-row">
+                            <div class="lb-left">
+                                <span class="item-preview-badge" style="border-color:${p.color || 'var(--border-color)'};">${p.icon}</span>
+                                <div>
+                                    <div class="lb-name">${p.name}</div>
+                                    <div class="lb-meta">${p.sub || p.tag}</div>
+                                </div>
+                            </div>
+                            <span class="lb-score" style="color:${p.color || 'var(--gold-accent)'};">${p.tag}</span>
+                        </div>
+                    `).join('');
+                    return;
+                }
+
+                let listItems = [];
+                let ownedList = [];
+                let equippedId = '';
+                if (activeMarketTab === 'skins') {
+                    listItems = LIRA_SKINS.filter(s => !s.caseOnly || ownedSkins.includes(s.id));
+                    ownedList = ownedSkins;
+                    equippedId = equippedSkinId;
+                } else if (activeMarketTab === 'trails') {
+                    listItems = CUSTOM_TRAILS.filter(t => !t.caseOnly || ownedTrails.includes(t.id));
+                    ownedList = ownedTrails;
+                    equippedId = equippedTrailId;
+                } else if (activeMarketTab === 'hats') {
+                    listItems = LIRA_HATS.filter(h => !h.caseOnly || ownedHats.includes(h.id));
+                    ownedList = ownedHats;
+                    equippedId = equippedHatId;
+                } else if (activeMarketTab === 'pets') {
+                    listItems = LIRA_PETS.filter(p => !p.caseOnly || ownedPets.includes(p.id));
+                    ownedList = ownedPets;
+                    equippedId = equippedPetId;
+                }
+
+                marketSkinsList.innerHTML = listItems.map(item => {
+                    const isOwned = ownedList.includes(item.id) || item.price === 0;
+                    const isEquipped = equippedId === item.id;
+                    const btnText = isEquipped ? '✓ Kuşanıldı' : (isOwned ? 'Kuşan' : `Al (${formatTL(item.price)})`);
+                    const btnStyle = isEquipped ? 'background:var(--green-up);color:#04130a;border-color:var(--green-up);' : '';
+                    return `
+                        <div class="lb-row">
+                            <div class="lb-left">
+                                <span class="item-preview-badge" style="border-color:${item.ring || item.color || 'var(--border-color)'};">${item.icon || '🪙'}</span>
+                                <div>
+                                    <div class="lb-name">${item.name}</div>
+                                    <div class="lb-meta">${item.badge || ''}</div>
+                                </div>
+                            </div>
+                            <button type="button" class="lev-btn" data-market-kind="${activeMarketTab}" data-market-id="${item.id}" style="width:auto;padding:6px 10px;${btnStyle}">${btnText}</button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (marketTabs) {
+                marketTabs.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const btn = e.target.closest('button[data-tab]');
+                    if (!btn || isCaseSpinning) return;
+                    activeMarketTab = btn.dataset.tab || 'skins';
+                    marketTabs.querySelectorAll('.market-tab-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderMarketList();
+                });
+            }
+
+            if (marketSkinsList) {
+                marketSkinsList.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const btn = e.target.closest('button[data-market-id]');
+                    if (!btn) return;
+                    const kind = btn.dataset.marketKind;
+                    const id = btn.dataset.marketId;
+
+                    const applyEquipOrBuy = (arr, setEquip, list) => {
+                        const item = list.find(x => x.id === id);
+                        if (!item) return;
+                        if (arr.includes(id) || item.price === 0) {
+                            if (!arr.includes(id)) arr.push(id);
+                            setEquip(id);
+                            updatePortfolioUI();
+                            renderMarketList();
+                            showToast(`${item.icon} ${item.name} kuşanıldı!`);
+                            playSound('score');
+                        } else if (portfolioTL >= item.price) {
+                            portfolioTL -= item.price;
+                            arr.push(id);
+                            setEquip(id);
+                            updatePortfolioUI();
+                            renderMarketList();
+                            showToast(`🎉 ${item.name} alındı!`);
+                            playSound('score');
+                        } else {
+                            showToast('Yastık altında yeterli TL yok!');
+                        }
+                    };
+
+                    if (kind === 'skins') applyEquipOrBuy(ownedSkins, v => { equippedSkinId = v; }, LIRA_SKINS);
+                    else if (kind === 'trails') applyEquipOrBuy(ownedTrails, v => { equippedTrailId = v; }, CUSTOM_TRAILS);
+                    else if (kind === 'hats') applyEquipOrBuy(ownedHats, v => { equippedHatId = v; }, LIRA_HATS);
+                    else if (kind === 'pets') applyEquipOrBuy(ownedPets, v => { equippedPetId = v; }, LIRA_PETS);
+                });
+            }
+
+            if (buySingleKeyBtn) {
+                buySingleKeyBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (isCaseSpinning) return;
+                    if (portfolioTL < 110000) {
+                        showToast('Anahtar için ₺110.000 lazım!');
+                        return;
+                    }
+                    portfolioTL -= 110000;
+                    caseKeys += 1;
+                    updatePortfolioUI();
+                    renderMarketList();
+                    showToast('🔑 +1 Anahtar alındı!');
+                    playSound('score');
+                });
+            }
+
+            if (casePoolInfoBtn) {
+                casePoolInfoBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    showingCasePoolList = !showingCasePoolList;
+                    casePoolInfoBtn.textContent = showingCasePoolList ? '📋 Kasa Özeti' : '🎁 Kasa İçeriğini Gör';
+                    renderMarketList();
+                });
+            }
+
+            function spinCaseAnimation(paidWithCashCost) {
+                if (isCaseSpinning) return;
+                if (!paidWithCashCost && caseKeys <= 0) {
+                    showToast('🔑 Anahtarın yok! Kelime tamamla veya anahtar al.');
+                    return;
+                }
+                if (paidWithCashCost && portfolioTL < paidWithCashCost) {
+                    showToast('Yastık altında yeterli TL yok!');
+                    return;
+                }
+
+                if (paidWithCashCost) portfolioTL -= paidWithCashCost;
+                else caseKeys -= 1;
+                updatePortfolioUI();
+
+                isCaseSpinning = true;
+                if (openCaseKeyBtn) openCaseKeyBtn.disabled = true;
+                if (buyAndOpenCaseBtn) buyAndOpenCaseBtn.disabled = true;
+                if (caseResultBanner) caseResultBanner.textContent = '📦 Kasa açılıyor...';
+                playSound('block');
+
+                const tierCfg = CASE_TIERS[selectedCaseTier] || CASE_TIERS.standard;
+                const pool = buildCasePrizePool();
+
+                const buckets = [
+                    { kind: 'skin', arr: LIRA_SKINS.filter(s => s.caseOnly && !ownedSkins.includes(s.id)), tag: 'ÖZEL SKİN' },
+                    { kind: 'trail', arr: CUSTOM_TRAILS.filter(t => t.caseOnly && !ownedTrails.includes(t.id)), tag: 'ÖZEL TRAİL' },
+                    { kind: 'hat', arr: LIRA_HATS.filter(h => h.caseOnly && !ownedHats.includes(h.id)), tag: 'ÖZEL ŞAPKA' },
+                    { kind: 'pet', arr: LIRA_PETS.filter(p => p.caseOnly && !ownedPets.includes(p.id)), tag: 'ÖZEL PET' }
+                ].filter(b => b.arr.length > 0);
+
+                let chosenPrize;
+                if (Math.random() < tierCfg.itemChance && buckets.length > 0) {
+                    const b = buckets[Math.floor(Math.random() * buckets.length)];
+                    const pick = b.arr[Math.floor(Math.random() * b.arr.length)];
+                    chosenPrize = { kind: b.kind, id: pick.id, icon: pick.icon, name: pick.name, tag: b.tag, color: pick.ring || pick.color || '#f59e0b' };
+                } else {
+                    const extras = pool.filter(p => p.kind === 'cash' || p.kind === 'key');
+                    chosenPrize = extras[Math.floor(Math.random() * extras.length)];
+                }
+
+                const reelList = Array.from({ length: 24 }, (_, i) => pool[i % pool.length]);
+                const targetIndex = 17;
+                reelList[targetIndex] = chosenPrize;
+
+                caseReelTrack.style.transition = 'none';
+                caseReelTrack.style.transform = 'translateX(0px)';
+                caseReelTrack.innerHTML = reelList.map(it => `
+                    <div class="case-reel-chip" style="border-color:${it.color || 'var(--border-color)'};">
+                        <span class="case-chip-icon">${it.icon}</span>
+                        <span class="case-chip-name">${it.name}</span>
+                        <span class="case-chip-tag" style="color:${it.color || 'var(--text-secondary)'};">${it.tag}</span>
+                    </div>
+                `).join('');
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        const chipStep = 118;
+                        const viewportW = caseReelTrack.parentElement ? caseReelTrack.parentElement.clientWidth : 360;
+                        const offset = Math.max(0, targetIndex * chipStep - viewportW * 0.5 + 55);
+                        caseReelTrack.style.transition = 'transform 1.7s cubic-bezier(0.14, 0.88, 0.24, 1)';
+                        caseReelTrack.style.transform = `translateX(-${offset}px)`;
+                    });
+                });
+
+                setTimeout(() => {
+                    let resultText = '';
+                    if (chosenPrize.kind === 'skin') {
+                        if (!ownedSkins.includes(chosenPrize.id)) ownedSkins.push(chosenPrize.id);
+                        equippedSkinId = chosenPrize.id;
+                        resultText = `${chosenPrize.icon} Kazandın: ${chosenPrize.name}!`;
+                    } else if (chosenPrize.kind === 'trail') {
+                        if (!ownedTrails.includes(chosenPrize.id)) ownedTrails.push(chosenPrize.id);
+                        equippedTrailId = chosenPrize.id;
+                        resultText = `${chosenPrize.icon} Kazandın: ${chosenPrize.name}!`;
+                    } else if (chosenPrize.kind === 'hat') {
+                        if (!ownedHats.includes(chosenPrize.id)) ownedHats.push(chosenPrize.id);
+                        equippedHatId = chosenPrize.id;
+                        resultText = `${chosenPrize.icon} Kazandın: ${chosenPrize.name}!`;
+                    } else if (chosenPrize.kind === 'pet') {
+                        if (!ownedPets.includes(chosenPrize.id)) ownedPets.push(chosenPrize.id);
+                        equippedPetId = chosenPrize.id;
+                        resultText = `${chosenPrize.icon} Kazandın: ${chosenPrize.name}!`;
+                    } else if (chosenPrize.kind === 'cash') {
+                        portfolioTL += chosenPrize.amount;
+                        resultText = `💰 Kasadan ${formatTL(chosenPrize.amount)} çıktı!`;
+                    } else if (chosenPrize.kind === 'key') {
+                        caseKeys += chosenPrize.amount;
+                        resultText = `🔑 Kasadan +${chosenPrize.amount} Anahtar çıktı!`;
+                    }
+
+                    updatePortfolioUI();
+                    renderMarketList();
+                    if (caseResultBanner) caseResultBanner.textContent = resultText;
+                    showToast(resultText);
+                    playSound('score');
+
+                    isCaseSpinning = false;
+                    if (openCaseKeyBtn) openCaseKeyBtn.disabled = false;
+                    if (buyAndOpenCaseBtn) buyAndOpenCaseBtn.disabled = false;
+                }, 1780);
+            }
+
+            if (caseTierStrip) {
+                caseTierStrip.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (isCaseSpinning) return;
+                    const btn = e.target.closest('button[data-case-tier]');
+                    if (!btn) return;
+                    selectedCaseTier = btn.dataset.caseTier || 'standard';
+                    caseTierStrip.querySelectorAll('.case-tier-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    updatePortfolioUI();
+                    renderCaseReelPreview(null);
+                });
+            }
+
+            if (openCaseKeyBtn) {
+                openCaseKeyBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    spinCaseAnimation(0);
+                });
+            }
+            if (buyAndOpenCaseBtn) {
+                buyAndOpenCaseBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const tierCfg = CASE_TIERS[selectedCaseTier] || CASE_TIERS.standard;
+                    spinCaseAnimation(tierCfg.cashPrice);
+                });
+            }
+
+            // Görevler ve Sıralama
+            function loadMissions() {
+                const todayKey = new Date().toISOString().slice(0, 10);
+                const defaultMissions = {
+                    day: todayKey,
+                    items: [
+                        { id: 'm1', label: 'Tek savunmada 15 zam sektir', target: 15, progress: 0 },
+                        { id: 'm2', label: 'Toplam 10 ★ bozukluk topla', target: 10, progress: 0 },
+                        { id: 'm3', label: '5x sektirme serisi yakala', target: 5, progress: 0 }
+                    ]
+                };
+                try {
+                    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.missions) || 'null');
+                    if (parsed && parsed.day === todayKey && Array.isArray(parsed.items) && parsed.items.length === 3) {
+                        return parsed;
+                    }
+                } catch (e) {}
+                return defaultMissions;
+            }
+
+            let dailyMissions = loadMissions();
+            function saveAndRenderMissions(runStats) {
+                if (!dailyMissionsList || !missionsDoneBadge) return;
+                if (runStats) {
+                    dailyMissions.items.forEach(m => {
+                        if (m.id === 'm1') m.progress = Math.max(m.progress, Math.min(m.target, runStats.score));
+                        if (m.id === 'm2') m.progress = Math.min(m.target, m.progress + runStats.tokens);
+                        if (m.id === 'm3') m.progress = Math.max(m.progress, Math.min(m.target, runStats.maxStreak));
+                    });
+                }
+                localStorage.setItem(STORAGE_KEYS.missions, JSON.stringify(dailyMissions));
+                let doneCount = 0;
+                dailyMissionsList.innerHTML = dailyMissions.items.map(m => {
+                    const done = m.progress >= m.target;
+                    if (done) doneCount++;
+                    return `
+                        <div class="mission-item ${done ? 'done' : ''}">
+                            <span>${done ? '✓' : '○'} ${m.label}</span>
+                            <span class="mission-prog">${m.progress}/${m.target}</span>
+                        </div>
+                    `;
+                }).join('');
+                missionsDoneBadge.textContent = `${doneCount}/3`;
+            }
+            saveAndRenderMissions(null);
+
+            function getLocalScores() {
+                try {
+                    const arr = JSON.parse(localStorage.getItem(STORAGE_KEYS.localScores) || '[]');
+                    return Array.isArray(arr) ? arr : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function recordUserScore(finalScore, finalRate) {
+                if (finalScore <= 0) return;
+                const nick = ((nicknameInput && nicknameInput.value.trim()) || 'YastikAlti_TR').slice(0, 18);
+                const list = getLocalScores();
+                list.push({
+                    name: nick,
+                    score: finalScore,
+                    rate: Number(finalRate.toFixed(2)),
+                    date: new Date().toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit' }),
+                    isUser: true
+                });
+                list.sort((a, b) => b.score - a.score);
+                localStorage.setItem(STORAGE_KEYS.localScores, JSON.stringify(list.slice(0, 20)));
+            }
+
+            function getCombinedLeaderboard() {
+                const combined = [...RIVAL_TRADERS, ...getLocalScores()];
+                combined.sort((a, b) => b.score - a.score);
+                return combined.slice(0, 15);
+            }
+
+            function renderLeaderboards() {
+                if (!leaderboardList) return;
+                const board = getCombinedLeaderboard();
+                leaderboardList.innerHTML = board.map((entry, idx) => {
+                    const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+                    return `
+                        <div class="lb-row ${entry.isUser ? 'is-user' : ''}">
+                            <div class="lb-left">
+                                <span class="lb-pos">${medal}</span>
+                                <div>
+                                    <div class="lb-name">${entry.name} ${entry.isUser ? '(Sen)' : ''}</div>
+                                    <div class="lb-meta">Kur: ₺${Number(entry.rate).toFixed(2)} • ${entry.date}</div>
+                                </div>
+                            </div>
+                            <span class="lb-score">${entry.score}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function getTraderRankTitle(sc) {
+                if (sc >= 45) return 'Kur Kalkanının İmparatoru';
+                if (sc >= 28) return 'Zam Sektiren Usta';
+                if (sc >= 16) return 'Yastık Altı Muhafızı';
+                if (sc >= 7) return 'Ay Sonunu Savunan';
+                return 'İlk Zamda Devrilen';
+            }
+
+            // Kur Kalkanı & Zam Savunma Kulesi Motoru
+            let viewWidth = 800;
+            let viewHeight = 500;
+            let width = 800;
+            let height = 500;
+            let zoomScale = 1;
+            let dpr = 1;
+            let isMobileViewport = false;
+            const rightAxisWidth = 60;
+            const bottomAxisHeight = 22;
+
+            let gameState = 'START';
+            let pausedByModalPrevState = null;
+
+            const tower = {
+                x: 380,
+                y: 240,
+                coreRadius: 22,
+                shieldRadius: 56,
+                shieldAngle: -Math.PI / 2,
+                shieldArc: Math.PI * 0.56,
+                pulsePhase: 0
+            };
+
+            let lives = 3;
+            let shockwaveCooldown = 0;
+            let shockwaveVisual = 0;
+            let shieldBoostTimer = 0;
+            let slowMotionTimer = 0;
+            let doubleScoreTimer = 0;
+            let magnetTimer = 0;
+
+            let zams = [];
+            let stars = [];
+            let letters = [];
+            let powerUps = [];
+            let particles = [];
+            let shieldTrail = [];
+            let spawnTimer = 0;
+            let frameCount = 0;
+            let screenShake = 0;
+            let lastTime = performance.now();
+
+            const keysPressed = { left: false, right: false };
+
+            function updateLivesUI() {
+                if (!livesDisplay) return;
+                const c = Math.max(0, Math.min(3, lives));
+                livesDisplay.textContent = '❤️'.repeat(c) || '💔';
+            }
+
+            function updateBuffsHUD() {
+                if (!activeBuffsHud) return;
+                const tags = [];
+                if (shockwaveCooldown <= 0) tags.push('<span class="buff-pill" style="border-color:#00f0ff;color:#00f0ff;">⚡ ŞOK HAZIR [SPACE]</span>');
+                else tags.push(`<span class="buff-pill">⏳ ŞOK ${(shockwaveCooldown / 60).toFixed(1)}s</span>`);
+                if (shieldBoostTimer > 0) tags.push(`<span class="buff-pill" style="border-color:#00e676;color:#00e676;">🛡️ GENİŞ KALKAN ${Math.ceil(shieldBoostTimer / 60)}s</span>`);
+                if (slowMotionTimer > 0) tags.push(`<span class="buff-pill" style="border-color:#34d399;color:#34d399;">🐢 FREN ${Math.ceil(slowMotionTimer / 60)}s</span>`);
+                if (doubleScoreTimer > 0) tags.push(`<span class="buff-pill" style="border-color:#fbbf24;color:#fbbf24;">💎 2X KAZANÇ ${Math.ceil(doubleScoreTimer / 60)}s</span>`);
+                if (magnetTimer > 0) tags.push(`<span class="buff-pill" style="border-color:#f43f5e;color:#f43f5e;">🧲 ÇEKİM ${Math.ceil(magnetTimer / 60)}s</span>`);
+                activeBuffsHud.innerHTML = tags.join('');
+            }
+
+            function spawnBurst(x, y, color, count) {
+                if (!fxEnabled) return;
+                for (let i = 0; i < count; i++) {
+                    const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                    const spd = 1.8 + Math.random() * 3.8;
+                    particles.push({
+                        x, y,
+                        vx: Math.cos(ang) * spd,
+                        vy: Math.sin(ang) * spd,
+                        life: 1,
+                        size: 2.5 + Math.random() * 3,
+                        color
+                    });
+                }
+            }
+
+            function resizeCanvas() {
+                if (!chartContainer || !canvas) return;
+                const rect = chartContainer.getBoundingClientRect();
+                viewWidth = Math.max(300, Math.floor(rect.width || window.innerWidth));
+                viewHeight = Math.max(260, Math.floor(rect.height || (window.innerHeight - 75)));
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                isMobileViewport = viewWidth < 640;
+                zoomScale = isMobileViewport ? 0.85 : 1;
+
+                width = viewWidth / zoomScale;
+                height = viewHeight / zoomScale;
+
+                canvas.width = Math.floor(viewWidth * dpr);
+                canvas.height = Math.floor(viewHeight * dpr);
+
+                const playableW = Math.max(160, width - rightAxisWidth);
+                const playableH = Math.max(160, height - bottomAxisHeight);
+                tower.x = playableW * 0.5;
+                tower.y = playableH * 0.52;
+                tower.coreRadius = isMobileViewport ? 20 : 24;
+                tower.shieldRadius = isMobileViewport ? 50 : 62;
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
+
+            function yToExchangeRate(yPos) {
+                const playableH = Math.max(120, height - bottomAxisHeight);
+                const ratio = 1 - Math.max(0, Math.min(playableH, yPos)) / playableH;
+                return (baseUsdTryRate - 0.8) + ratio * 1.6;
+            }
+
+            function resetGame() {
+                score = 0;
+                if (scoreDisplay) scoreDisplay.textContent = '0';
+                lives = 3;
+                updateLivesUI();
+
+                blockStreak = 0;
+                maxStreakInRun = 0;
+                tokensCollectedInRun = 0;
+                if (streakDisplay) streakDisplay.textContent = '0x';
+
+                collectedLetterCount = 0;
+                renderWordTrackerHUD();
+
+                shockwaveCooldown = 0;
+                shockwaveVisual = 0;
+                shieldBoostTimer = 0;
+                slowMotionTimer = 0;
+                doubleScoreTimer = 0;
+                magnetTimer = 0;
+                spawnTimer = 18;
+                updateBuffsHUD();
+                updatePortfolioUI();
+
+                tower.shieldAngle = -Math.PI / 2;
+                zams = [];
+                stars = [];
+                letters = [];
+                powerUps = [];
+                particles = [];
+                shieldTrail = [];
+            }
+
+            function startGame() {
+                initAudio();
+                if (startScreen) startScreen.classList.add('hidden');
+                if (gameOverScreen) gameOverScreen.classList.add('hidden');
+                if (leaderboardModal) leaderboardModal.classList.add('hidden');
+                if (marketModal) marketModal.classList.add('hidden');
+                resetGame();
+                gameState = 'PLAYING';
+                lastTime = performance.now();
+                showToast('🛡️ Zamları kalkanla sektir! [SPACE] ile şok dalgası at.');
+            }
+
+            function triggerShockwave() {
+                if (gameState !== 'PLAYING' || shockwaveCooldown > 0) return;
+                shockwaveCooldown = 240; // ~4 saniye
+                shockwaveVisual = 1;
+                screenShake = 6;
+                playSound('block');
+                spawnBurst(tower.x, tower.y, '#00f0ff', 20);
+
+                const pushRadius = tower.shieldRadius + 135;
+                for (let i = zams.length - 1; i >= 0; i--) {
+                    const z = zams[i];
+                    const dx = z.x - tower.x;
+                    const dy = z.y - tower.y;
+                    const dist = Math.hypot(dx, dy) || 1;
+                    if (dist < pushRadius) {
+                        const nx = dx / dist;
+                        const ny = dy / dist;
+                        z.vx = nx * 7.5;
+                        z.vy = ny * 7.5;
+                        z.reflected = true;
+                    }
+                }
+                updateBuffsHUD();
+                showToast('⚡ ŞOK DALGASI! Yakındaki zamlar geri püskürtüldü!');
+            }
+
+            function spawnIncomingEntity() {
+                const playableW = Math.max(180, width - rightAxisWidth);
+                const playableH = Math.max(180, height - bottomAxisHeight);
+                const edge = Math.floor(Math.random() * 4);
+                let sx = 0, sy = 0;
+                if (edge === 0) { sx = Math.random() * playableW; sy = -18; }
+                else if (edge === 1) { sx = playableW + 18; sy = Math.random() * playableH; }
+                else if (edge === 2) { sx = Math.random() * playableW; sy = playableH + 18; }
+                else { sx = -18; sy = Math.random() * playableH; }
+
+                const angToTower = Math.atan2(tower.y - sy, tower.x - sx) + (Math.random() - 0.5) * 0.22;
+                const levMult = leverage === 10 ? 1.32 : leverage === 5 ? 1.18 : 1.0;
+                const waveBoost = Math.min(2.4, score * 0.045);
+                const speed = (1.85 + Math.random() * 0.75 + waveBoost) * levMult;
+
+                const roll = Math.random();
+                if (roll < 0.16) {
+                    const word = getActiveWord();
+                    const ch = word[collectedLetterCount % word.length];
+                    letters.push({
+                        x: sx, y: sy,
+                        vx: Math.cos(angToTower) * speed * 0.85,
+                        vy: Math.sin(angToTower) * speed * 0.85,
+                        radius: 13,
+                        letter: ch
+                    });
+                } else if (roll < 0.34) {
+                    stars.push({
+                        x: sx, y: sy,
+                        vx: Math.cos(angToTower) * speed * 0.9,
+                        vy: Math.sin(angToTower) * speed * 0.9,
+                        radius: 11
+                    });
+                } else if (roll < 0.44) {
+                    const types = ['shield', 'slow', 'double2x', 'magnet', 'heal'];
+                    const pType = types[Math.floor(Math.random() * types.length)];
+                    powerUps.push({
+                        x: sx, y: sy,
+                        vx: Math.cos(angToTower) * speed * 0.82,
+                        vy: Math.sin(angToTower) * speed * 0.82,
+                        radius: 13,
+                        type: pType
+                    });
+                } else {
+                    const label = ZAM_LABELS[Math.floor(Math.random() * ZAM_LABELS.length)];
+                    zams.push({
+                        x: sx, y: sy,
+                        vx: Math.cos(angToTower) * speed,
+                        vy: Math.sin(angToTower) * speed,
+                        radius: isMobileViewport ? 15 : 17,
+                        label,
+                        reflected: false
+                    });
+                }
+            }
+
+            function normalizeAngleDiff(a, b) {
+                let d = a - b;
+                while (d > Math.PI) d -= Math.PI * 2;
+                while (d < -Math.PI) d += Math.PI * 2;
+                return d;
+            }
+
+            function triggerGameOver(reason) {
+                if (gameState === 'GAMEOVER') return;
+                gameState = 'GAMEOVER';
+                screenShake = 11;
+                playSound('crash');
+
+                const rate = yToExchangeRate(tower.y);
+                if (score > highScore) {
+                    highScore = score;
+                    localStorage.setItem(STORAGE_KEYS.highScore, String(highScore));
+                    if (highScoreDisplay) highScoreDisplay.textContent = String(highScore);
+                }
+                recordUserScore(score, rate);
+                saveAndRenderMissions({ score, tokens: tokensCollectedInRun, maxStreak: maxStreakInRun });
+
+                if (crashReasonText) crashReasonText.textContent = reason || 'Zam dalgası kalkanı aştı.';
+                if (finalScoreVal) finalScoreVal.textContent = String(score);
+                if (finalHighScoreVal) finalHighScoreVal.textContent = String(highScore);
+                if (finalRateVal) finalRateVal.textContent = `₺${rate.toFixed(2)}`;
+                if (traderRankText) traderRankText.textContent = getTraderRankTitle(score);
+                if (gameOverScreen) gameOverScreen.classList.remove('hidden');
+            }
+
+            function updatePhysics(stepScale) {
+                if (gameState !== 'PLAYING') return;
+                frameCount += stepScale;
+                tower.pulsePhase += 0.1 * stepScale;
+
+                if (shockwaveCooldown > 0) {
+                    shockwaveCooldown = Math.max(0, shockwaveCooldown - stepScale);
+                    if (Math.round(frameCount) % 8 === 0) updateBuffsHUD();
+                }
+                if (shockwaveVisual > 0) shockwaveVisual = Math.max(0, shockwaveVisual - 0.045 * stepScale);
+                if (shieldBoostTimer > 0) shieldBoostTimer = Math.max(0, shieldBoostTimer - stepScale);
+                if (slowMotionTimer > 0) slowMotionTimer = Math.max(0, slowMotionTimer - stepScale);
+                if (doubleScoreTimer > 0) doubleScoreTimer = Math.max(0, doubleScoreTimer - stepScale);
+                if (magnetTimer > 0) magnetTimer = Math.max(0, magnetTimer - stepScale);
+
+                const rotSpeed = 0.075 * stepScale;
+                if (keysPressed.left) tower.shieldAngle -= rotSpeed;
+                if (keysPressed.right) tower.shieldAngle += rotSpeed;
+
+                const activeArc = tower.shieldArc * (shieldBoostTimer > 0 ? 1.38 : 1.0);
+                const tipX = tower.x + Math.cos(tower.shieldAngle) * tower.shieldRadius;
+                const tipY = tower.y + Math.sin(tower.shieldAngle) * tower.shieldRadius;
+                shieldTrail.push({ x: tipX, y: tipY });
+                if (shieldTrail.length > 26) shieldTrail.shift();
+
+                spawnTimer -= stepScale;
+                const interval = Math.max(24, 58 - Math.min(26, score * 0.65)) / (leverage === 10 ? 1.2 : 1);
+                if (spawnTimer <= 0) {
+                    spawnIncomingEntity();
+                    spawnTimer = interval;
+                }
+
+                const slowMult = slowMotionTimer > 0 ? 0.62 : 1.0;
+                const rewardMult = (doubleScoreTimer > 0 ? 2 : 1) * (leverage === 10 ? 2 : leverage === 5 ? 1.5 : 1);
+                const pet = getActivePet();
+
+                // Zamlar
+                for (let i = zams.length - 1; i >= 0; i--) {
+                    const z = zams[i];
+                    z.x += z.vx * slowMult * stepScale;
+                    z.y += z.vy * slowMult * stepScale;
+
+                    const dx = z.x - tower.x;
+                    const dy = z.y - tower.y;
+                    const dist = Math.hypot(dx, dy) || 1;
+                    const ang = Math.atan2(dy, dx);
+
+                    if (!z.reflected && Math.abs(dist - tower.shieldRadius) <= z.radius + 7) {
+                        const diff = Math.abs(normalizeAngleDiff(ang, tower.shieldAngle));
+                        if (diff <= activeArc * 0.52) {
+                            z.reflected = true;
+                            const bounceSpd = Math.max(6.2, Math.hypot(z.vx, z.vy) * 1.45);
+                            z.vx = Math.cos(ang) * bounceSpd;
+                            z.vy = Math.sin(ang) * bounceSpd;
+
+                            blockStreak++;
+                            if (blockStreak > maxStreakInRun) maxStreakInRun = blockStreak;
+                            if (streakDisplay) streakDisplay.textContent = `${blockStreak}x`;
+
+                            score += Math.max(1, Math.round(1 * (doubleScoreTimer > 0 ? 2 : 1)));
+                            if (scoreDisplay) scoreDisplay.textContent = String(score);
+
+                            let cashGain = Math.round(900 * rewardMult);
+                            if (pet && pet.perk === 'block_cash') cashGain += pet.val || 0;
+                            portfolioTL += cashGain;
+                            updatePortfolioUI();
+
+                            spawnBurst(z.x, z.y, '#00e676', 9);
+                            playSound('block');
+                            continue;
+                        }
+                    }
+
+                    if (!z.reflected && dist < tower.coreRadius + z.radius - 3) {
+                        zams.splice(i, 1);
+                        blockStreak = 0;
+                        if (streakDisplay) streakDisplay.textContent = '0x';
+                        lives--;
+                        updateLivesUI();
+                        screenShake = 9;
+                        spawnBurst(tower.x, tower.y, '#ff3b5c', 16);
+                        playSound('crash');
+                        if (lives <= 0) {
+                            triggerGameOver(`"${z.label}" çekirdeğe çarptı ve maaş eridi!`);
+                            return;
+                        } else {
+                            showToast(`💥 ${z.label} çarptı! Kalan can: ${lives}`);
+                        }
+                        continue;
+                    }
+
+                    if (z.x < -120 || z.x > width + 120 || z.y < -120 || z.y > height + 120) {
+                        zams.splice(i, 1);
+                    }
+                }
+
+                // Harfler, Yıldızlar ve Güçlendirmeler
+                const pullToTower = (arr, onCollect) => {
+                    for (let i = arr.length - 1; i >= 0; i--) {
+                        const item = arr[i];
+                        const dx = tower.x - item.x;
+                        const dy = tower.y - item.y;
+                        const dist = Math.hypot(dx, dy) || 1;
+                        if (magnetTimer > 0 && dist < 240) {
+                            item.x += (dx / dist) * 5.2 * stepScale;
+                            item.y += (dy / dist) * 5.2 * stepScale;
+                        } else {
+                            item.x += item.vx * slowMult * stepScale;
+                            item.y += item.vy * slowMult * stepScale;
+                        }
+                        if (dist <= tower.shieldRadius + item.radius + 8) {
+                            arr.splice(i, 1);
+                            onCollect(item);
+                            continue;
+                        }
+                        if (item.x < -100 || item.x > width + 100 || item.y < -100 || item.y > height + 100) {
+                            arr.splice(i, 1);
+                        }
+                    }
+                };
+
+                pullToTower(letters, (lt) => {
+                    const word = getActiveWord();
+                    collectedLetterCount++;
+                    portfolioTL += Math.round(1400 * rewardMult);
+                    spawnBurst(tower.x, tower.y, '#00f0ff', 10);
+                    playSound('score');
+                    if (collectedLetterCount >= word.length) {
+                        const wBonus = (pet && pet.perk === 'word_bonus') ? (pet.val || 0) : 0;
+                        caseKeys += 1;
+                        portfolioTL += 8000 + wBonus;
+                        score += 2;
+                        if (scoreDisplay) scoreDisplay.textContent = String(score);
+                        showToast(`🔤 "${word}" bitti! +${formatTL(8000 + wBonus)} & +1 🔑 Anahtar!`);
+                        activeWordIndex = (activeWordIndex + 1) % FINANCE_WORDS.length;
+                        collectedLetterCount = 0;
+                    } else {
+                        showToast(`🔤 "${lt.letter}" alındı (${collectedLetterCount}/${word.length})`);
+                    }
+                    renderWordTrackerHUD();
+                    updatePortfolioUI();
+                });
+
+                pullToTower(stars, () => {
+                    tokensCollectedInRun++;
+                    score += 2;
+                    if (scoreDisplay) scoreDisplay.textContent = String(score);
+                    portfolioTL += Math.round(1800 * rewardMult);
+                    updatePortfolioUI();
+                    spawnBurst(tower.x, tower.y, '#fbbf24', 9);
+                    playSound('score');
+                });
+
+                pullToTower(powerUps, (pup) => {
+                    playSound('score');
+                    if (pup.type === 'shield') {
+                        shieldBoostTimer = 420;
+                        showToast('🛡️ Geniş Kalkan aktif!');
+                    } else if (pup.type === 'slow') {
+                        slowMotionTimer = 360;
+                        showToast('🐢 Piyasa Freni aktif!');
+                    } else if (pup.type === 'double2x') {
+                        doubleScoreTimer = 420;
+                        showToast('💎 2X Kazanç aktif!');
+                    } else if (pup.type === 'magnet') {
+                        magnetTimer = 420;
+                        showToast('🧲 Ödül Çekimi aktif!');
+                    } else if (pup.type === 'heal') {
+                        lives = Math.min(3, lives + 1);
+                        updateLivesUI();
+                        showToast('❤️ +1 Can tazelendi!');
+                    }
+                    updateBuffsHUD();
+                });
+
+                for (let f = particles.length - 1; f >= 0; f--) {
+                    const pt = particles[f];
+                    pt.x += pt.vx * stepScale;
+                    pt.y += pt.vy * stepScale;
+                    pt.life -= 0.038 * stepScale;
+                    if (pt.life <= 0) particles.splice(f, 1);
+                }
+            }
+
+            // Çizim
+            function drawScene() {
+                const pal = THEMES[currentTheme] || THEMES.dark;
+                const chartW = Math.max(120, width - rightAxisWidth);
+                const playableH = Math.max(120, height - bottomAxisHeight);
+
+                ctx.fillStyle = pal.bg;
+                ctx.fillRect(0, 0, width, height);
+
+                ctx.strokeStyle = pal.grid;
+                ctx.lineWidth = 1;
+                for (let r = 1; r < 6; r++) {
+                    const gy = (playableH / 6) * r;
+                    ctx.beginPath();
+                    ctx.moveTo(0, gy);
+                    ctx.lineTo(chartW, gy);
+                    ctx.stroke();
+                }
+                for (let c = 1; c < 6; c++) {
+                    const gx = (chartW / 6) * c;
+                    ctx.beginPath();
+                    ctx.moveTo(gx, 0);
+                    ctx.lineTo(gx, playableH);
+                    ctx.stroke();
+                }
+
+                // Radar halkaları
+                ctx.save();
+                ctx.strokeStyle = pal.grid;
+                ctx.lineWidth = 1.2;
+                [tower.shieldRadius + 55, tower.shieldRadius + 125].forEach(rad => {
+                    ctx.beginPath();
+                    ctx.arc(tower.x, tower.y, rad, 0, Math.PI * 2);
+                    ctx.stroke();
+                });
+                ctx.restore();
+
+                // Şok dalgası halkası
+                if (shockwaveVisual > 0.02) {
+                    const rad = tower.shieldRadius + (1 - shockwaveVisual) * 150;
+                    ctx.save();
+                    ctx.strokeStyle = `rgba(0, 240, 255, ${shockwaveVisual * 0.8})`;
+                    ctx.lineWidth = 4 * shockwaveVisual;
+                    ctx.beginPath();
+                    ctx.arc(tower.x, tower.y, rad, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // Trail izi
+                if (fxEnabled && shieldTrail.length > 1) {
+                    const activeTrail = getActiveTrail();
+                    ctx.save();
+                    for (let i = 1; i < shieldTrail.length; i++) {
+                        const p0 = shieldTrail[i - 1];
+                        const p1 = shieldTrail[i];
+                        ctx.strokeStyle = activeTrail.color || pal.green;
+                        ctx.globalAlpha = (i / shieldTrail.length) * 0.65;
+                        ctx.lineWidth = activeTrail.width || 3.5;
+                        ctx.beginPath();
+                        ctx.moveTo(p0.x, p0.y);
+                        ctx.lineTo(p1.x, p1.y);
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                }
+
+                // Dönen Kalkan
+                const activeArc = tower.shieldArc * (shieldBoostTimer > 0 ? 1.38 : 1.0);
+                ctx.save();
+                ctx.strokeStyle = shieldBoostTimer > 0 ? '#00f0ff' : pal.green;
+                ctx.lineWidth = 7;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.arc(tower.x, tower.y, tower.shieldRadius, tower.shieldAngle - activeArc * 0.5, tower.shieldAngle + activeArc * 0.5);
+                ctx.stroke();
+                ctx.restore();
+
+                // Merkez ₺ Çekirdeği
+                const skin = getActiveSkin();
+                const hat = getActiveHat();
+                ctx.save();
+                ctx.translate(tower.x, tower.y);
+                if (fxEnabled && skin.aura) {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, tower.coreRadius + 6 + Math.sin(tower.pulsePhase) * 2, 0, Math.PI * 2);
+                    ctx.fillStyle = skin.aura;
+                    ctx.fill();
+                }
+                const grad = ctx.createRadialGradient(-5, -5, 2, 0, 0, tower.coreRadius);
+                grad.addColorStop(0, skin.coinStart || pal.coinGradStart);
+                grad.addColorStop(1, skin.coinEnd || pal.coinGradEnd);
+                ctx.beginPath();
+                ctx.arc(0, 0, tower.coreRadius, 0, Math.PI * 2);
+                ctx.fillStyle = grad;
+                ctx.fill();
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = skin.ring || pal.green;
+                ctx.stroke();
+
+                ctx.font = '800 22px "JetBrains Mono", monospace';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = skin.symbol || pal.coinSymbol;
+                ctx.fillText('₺', 0, 1.5);
+
+                if (hat && hat.id !== 'none') {
+                    ctx.font = '16px sans-serif';
+                    ctx.fillText(hat.icon, 0, -tower.coreRadius - 8);
+                }
+                ctx.restore();
+
+                // Pet gösterimi
+                const pet = getActivePet();
+                if (pet && pet.id !== 'pet_none') {
+                    const px = tower.x - tower.shieldRadius - 22;
+                    const py = tower.y - tower.shieldRadius - 14 + Math.sin(frameCount * 0.08) * 5;
+                    ctx.save();
+                    ctx.font = '20px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(pet.icon, px, py);
+                    ctx.restore();
+                }
+
+                // Zamlar
+                for (const z of zams) {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(z.x, z.y, z.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = z.reflected ? 'rgba(0, 230, 118, 0.22)' : 'rgba(255, 59, 92, 0.22)';
+                    ctx.fill();
+                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = z.reflected ? pal.green : pal.red;
+                    ctx.stroke();
+
+                    ctx.font = '800 9px "JetBrains Mono", monospace';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = z.reflected ? pal.green : pal.red;
+                    ctx.fillText(z.reflected ? 'SEKTİ!' : z.label, z.x, z.y);
+                    ctx.restore();
+                }
+
+                // Harfler
+                for (const lt of letters) {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(lt.x, lt.y, lt.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = '#0f172a';
+                    ctx.fill();
+                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = '#00f0ff';
+                    ctx.stroke();
+                    ctx.font = '800 12px "JetBrains Mono", monospace';
+                    ctx.fillStyle = '#00f0ff';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(lt.letter, lt.x, lt.y + 0.5);
+                    ctx.restore();
+                }
+
+                // Yıldızlar
+                for (const st of stars) {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(st.x, st.y, st.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.fill();
+                    ctx.font = '800 12px sans-serif';
+                    ctx.fillStyle = '#451a03';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('★', st.x, st.y + 0.5);
+                    ctx.restore();
+                }
+
+                // Güçlendirmeler
+                const pGlyph = { shield: '🛡️', slow: '🐢', double2x: '💎', magnet: '🧲', heal: '❤️' };
+                for (const p of powerUps) {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = '#0f172a';
+                    ctx.fill();
+                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = '#fbbf24';
+                    ctx.stroke();
+                    ctx.font = '13px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(pGlyph[p.type] || '✨', p.x, p.y + 0.5);
+                    ctx.restore();
+                }
+
+                // Parçacıklar
+                for (const pt of particles) {
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, Math.min(1, pt.life));
+                    ctx.fillStyle = pt.color;
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Sağ ve Alt Kur Ekseni
+                ctx.fillStyle = pal.axisBg;
+                ctx.fillRect(chartW, 0, rightAxisWidth, playableH);
+                ctx.fillRect(0, playableH, width, bottomAxisHeight);
+                ctx.font = '600 10px "JetBrains Mono", monospace';
+                ctx.fillStyle = pal.axisText;
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                for (let i = 0; i <= 4; i++) {
+                    const py = Math.round((playableH / 4) * i);
+                    ctx.fillText(yToExchangeRate(py).toFixed(2), chartW + 8, Math.max(10, Math.min(playableH - 10, py)));
+                }
+            }
+
+            function renderFrame() {
+                try {
+                    ctx.save();
+                    ctx.scale(dpr * zoomScale, dpr * zoomScale);
+                    if (screenShake > 0.2) {
+                        ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
+                        screenShake *= 0.84;
+                    } else {
+                        screenShake = 0;
+                    }
+                    drawScene();
+                    ctx.restore();
+                } catch (e) {}
+            }
+
+            function gameLoop(now) {
+                const dt = Math.min(now - lastTime, 50);
+                lastTime = now;
+                const stepScale = dt / 16.6667;
+
+                if (gameState === 'PLAYING') {
+                    updatePhysics(stepScale);
+                } else if (gameState === 'START') {
+                    tower.shieldAngle += 0.025 * stepScale;
+                }
+
+                renderFrame();
+                requestAnimationFrame(gameLoop);
+            }
+
+            // Modallar ve Kontroller
+            function anyModalOpen() {
+                return !leaderboardModal.classList.contains('hidden') || !marketModal.classList.contains('hidden');
+            }
+
+            function openModal(el) {
+                if (!el) return;
+                if (gameState === 'PLAYING') {
+                    pausedByModalPrevState = 'PLAYING';
+                    gameState = 'PAUSED';
+                }
+                el.classList.remove('hidden');
+            }
+
+            function closeModal(el) {
+                if (!el) return;
+                el.classList.add('hidden');
+                if (!anyModalOpen() && pausedByModalPrevState === 'PLAYING') {
+                    pausedByModalPrevState = null;
+                    gameState = 'PLAYING';
+                    lastTime = performance.now();
+                }
+            }
+
+            if (leaderboardOpenBtn) leaderboardOpenBtn.addEventListener('click', (e) => { e.stopPropagation(); renderLeaderboards(); openModal(leaderboardModal); });
+            if (startLeaderboardBtn) startLeaderboardBtn.addEventListener('click', (e) => { e.stopPropagation(); renderLeaderboards(); openModal(leaderboardModal); });
+            if (viewFullLeaderboardLink) viewFullLeaderboardLink.addEventListener('click', (e) => { e.stopPropagation(); renderLeaderboards(); openModal(leaderboardModal); });
+            if (closeLeaderboardBtn) closeLeaderboardBtn.addEventListener('click', (e) => { e.stopPropagation(); closeModal(leaderboardModal); });
+
+            function openMarketModal() {
+                updatePortfolioUI();
+                renderCaseReelPreview(null);
+                renderMarketList();
+                openModal(marketModal);
+            }
+
+            if (marketOpenBtn) marketOpenBtn.addEventListener('click', (e) => { e.stopPropagation(); openMarketModal(); });
+            if (startMarketBtn) startMarketBtn.addEventListener('click', (e) => { e.stopPropagation(); openMarketModal(); });
+            if (gameOverMarketBtn) gameOverMarketBtn.addEventListener('click', (e) => { e.stopPropagation(); openMarketModal(); });
+            if (closeMarketBtn) closeMarketBtn.addEventListener('click', (e) => { e.stopPropagation(); if (!isCaseSpinning) closeModal(marketModal); });
+
+            if (startBtn) startBtn.addEventListener('click', (e) => { e.stopPropagation(); startGame(); });
+            if (restartBtn) restartBtn.addEventListener('click', (e) => { e.stopPropagation(); startGame(); });
+
+            function aimTowardClient(clientX, clientY) {
+                if (!chartContainer) return;
+                const rect = chartContainer.getBoundingClientRect();
+                const lx = (clientX - rect.left) / zoomScale;
+                const ly = (clientY - rect.top) / zoomScale;
+                tower.shieldAngle = Math.atan2(ly - tower.y, lx - tower.x);
+            }
+
+            if (chartContainer) {
+                chartContainer.addEventListener('pointerdown', (e) => {
+                    if (!disclaimerAccepted || anyModalOpen()) return;
+                    if (e.target.closest('button, input, .overlay-screen')) return;
+                    if (gameState === 'PLAYING') {
+                        aimTowardClient(e.clientX, e.clientY);
+                    }
+                });
+                chartContainer.addEventListener('pointermove', (e) => {
+                    if (!disclaimerAccepted || anyModalOpen()) return;
+                    if (gameState === 'PLAYING') {
+                        aimTowardClient(e.clientX, e.clientY);
+                    }
+                });
+                chartContainer.addEventListener('dblclick', (e) => {
+                    if (!disclaimerAccepted || anyModalOpen()) return;
+                    if (gameState === 'PLAYING') triggerShockwave();
+                });
+            }
+
+            window.addEventListener('keydown', (e) => {
+                if (!disclaimerAccepted) return;
+                if (e.code === 'ArrowLeft' || e.code === 'KeyA') keysPressed.left = true;
+                if (e.code === 'ArrowRight' || e.code === 'KeyD') keysPressed.right = true;
+                if (e.code === 'Space') {
+                    if (anyModalOpen()) return;
+                    e.preventDefault();
+                    if (gameState === 'PLAYING') triggerShockwave();
+                    else if (gameState === 'START') startGame();
+                } else if (e.code === 'Escape') {
+                    if (!isCaseSpinning) {
+                        closeModal(leaderboardModal);
+                        closeModal(marketModal);
+                    }
+                }
+            });
+
+            window.addEventListener('keyup', (e) => {
+                if (e.code === 'ArrowLeft' || e.code === 'KeyA') keysPressed.left = false;
+                if (e.code === 'ArrowRight' || e.code === 'KeyD') keysPressed.right = false;
+            });
+
+            function copyToClipboardText(txt) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = txt;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast('📋 Pano\'ya kopyalandı!');
+                } catch (e) {
+                    showToast('Kopyalama yapılamadı.');
+                }
+            }
+
+            if (copyScoreBtn) {
+                copyScoreBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const nick = (nicknameInput && nicknameInput.value.trim()) || 'YastikAlti_TR';
+                    copyToClipboardText(`Save Lira ₺ | ${nick} Dalga: ${score} (Yastık Altı: ${formatTL(portfolioTL)})`);
+                });
+            }
+            if (modalCopyBtn) {
+                modalCopyBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const nick = (nicknameInput && nicknameInput.value.trim()) || 'YastikAlti_TR';
+                    copyToClipboardText(`Save Lira ₺ | ${nick} Rekor: ${highScore}`);
+                });
+            }
+            if (resetLocalScoresBtn) {
+                resetLocalScoresBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    localStorage.removeItem(STORAGE_KEYS.localScores);
+                    renderLeaderboards();
+                    showToast('🗑️ Yerel skorlar sıfırlandı.');
+                });
+            }
+
+            if (shareCardBtn) {
+                shareCardBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    try {
+                        const snap = document.createElement('canvas');
+                        snap.width = 640;
+                        snap.height = 360;
+                        const sctx = snap.getContext('2d');
+                        sctx.fillStyle = '#090d16';
+                        sctx.fillRect(0, 0, 640, 360);
+                        sctx.strokeStyle = '#00e676';
+                        sctx.lineWidth = 3;
+                        sctx.strokeRect(12, 12, 616, 336);
+                        sctx.fillStyle = '#00e676';
+                        sctx.font = '800 26px "JetBrains Mono", monospace';
+                        sctx.fillText('SAVE LIRA ₺ — SAVUNMA KARTI', 32, 66);
+                        sctx.fillStyle = '#f8fafc';
+                        sctx.font = '700 20px Inter, sans-serif';
+                        sctx.fillText(`Savunmacı: ${(nicknameInput && nicknameInput.value.trim()) || 'YastikAlti_TR'}`, 32, 120);
+                        sctx.fillText(`Dalga: ${score}  |  Rekor: ${highScore}`, 32, 165);
+                        sctx.fillText(`Yastık Altı: ${formatTL(portfolioTL)}`, 32, 210);
+                        sctx.fillStyle = '#94a3b8';
+                        sctx.font = '600 15px "JetBrains Mono", monospace';
+                        sctx.fillText('lira.qd.je • @kys.xd (Mizah & Parodi)', 32, 290);
+                        const link = document.createElement('a');
+                        link.download = 'save-lira-savunma.png';
+                        link.href = snap.toDataURL('image/png');
+                        link.click();
+                        showToast('🖼️ Skor kartı PNG indirildi!');
+                    } catch (err) {
+                        showToast('Kart oluşturulamadı.');
+                    }
+                });
+            }
+
+            if (shareXBtn) {
+                shareXBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const text = encodeURIComponent(`Save Lira ₺ Kur Kalkanı oyununda ${score} zam sektirdim! Yastık Altı: ${formatTL(portfolioTL)} https://lira.qd.je`);
+                    window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank', 'noopener,noreferrer');
+                });
+            }
+
+            if (shareWaBtn) {
+                shareWaBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const text = encodeURIComponent(`Save Lira ₺ oyununda ${score} zam sektirdim! Yastık Altı: ${formatTL(portfolioTL)} https://lira.qd.je`);
+                    window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
+                });
+            }
+
+            let tickerIdx = 0;
+            setInterval(() => {
+                tickerIdx = (tickerIdx + 1) % NEWS_HEADLINES.length;
+                if (newsTickerText) newsTickerText.textContent = NEWS_HEADLINES[tickerIdx];
+            }, 6500);
+
+            function updateSessionCountdown() {
+                if (!sessionTimerDisplay) return;
+                const now = new Date();
+                const end = new Date(now);
+                end.setHours(23, 59, 59, 999);
+                const diff = Math.max(0, Math.floor((end - now) / 1000));
+                const hh = String(Math.floor(diff / 3600)).padStart(2, '0');
+                const mm = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+                const ss = String(diff % 60).padStart(2, '0');
+                sessionTimerDisplay.textContent = `SEANS ${hh}:${mm}:${ss}`;
+            }
+            updateSessionCountdown();
+            setInterval(updateSessionCountdown, 1000);
+
+            resizeCanvas();
+            resetGame();
+            updateFxUI();
+            updatePortfolioUI();
+            renderWordTrackerHUD();
+            lastTime = performance.now();
+            requestAnimationFrame(gameLoop);
+        })();
+    </script>
+</body>
+</html>
