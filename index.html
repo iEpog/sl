@@ -1702,7 +1702,7 @@
 
             function runIntroLoaderSequence() {
                 const steps = [
-                    { pct: 24, text: 'Parodi grafiği ve espri motoru hazırlanıyor...' },
+                    { pct: 24, text: 'Simit-çay endeksi kalibre ediliyor...' },
                     { pct: 52, text: 'Sanal yastık altı kasaları kontrol ediliyor...' },
                     { pct: 79, text: 'Yatırım tavsiyesi değildir filtresi devrede...' },
                     { pct: 100, text: 'Hazır! Onay kutucuğunu işaretleyip giriş yapabilirsin.' }
@@ -2037,7 +2037,6 @@
                 }
             };
 
-            // Mizahi Bariyer İsimleri
             const BARRIER_PAIRS = [
                 ['PSİKOLOJİK SINIR', 'DİP YOK'],
                 ['GECE 03:00 ŞOKU', 'SABAH AÇILIŞI'],
@@ -2047,7 +2046,6 @@
                 ['SİMİT-ÇAY ENDEKSİ', 'PAZAR FİLESİ']
             ];
 
-            // Mizahi Piyasa Bülteni Manşetleri
             const NEWS_HEADLINES = [
                 'Dolar yükselirken ₺\'yi bariyerlere çarptırma, yoksa maaş ilk haftadan erir!',
                 'Harfleri toplayıp DÖVİZ, SİMİT, ZAMLAR, REKOR, AYSONU kelimelerini tamamla; 🔑 Anahtar kap!',
@@ -2915,6 +2913,7 @@
             let frameCount = 0;
             let screenShake = 0;
             let lastTime = performance.now();
+            let lastGapCenterY = null;
 
             function getPetPerkInfo() {
                 const activePet = getActivePet();
@@ -3035,16 +3034,31 @@
                 activeBuffsHud.innerHTML = tags.join('');
             }
 
+            // Ardışık bariyer delikleri arasındaki dikey sıçramayı sınırlayarak oyuncunun her zaman yetişebilmesini sağlar
             function spawnObstacle(spawnX) {
                 if (goldRushTimer > 0 || rocketTimer > 0) return;
 
                 const playableHeight = Math.max(220, height - bottomAxisHeight);
                 const gapHeight = isMobileViewport
-                    ? Math.max(134, Math.min(166, playableHeight * 0.30))
-                    : Math.max(140, Math.min(178, playableHeight * 0.31));
-                const minMargin = 46;
+                    ? Math.max(142, Math.min(172, playableHeight * 0.31))
+                    : Math.max(148, Math.min(186, playableHeight * 0.32));
+                const minMargin = 48;
                 const maxTop = Math.max(minMargin + 10, playableHeight - gapHeight - minMargin);
-                const gapTop = minMargin + Math.random() * (maxTop - minMargin);
+                const minCenterY = minMargin + gapHeight * 0.5;
+                const maxCenterY = maxTop + gapHeight * 0.5;
+
+                // Önceki bariyer merkezine göre maksimum dikey sapmayı sınırla (ani aşağı/yukarı kaçışı engeller)
+                const maxStepDelta = playableHeight * (isMobileViewport ? 0.22 : 0.25);
+                const referenceCenterY = (lastGapCenterY !== null)
+                    ? lastGapCenterY
+                    : Math.max(minCenterY, Math.min(maxCenterY, player.y || playableHeight * 0.48));
+
+                const lowBound = Math.max(minCenterY, referenceCenterY - maxStepDelta);
+                const highBound = Math.min(maxCenterY, referenceCenterY + maxStepDelta);
+                const targetCenterY = lowBound + Math.random() * Math.max(8, highBound - lowBound);
+                lastGapCenterY = targetCenterY;
+
+                const gapTop = Math.max(minMargin, Math.min(maxTop, targetCenterY - gapHeight * 0.5));
                 const obsWidth = isMobileViewport ? 56 : 66;
                 const pair = BARRIER_PAIRS[Math.floor(Math.random() * BARRIER_PAIRS.length)];
 
@@ -3140,6 +3154,7 @@
                 player.y = playableHeight * 0.48;
                 player.vy = 0;
                 player.rotation = 0;
+                lastGapCenterY = player.y;
 
                 petFollower.x = player.x - (isMobileViewport ? 32 : 40);
                 petFollower.y = player.y - 12;
@@ -3161,7 +3176,7 @@
                 powerUps.length = 0;
                 rushCoins.length = 0;
                 fxParticles.length = 0;
-                spawnObstacle(width + (isMobileViewport ? 60 : 110));
+                spawnObstacle(width + (isMobileViewport ? 70 : 120));
             }
 
             function startGame() {
@@ -3505,7 +3520,7 @@
                 }
 
                 if (goldRushTimer <= 0 && rocketTimer <= 0) {
-                    const spawnSpacing = isMobileViewport ? 225 : 275;
+                    const spawnSpacing = isMobileViewport ? 235 : 285;
                     const lastObs = obstacles[obstacles.length - 1];
                     if (!lastObs || lastObs.x < width - spawnSpacing) {
                         spawnObstacle(width + 30);
