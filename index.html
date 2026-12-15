@@ -797,7 +797,7 @@
 
         .case-reel-viewport {
             position: relative;
-            height: 84px;
+            height: 92px;
             border-radius: 11px;
             background: var(--bg-main);
             border: 1px solid rgba(245, 158, 11, 0.45);
@@ -830,12 +830,12 @@
 
         .case-reel-chip {
             flex-shrink: 0;
-            width: 112px;
-            height: 68px;
-            padding: 6px;
+            width: 124px;
+            height: 76px;
+            padding: 6px 8px;
             border-radius: 9px;
-            background: var(--bg-subcard);
-            border: 1px solid var(--border-color);
+            background: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.22);
             font-family: 'JetBrains Mono', monospace;
             display: flex;
             flex-direction: column;
@@ -843,7 +843,62 @@
             justify-content: center;
             gap: 3px;
             text-align: center;
-            color: var(--text-primary);
+            color: #f8fafc;
+        }
+
+        [data-theme="light"] .case-reel-chip {
+            background: #ffffff;
+            border-color: rgba(15, 23, 42, 0.22);
+            color: #0f172a;
+        }
+
+        .case-chip-name {
+            font-size: 0.65rem;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+            color: inherit;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+        }
+
+        [data-theme="light"] .case-chip-name {
+            text-shadow: none;
+        }
+
+        .case-chip-tag {
+            font-size: 0.56rem;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 4px;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #fde68a;
+        }
+
+        [data-theme="light"] .case-chip-tag {
+            background: #f1f5f9;
+            border-color: rgba(15, 23, 42, 0.14);
+            color: #0f172a;
+        }
+
+        .case-result-banner {
+            padding: 8px 10px;
+            border-radius: 9px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #f8fafc;
+            text-align: center;
+        }
+
+        [data-theme="light"] .case-result-banner {
+            background: #ffffff;
+            color: #0f172a;
+            border-color: rgba(2, 132, 199, 0.45);
         }
 
         .case-chip-name {
@@ -1266,8 +1321,8 @@
                 <span id="portfolioDisplay" class="stat-val" style="color: var(--cyan-accent);">₺0</span>
             </div>
             <div class="stat-box">
-                <span class="stat-label">TUTUNMA</span>
-                <span id="streakDisplay" class="stat-val" style="color: var(--green-up);">0x</span>
+                <span class="stat-label">LEVEL</span>
+                <span id="levelDisplay" class="stat-val" style="color: var(--cyan-accent);">Lv.1</span>
             </div>
             <div class="stat-box">
                 <span class="stat-label">GÜN</span>
@@ -1288,13 +1343,12 @@
                 <span class="gfx-badge" data-gfx="cart" data-gfx-size="14"></span>
                 <span class="btn-text-hide">Büro</span>
             </button>
-            <button id="topFxToggleBtn" class="hud-btn" type="button" title="Grafik & Trail Efektlerini Aç/Kapat">
-                <span class="gfx-badge" data-gfx="spark" data-gfx-size="14"></span>
-                <span id="topFxLabel" class="btn-text-hide">FX: AÇIK</span>
+            <button id="settingsOpenBtn" class="hud-btn" type="button" title="Ayarlar">
+                <span class="gfx-badge" data-gfx="clipboard" data-gfx-size="14"></span>
+                <span class="btn-text-hide">Ayarlar</span>
             </button>
             <button id="themeToggleBtn" class="hud-btn" type="button" title="Temayı Değiştir">
                 <span id="themeIcon" class="gfx-badge" data-gfx="sun" data-gfx-size="14"></span>
-                <span id="themeLabel" class="btn-text-hide">Aydınlık</span>
             </button>
         </div>
     </header>
@@ -1456,13 +1510,7 @@
             <div class="terminal-card market-card-fixed">
                 <div class="leaderboard-header-row">
                     <span class="card-header-tag">50 TRAİL • 50 SKİN • 40 ŞAPKA • 40 PET</span>
-                    <div style="display:flex; gap:6px;">
-                        <button id="fxToggleBtn" class="hud-btn" type="button" title="Özel Efektler">
-                            <span class="gfx-badge" data-gfx="spark" data-gfx-size="13"></span>
-                            <span id="fxModalLabel">FX: AÇIK</span>
-                        </button>
-                        <button id="closeMarketBtn" class="hud-btn" type="button">✕ Kapat</button>
-                    </div>
+                    <button id="closeMarketBtn" class="hud-btn" type="button">✕ Kapat</button>
                 </div>
                 <h2 class="card-title" style="font-size: 1.35rem;">DÖVİZ BÜROSU &amp; MARKET</h2>
                 <p class="card-subtitle" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -1524,6 +1572,67 @@
                 </div>
 
                 <div id="marketSkinsList" class="leaderboard-list"></div>
+            </div>
+        </div>
+
+        <div id="settingsModal" class="overlay-screen hidden">
+            <div class="terminal-card">
+                <div class="leaderboard-header-row">
+                    <span class="card-header-tag">TERMİNAL AYARLARI</span>
+                    <button id="closeSettingsBtn" class="hud-btn" type="button">✕ Kapat</button>
+                </div>
+                <h2 class="card-title" style="font-size: 1.35rem;">AYARLAR</h2>
+                <p class="card-subtitle">Görsel efektleri, sesleri ve yerel kayıt verilerini yönet.</p>
+
+                <div class="missions-box" style="gap: 10px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                        <div>
+                            <div class="lb-name">Özel Görsel &amp; Trail Efektleri (FX)</div>
+                            <div class="lb-meta">Parçacık, hale ve trail efektlerini açar veya kapatır.</div>
+                        </div>
+                        <button id="settingsFxToggleBtn" class="hud-btn" type="button">FX: AÇIK</button>
+                    </div>
+
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                        <div>
+                            <div class="lb-name">Oyun Ses Efektleri</div>
+                            <div class="lb-meta">Zıplama, skor, ödül ve çarpışma sesleri.</div>
+                        </div>
+                        <button id="settingsSoundToggleBtn" class="hud-btn" type="button">SES: AÇIK</button>
+                    </div>
+
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                        <div>
+                            <div class="lb-name">Ekran Sarsıntısı (Shake)</div>
+                            <div class="lb-meta">Çarpışma ve roket geçişlerindeki kamera sarsıntısını kontrol eder.</div>
+                        </div>
+                        <button id="settingsShakeToggleBtn" class="hud-btn" type="button">SARSINTI: AÇIK</button>
+                    </div>
+
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                        <div>
+                            <div class="lb-name">Kelime Takipçisi HUD</div>
+                            <div class="lb-meta">Ekrandaki harf kelimesi kutucuğunu gösterir veya gizler.</div>
+                        </div>
+                        <button id="settingsWordHudToggleBtn" class="hud-btn" type="button">KELİME HUD: AÇIK</button>
+                    </div>
+                </div>
+
+                <div class="missions-box" style="border-color: rgba(255, 59, 92, 0.35); background: rgba(255, 59, 92, 0.06);">
+                    <div class="lb-name" style="color: var(--red-down);">Tehlikeli Bölge</div>
+                    <div class="lb-meta">Tüm skinler, petler, anahtarlar, bakiye, level ve rekorlar kalıcı olarak sıfırlanır.</div>
+                    <button id="resetAllDataBtn" class="secondary-btn danger-btn" type="button" style="width:100%; background: rgba(255, 59, 92, 0.14);">
+                        TÜM VERİLERİ SIFIRLA
+                    </button>
+                    <div id="resetAllConfirmRow" class="action-row hidden" style="margin-top: 4px;">
+                        <button id="confirmResetAllBtn" class="secondary-btn danger-btn" type="button" style="background: var(--red-down); color: #ffffff; border-color: var(--red-down);">
+                            EVET, HEPSİNİ SİL
+                        </button>
+                        <button id="cancelResetAllBtn" class="secondary-btn" type="button">
+                            İPTAL
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </main>
@@ -1969,7 +2078,11 @@
                 equippedHat: 'saveLiraEquippedHatV2',
                 ownedPets: 'saveLiraOwnedPetsV2',
                 equippedPet: 'saveLiraEquippedPetV2',
-                fxEnabled: 'saveLiraFxEnabledV1'
+                fxEnabled: 'saveLiraFxEnabledV1',
+                soundEnabled: 'saveLiraSoundEnabledV1',
+                shakeEnabled: 'saveLiraShakeEnabledV1',
+                wordHudEnabled: 'saveLiraWordHudEnabledV1',
+                xp: 'saveLiraXpV1'
             };
 
             const THEMES = {
@@ -2006,6 +2119,14 @@
             };
 
             const FINANCE_WORDS = ['DÖVİZ', 'SİMİT', 'ZAMLAR', 'REKOR', 'AYSONU', 'ALTIN', 'FON', 'ASGARİ ÜCRET', 'DOĞALGAZ'];
+
+            const SKIN_PERK_POOL = [
+                { perk: 'cash_mult', val: 1.15, label: 'Yastık Altı +%15 Nakit' },
+                { perk: 'barrier_bonus', val: 650, label: 'Bariyer Geçişi +₺650' },
+                { perk: 'star_bonus', val: 1100, label: 'Her ★ Jetonu +₺1.100' },
+                { perk: 'buff_ext', val: 1.25, label: 'Güçlendirme Süresi +%25' },
+                { perk: 'start_shield', val: 1, label: 'Tura +1 Kalkanla Başlar' }
+            ];
 
             const LIRA_SKINS = [
                 { id: 'classic', name: 'Bozuk 1 TL', price: 0, caseOnly: false, tier: 1, ring: '#f59e0b', coinStart: '#fde68a', coinEnd: '#b45309', symbol: '#1e1b08', badge: 'Cebindeki Son Bozukluk', aura: null },
@@ -2052,59 +2173,55 @@
                     badge: 'Sadece Kasadan Düşer',
                     aura: 'rgba(250, 204, 21, 0.35)'
                 }))
-            ];
+            ].map((sk, idx) => {
+                if (idx === 0) {
+                    return { ...sk, perk: 'none', perkVal: 0, perkLabel: 'Temel Skin • Ekstra Bonus Yok' };
+                }
+                const pk = SKIN_PERK_POOL[(idx - 1) % SKIN_PERK_POOL.length];
+                const scaleFactor = 1 + Math.floor((idx - 1) / SKIN_PERK_POOL.length) * 0.15;
+                let perkVal = pk.val;
+                let perkLabel = pk.label;
 
-            const TRAIL_FX_LIST = [
-                'diamond_gems', 'four_point_stars', 'radar_pulse', 'rising_embers', 'mini_coins',
-                'slash_shards', 'floating_petals', 'ice_crystals', 'pixel_squares', 'bubble_pops',
-                'orbit_satellites', 'constellation_web', 'matrix_bits', 'rainbow_ribbon', 'solar_flare'
-            ];
+                if (pk.perk === 'cash_mult') {
+                    perkVal = Number((1 + (pk.val - 1) * scaleFactor).toFixed(2));
+                    const pct = Math.round((perkVal - 1) * 100);
+                    perkLabel = `Yastık Altı +%${pct} Nakit`;
+                } else if (pk.perk === 'barrier_bonus' || pk.perk === 'star_bonus') {
+                    perkVal = Math.round(pk.val * scaleFactor);
+                    const prefix = pk.perk === 'barrier_bonus' ? 'Bariyer Geçişi' : 'Her ★ Jetonu';
+                    perkLabel = `${prefix} +₺${perkVal.toLocaleString('tr-TR')}`;
+                } else if (pk.perk === 'buff_ext') {
+                    perkVal = Number((1 + (pk.val - 1) * scaleFactor).toFixed(2));
+                    const pct = Math.round((perkVal - 1) * 100);
+                    perkLabel = `Güçlendirme Süresi +%${pct}`;
+                } else if (pk.perk === 'start_shield') {
+                    perkVal = Math.min(2, Math.max(1, Math.round(pk.val * (scaleFactor >= 1.3 ? 2 : 1))));
+                    perkLabel = `Tura +${perkVal} Kalkanla Başlar`;
+                }
+
+                return { ...sk, perk: pk.perk, perkVal, perkLabel };
+            });
 
             function buildAllTrails() {
                 const baseNames = [
-                    ['USD/TRY Kur Çizgisi (Yeşil/Kırmızı)', 'market_ticker'],
-                    ['Gece Yarısı İğnesi', 'four_point_stars'],
-                    ['Döviz Bürosu Tabelası', 'radar_pulse'],
-                    ['Yanan Maaş Kıvılcımı', 'rising_embers'],
-                    ['Bozuk Para İzi', 'mini_coins'],
-                    ['Makas Aralığı Kesiği', 'slash_shards'],
-                    ['Uçuşan Faturalar', 'floating_petals'],
-                    ['Buz Gibi Ekstre İzi', 'ice_crystals'],
-                    ['8-Bit Enflasyon', 'pixel_squares'],
-                    ['Köpük Piyasa Balonu', 'bubble_pops'],
-                    ['100 TL Yörünge İzi', 'orbit_satellites'],
-                    ['Zam Ağı Hattı', 'constellation_web'],
-                    ['Dijital Lira Matrisi', 'matrix_bits'],
-                    ['Gökkuşağı Kurdele', 'rainbow_ribbon'],
-                    ['Kur Patlaması İzi', 'solar_flare'],
-                    ['Çeyrek Altın Elması', 'diamond_gems'],
-                    ['Süpernova Zammı', 'four_point_stars'],
-                    ['Piyasa Dalgası', 'radar_pulse'],
-                    ['Pompa Fiyatı Kor İzi', 'rising_embers'],
-                    ['Yastık Altı Akışı', 'mini_coins'],
-                    ['Bütçe Kesintisi İzi', 'slash_shards'],
-                    ['Bahar İndirimi İzi', 'floating_petals'],
-                    ['Dondurulmuş Kur İzi', 'ice_crystals'],
-                    ['Atari Ekonomisi', 'pixel_squares'],
-                    ['Falcı Küresi İzi', 'bubble_pops'],
-                    ['Uzaya Giden Dolar', 'orbit_satellites'],
-                    ['Algo Kur Ağı', 'constellation_web'],
-                    ['Merkez Bankası Kodu', 'matrix_bits'],
-                    ['Prizma Sepet İzi', 'rainbow_ribbon'],
-                    ['Omega Kur Çizgisi', 'solar_flare']
+                    ['Grafik İzi', 'market_ticker'],
+                    ['Neon Dalga', 'wave_pulse'],
+                    ['Altın Tozu', 'gold_spark'],
+                    ['Siber Lazer', 'laser_beam'],
+                    ['Elmas Parıltısı', 'diamond_gems'],
+                    ['Yıldız Yağmuru', 'four_point_stars'],
+                    ['Radar Halkası', 'radar_pulse'],
+                    ['Kripto Kodu', 'matrix_bits'],
+                    ['Yörünge Uydusu', 'orbit_satellites'],
+                    ['Gökkuşağı Şeridi', 'rainbow_ribbon'],
+                    ['Buz Kristali', 'ice_crystals'],
+                    ['Güneş Patlaması', 'solar_flare'],
+                    ['Baloncuk İzleri', 'bubble_pops'],
+                    ['Takımyıldız Ağı', 'constellation_web']
                 ];
-                const palette = [
-                    '#00f0ff', '#fbbf24', '#10b981', '#f97316', '#facc15',
-                    '#f43f5e', '#ec4899', '#67e8f9', '#a855f7', '#38bdf8',
-                    '#818cf8', '#22d3ee', '#22c55e', '#f472b6', '#fb923c'
-                ];
-                const secondaryPalette = [
-                    '#38bdf8', '#fef08a', '#34d399', '#ef4444', '#fde047',
-                    '#fb7185', '#fbcfe8', '#e0f2fe', '#fde047', '#2dd4bf',
-                    '#c084fc', '#a855f7', '#86efac', '#34d399', '#fde047'
-                ];
+                const palette = ['#00e676', '#00f0ff', '#f59e0b', '#a855f7', '#f43f5e', '#38bdf8', '#fde047'];
+                const secondaryPalette = ['#00f0ff', '#fbbf24', '#34d399', '#f472b6', '#60a5fa', '#a3e635', '#ffffff'];
                 const styles = ['solid', 'dashed', 'dotted'];
-
                 const trails = baseNames.map((item, idx) => {
                     if (idx === 0) {
                         return {
@@ -2122,7 +2239,7 @@
                         };
                     }
                     const tier = Math.min(5, Math.floor(idx / 6) + 1);
-                    const price = Math.round(18500 * Math.pow(1.145, idx));
+                    const price = Math.max(6500, Math.round(9200 * Math.pow(1.115, idx)));
                     const c1 = palette[idx % palette.length];
                     const c2 = secondaryPalette[idx % secondaryPalette.length];
                     return {
@@ -2139,26 +2256,6 @@
                         badge: `Seviye ${tier} Efekt • ${item[1].replace('_', ' ')}`
                     };
                 });
-
-                for (let cIdx = 0; cIdx < 20; cIdx++) {
-                    const fx = TRAIL_FX_LIST[cIdx % TRAIL_FX_LIST.length];
-                    const tier = cIdx >= 12 ? 5 : 4;
-                    const col = palette[(cIdx + 3) % palette.length];
-                    const sec = secondaryPalette[(cIdx + 5) % secondaryPalette.length];
-                    trails.push({
-                        id: `case_t${String(cIdx + 1).padStart(2, '0')}`,
-                        name: `Kasa Özel Trail #${cIdx + 1}`,
-                        price: 0,
-                        caseOnly: true,
-                        tier,
-                        color: col,
-                        secondaryColor: sec,
-                        width: 4.8 + (tier === 5 ? 0.6 : 0),
-                        style: cIdx % 2 === 0 ? 'solid' : 'dashed',
-                        fxType: fx,
-                        badge: `Sadece Kasadan Düşer • Seviye ${tier} FX`
-                    });
-                }
                 return trails;
             }
 
@@ -2166,25 +2263,25 @@
 
             const LIRA_HATS = [
                 { id: 'none', name: 'Şapkasız', price: 0, caseOnly: false, tier: 1, badge: 'Sade ₺ karakteri' },
-                { id: 'cap', name: 'Döviz Bürocusu Kasketi', price: 18500, caseOnly: false, tier: 1, color: '#00f0ff', brim: '#0284c7', badge: 'Alış-satış makası kasketi' },
-                { id: 'horns', name: 'Dolar Boğası Boynuzu', price: 32500, caseOnly: false, tier: 1, color: '#f59e0b', brim: '#b45309', badge: 'Durdurulamaz kur boynuzu' },
-                { id: 'visor', name: 'Enflasyon Gözlüğü', price: 49500, caseOnly: false, tier: 2, color: '#10b981', brim: '#047857', badge: 'Etiketlere bakamama vizörü' },
-                { id: 'tophat', name: 'Kuyumcu Silindiri', price: 69500, caseOnly: false, tier: 2, color: '#334155', brim: '#eab308', badge: 'Çeyrek altın uzmanı şapkası' },
-                { id: 'crown', name: 'Yastık Altı Tacı', price: 92000, caseOnly: false, tier: 2, color: '#fbbf24', brim: '#f43f5e', badge: 'Bozdurmayanlar kralı tacı' },
-                { id: 'headset', name: 'Gece 03:00 Kulaklığı', price: 116000, caseOnly: false, tier: 2, color: '#38bdf8', brim: '#0369a1', badge: 'Asya piyasası takip kulaklığı' },
-                { id: 'halo', name: 'Maaş Günü Halesi', price: 143000, caseOnly: false, tier: 3, color: '#fde047', brim: '#eab308', badge: 'Sadece ayın 1\'inde parlar' },
-                { id: 'wizard', name: 'Kur Kahini Külahı', price: 173000, caseOnly: false, tier: 3, color: '#a855f7', brim: '#f59e0b', badge: 'Yıl sonu dolar tahmini şapkası' },
-                { id: 'laurel', name: 'Ay Sonu Defne Tacı', price: 205000, caseOnly: false, tier: 3, color: '#22c55e', brim: '#fde047', badge: 'Borçsuz kapatanlar tacı' },
-                { id: 'astronaut', name: '100 TL Uzay Kaskı', price: 240000, caseOnly: false, tier: 3, color: '#e2e8f0', brim: '#38bdf8', badge: 'Stratosfer kuru başlığı' },
-                { id: 'pirate', name: 'Kara Borsa Kaptanı', price: 278000, caseOnly: false, tier: 3, color: '#1e293b', brim: '#f59e0b', badge: 'Serbest piyasa şapkası' },
-                { id: 'samurai_helm', name: 'Bütçe Samurayı Miğferi', price: 320000, caseOnly: false, tier: 4, color: '#dc2626', brim: '#fbbf24', badge: 'İndirim kovalayan savaşçı' },
-                { id: 'viking', name: 'Kredi Kartı Miğferi', price: 365000, caseOnly: false, tier: 4, color: '#94a3b8', brim: '#fef08a', badge: '12 taksit zırhlı miğfer' },
-                { id: 'antenna', name: 'Tüyo Anteni', price: 415000, caseOnly: false, tier: 4, color: '#00f0ff', brim: '#f43f5e', badge: 'Enişteden gelen kur tüyosu' },
-                { id: 'chef', name: 'Simit-Çay Şefi', price: 468000, caseOnly: false, tier: 4, color: '#ffffff', brim: '#cbd5e1', badge: 'Ekonomik menü şef şapkası' },
-                { id: 'detective', name: 'İndirim Dedektifi', price: 525000, caseOnly: false, tier: 4, color: '#78350f', brim: '#d97706', badge: 'Gerçek fiyatı bulan fötr' },
-                { id: 'propeller', name: 'FOMO Pervanesi', price: 585000, caseOnly: false, tier: 5, color: '#3b82f6', brim: '#facc15', badge: 'Tepeden dolar alanların şapkası' },
-                { id: 'bunny', name: 'Tavşan Kulakları', price: 650000, caseOnly: false, tier: 5, color: '#f472b6', brim: '#fbcfe8', badge: 'Zıplayan kura uyumlu kulak' },
-                { id: 'flame_crown', name: 'Hiperenflasyon Tacı', price: 720000, caseOnly: false, tier: 5, color: '#f97316', brim: '#fde047', badge: 'Alev alan cüzdan tacı' },
+                { id: 'cap', name: 'Döviz Bürocusu Kasketi', price: 8500, caseOnly: false, tier: 1, color: '#00f0ff', brim: '#0284c7', badge: 'Alış-satış makası kasketi' },
+                { id: 'horns', name: 'Dolar Boğası Boynuzu', price: 14500, caseOnly: false, tier: 1, color: '#f59e0b', brim: '#b45309', badge: 'Durdurulamaz kur boynuzu' },
+                { id: 'visor', name: 'Enflasyon Gözlüğü', price: 22000, caseOnly: false, tier: 2, color: '#10b981', brim: '#047857', badge: 'Etiketlere bakamama vizörü' },
+                { id: 'tophat', name: 'Kuyumcu Silindiri', price: 31000, caseOnly: false, tier: 2, color: '#334155', brim: '#eab308', badge: 'Çeyrek altın uzmanı şapkası' },
+                { id: 'crown', name: 'Yastık Altı Tacı', price: 41000, caseOnly: false, tier: 2, color: '#fbbf24', brim: '#f43f5e', badge: 'Bozdurmayanlar kralı tacı' },
+                { id: 'headset', name: 'Gece 03:00 Kulaklığı', price: 52000, caseOnly: false, tier: 2, color: '#38bdf8', brim: '#0369a1', badge: 'Asya piyasası takip kulaklığı' },
+                { id: 'halo', name: 'Maaş Günü Halesi', price: 64000, caseOnly: false, tier: 3, color: '#fde047', brim: '#eab308', badge: 'Sadece ayın 1\'inde parlar' },
+                { id: 'wizard', name: 'Kur Kahini Külahı', price: 77000, caseOnly: false, tier: 3, color: '#a855f7', brim: '#f59e0b', badge: 'Yıl sonu dolar tahmini şapkası' },
+                { id: 'laurel', name: 'Ay Sonu Defne Tacı', price: 92000, caseOnly: false, tier: 3, color: '#22c55e', brim: '#fde047', badge: 'Borçsuz kapatanlar tacı' },
+                { id: 'astronaut', name: '100 TL Uzay Kaskı', price: 108000, caseOnly: false, tier: 3, color: '#e2e8f0', brim: '#38bdf8', badge: 'Stratosfer kuru başlığı' },
+                { id: 'pirate', name: 'Kara Borsa Kaptanı', price: 125000, caseOnly: false, tier: 3, color: '#1e293b', brim: '#f59e0b', badge: 'Serbest piyasa şapkası' },
+                { id: 'samurai_helm', name: 'Bütçe Samurayı Miğferi', price: 145000, caseOnly: false, tier: 4, color: '#dc2626', brim: '#fbbf24', badge: 'İndirim kovalayan savaşçı' },
+                { id: 'viking', name: 'Kredi Kartı Miğferi', price: 165000, caseOnly: false, tier: 4, color: '#94a3b8', brim: '#fef08a', badge: '12 taksit zırhlı miğfer' },
+                { id: 'antenna', name: 'Tüyo Anteni', price: 188000, caseOnly: false, tier: 4, color: '#00f0ff', brim: '#f43f5e', badge: 'Enişteden gelen kur tüyosu' },
+                { id: 'chef', name: 'Simit-Çay Şefi', price: 212000, caseOnly: false, tier: 4, color: '#ffffff', brim: '#cbd5e1', badge: 'Ekonomik menü şef şapkası' },
+                { id: 'detective', name: 'İndirim Dedektifi', price: 238000, caseOnly: false, tier: 4, color: '#78350f', brim: '#d97706', badge: 'Gerçek fiyatı bulan fötr' },
+                { id: 'propeller', name: 'FOMO Pervanesi', price: 265000, caseOnly: false, tier: 5, color: '#3b82f6', brim: '#facc15', badge: 'Tepeden dolar alanların şapkası' },
+                { id: 'bunny', name: 'Tavşan Kulakları', price: 295000, caseOnly: false, tier: 5, color: '#f472b6', brim: '#fbcfe8', badge: 'Zıplayan kura uyumlu kulak' },
+                { id: 'flame_crown', name: 'Hiperenflasyon Tacı', price: 328000, caseOnly: false, tier: 5, color: '#f97316', brim: '#fde047', badge: 'Alev alan cüzdan tacı' },
 
                 ...Array.from({ length: 20 }, (_, i) => ({
                     id: `case_h${String(i + 1).padStart(2, '0')}`,
@@ -2198,38 +2295,49 @@
                 }))
             ];
 
+            const EXTRA_PET_PERKS = [
+                { perk: 'cash_surge', val: 1400, label: 'Her bariyerde +₺1.400 kur primli nakit' },
+                { perk: 'letter_bonus_tl', val: 1900, label: 'Her harf jetonunda +₺1.900 ekstra nakit' },
+                { perk: 'star_bonus_tl', val: 1750, label: 'Her ★ jetonunda +₺1.750 ekstra nakit' },
+                { perk: 'shield_grace', val: 48, label: 'Kalkan sonrası +0.8s ekstra koruma kalkanı' },
+                { perk: 'magnet_pull', val: 230, label: 'Geniş menzilde ★ ve harfleri mıknatıs gibi çeker' }
+            ];
+
             const LIRA_PETS = [
                 { id: 'pet_none', name: 'Petsiz', price: 0, caseOnly: false, ring: '#94a3b8', perk: 'none', val: 0, badge: 'Tek başına mücadele' },
-                { id: 'pet_bull_calf', name: 'Yastık Altı Buzağısı', price: 27000, caseOnly: false, ring: '#10b981', perk: 'barrier_cash', val: 850, badge: 'Her bariyer geçişinde +₺850 harçlık' },
-                { id: 'pet_owl', name: 'Gece Seansı Baykuşu', price: 47000, caseOnly: false, ring: '#38bdf8', perk: 'word_bonus', val: 4500, badge: 'Kelime bitirince +₺4.500 ekstra nakit' },
-                { id: 'pet_fox', name: 'Kurnaz Dövizci Tilki', price: 70000, caseOnly: false, ring: '#f97316', perk: 'magnet_pull', val: 145, badge: 'Yakındaki yıldız & harfleri mıknatıssız çeker' },
-                { id: 'pet_dragon', name: 'Kur Ejderhası', price: 97000, caseOnly: false, ring: '#ef4444', perk: 'rocket_boost', val: 1.5, badge: 'Roket süresini %50 uzatır' },
-                { id: 'pet_panda', name: 'Sakin Panda', price: 128000, caseOnly: false, ring: '#22c55e', perk: 'slow_boost', val: 1.5, badge: 'Kur Freni süresini %50 uzatır' },
-                { id: 'pet_penguin', name: 'Buzdolabı Pengueni', price: 164000, caseOnly: false, ring: '#67e8f9', perk: 'shield_grace', val: 36, badge: 'Kalkan sekmesinden sonra +0.6s koruma' },
-                { id: 'pet_phoenix', name: 'Çeyrek Altın Anka', price: 204000, caseOnly: false, ring: '#fbbf24', perk: 'double_boost', val: 1.5, badge: '2X Kazanç süresini %50 uzatır' },
-                { id: 'pet_cat', name: 'Büro Kedisi', price: 248000, caseOnly: false, ring: '#f472b6', perk: 'star_bonus_tl', val: 950, badge: 'Her ★ jetonunda +₺950 ekstra yastık altı' },
-                { id: 'pet_wolf', name: 'Ay Sonu Kurdu', price: 296000, caseOnly: false, ring: '#818cf8', perk: 'streak_score', val: 5, badge: 'Her 5x tutunmada +1 ekstra gün' },
-                { id: 'pet_octopus', name: 'Sekiz Kollu Esnaf', price: 350000, caseOnly: false, ring: '#c084fc', perk: 'letter_bonus_tl', val: 1400, badge: 'Her harf jetonunda +₺1.400 ekstra nakit' },
-                { id: 'pet_unicorn', name: 'Tek Boynuzlu Dolar', price: 410000, caseOnly: false, ring: '#e879f9', perk: 'barrier_cash', val: 1650, badge: 'Her bariyer geçişinde +₺1.650 harçlık' },
-                { id: 'pet_turtle', name: 'Sabit Kur Kaplumbağası', price: 476000, caseOnly: false, ring: '#34d399', perk: 'slow_boost', val: 1.75, badge: 'Kur Freni süresini %75 uzatır' },
-                { id: 'pet_eagle', name: 'Etiket Gözcüsü Kartal', price: 547000, caseOnly: false, ring: '#eab308', perk: 'magnet_pull', val: 210, badge: 'Geniş menzilde ödülleri kendine çeker' },
-                { id: 'pet_bee', name: 'Tasarruf Arısı', price: 624000, caseOnly: false, ring: '#fde047', perk: 'star_bonus_tl', val: 1600, badge: 'Her ★ jetonunda +₺1.600 ekstra nakit' },
-                { id: 'pet_alien', name: 'Dış Mihrak Uzaylısı', price: 707000, caseOnly: false, ring: '#4ade80', perk: 'word_bonus', val: 9500, badge: 'Kelime bitirince +₺9.500 ekstra nakit' },
-                { id: 'pet_shark', name: 'Faiz Lobisi Köpekbalığı', price: 798000, caseOnly: false, ring: '#00f0ff', perk: 'rocket_boost', val: 1.75, badge: 'Roket süresini %75 uzatır' },
-                { id: 'pet_bat', name: 'Gece 03:00 Yarasası', price: 898000, caseOnly: false, ring: '#a855f7', perk: 'shield_grace', val: 54, badge: 'Kalkan sekmesinden sonra +0.9s koruma' },
-                { id: 'pet_dino', name: 'Dinozor Banknot', price: 1012000, caseOnly: false, ring: '#fb923c', perk: 'double_boost', val: 1.75, badge: '2X Kazanç süresini %75 uzatır' },
-                { id: 'pet_cosmic_whale', name: 'Dolar Balinası', price: 1140000, caseOnly: false, ring: '#38bdf8', perk: 'whale_combo', val: 1.5, badge: 'Tüm güçlendirme süreleri +50% ve +₺1.200/bariyer' },
+                { id: 'pet_bull_calf', name: 'Yastık Altı Buzağısı', price: 11000, caseOnly: false, ring: '#10b981', perk: 'barrier_cash', val: 950, badge: 'Her bariyer geçişinde +₺950 harçlık' },
+                { id: 'pet_owl', name: 'Gece Seansı Baykuşu', price: 19000, caseOnly: false, ring: '#38bdf8', perk: 'word_bonus', val: 5200, badge: 'Kelime bitirince +₺5.200 ekstra nakit' },
+                { id: 'pet_fox', name: 'Kurnaz Dövizci Tilki', price: 28500, caseOnly: false, ring: '#f97316', perk: 'magnet_pull', val: 165, badge: 'Yakındaki yıldız & harfleri mıknatıssız çeker' },
+                { id: 'pet_dragon', name: 'Kur Ejderhası', price: 39500, caseOnly: false, ring: '#ef4444', perk: 'rocket_boost', val: 1.55, badge: 'Roket süresini %55 uzatır' },
+                { id: 'pet_panda', name: 'Sakin Panda', price: 52000, caseOnly: false, ring: '#22c55e', perk: 'slow_boost', val: 1.55, badge: 'Kur Freni süresini %55 uzatır' },
+                { id: 'pet_penguin', name: 'Buzdolabı Pengueni', price: 66000, caseOnly: false, ring: '#67e8f9', perk: 'shield_grace', val: 42, badge: 'Kalkan sekmesinden sonra +0.7s koruma' },
+                { id: 'pet_phoenix', name: 'Çeyrek Altın Anka', price: 82000, caseOnly: false, ring: '#fbbf24', perk: 'double_boost', val: 1.55, badge: '2X Kazanç süresini %55 uzatır' },
+                { id: 'pet_cat', name: 'Büro Kedisi', price: 99000, caseOnly: false, ring: '#f472b6', perk: 'star_bonus_tl', val: 1150, badge: 'Her ★ jetonunda +₺1.150 ekstra yastık altı' },
+                { id: 'pet_wolf', name: 'Ay Sonu Kurdu', price: 118000, caseOnly: false, ring: '#818cf8', perk: 'streak_score', val: 5, badge: 'Her 5x tutunmada +1 ekstra gün' },
+                { id: 'pet_octopus', name: 'Sekiz Kollu Esnaf', price: 139000, caseOnly: false, ring: '#c084fc', perk: 'letter_bonus_tl', val: 1600, badge: 'Her harf jetonunda +₺1.600 ekstra nakit' },
+                { id: 'pet_unicorn', name: 'Tek Boynuzlu Dolar', price: 162000, caseOnly: false, ring: '#e879f9', perk: 'barrier_cash', val: 1850, badge: 'Her bariyer geçişinde +₺1.850 harçlık' },
+                { id: 'pet_turtle', name: 'Sabit Kur Kaplumbağası', price: 188000, caseOnly: false, ring: '#34d399', perk: 'slow_boost', val: 1.8, badge: 'Kur Freni süresini %80 uzatır' },
+                { id: 'pet_eagle', name: 'Etiket Gözcüsü Kartal', price: 216000, caseOnly: false, ring: '#eab308', perk: 'magnet_pull', val: 225, badge: 'Geniş menzilde ödülleri kendine çeker' },
+                { id: 'pet_bee', name: 'Tasarruf Arısı', price: 246000, caseOnly: false, ring: '#fde047', perk: 'star_bonus_tl', val: 1850, badge: 'Her ★ jetonunda +₺1.850 ekstra nakit' },
+                { id: 'pet_alien', name: 'Dış Mihrak Uzaylısı', price: 279000, caseOnly: false, ring: '#4ade80', perk: 'word_bonus', val: 11000, badge: 'Kelime bitirince +₺11.000 ekstra nakit' },
+                { id: 'pet_shark', name: 'Faiz Lobisi Köpekbalığı', price: 315000, caseOnly: false, ring: '#00f0ff', perk: 'rocket_boost', val: 1.8, badge: 'Roket süresini %80 uzatır' },
+                { id: 'pet_bat', name: 'Gece 03:00 Yarasası', price: 354000, caseOnly: false, ring: '#a855f7', perk: 'shield_grace', val: 60, badge: 'Kalkan sekmesinden sonra +1.0s koruma' },
+                { id: 'pet_dino', name: 'Dinozor Banknot', price: 396000, caseOnly: false, ring: '#fb923c', perk: 'double_boost', val: 1.8, badge: '2X Kazanç süresini %80 uzatır' },
+                { id: 'pet_cosmic_whale', name: 'Dolar Balinası', price: 442000, caseOnly: false, ring: '#38bdf8', perk: 'whale_combo', val: 1.6, badge: 'Tüm güçlendirme süreleri +60% ve +₺1.500/bariyer' },
 
-                ...Array.from({ length: 20 }, (_, i) => ({
-                    id: `case_p${String(i + 1).padStart(2, '0')}`,
-                    name: `Kasa Özel Pet #${i + 1}`,
-                    price: 0,
-                    caseOnly: true,
-                    ring: ['#00e676', '#fbbf24', '#00f0ff', '#f43f5e', '#c084fc'][i % 5],
-                    perk: i % 2 === 0 ? 'whale_combo' : 'word_bonus',
-                    val: i % 2 === 0 ? 1.65 : 12000,
-                    badge: i % 2 === 0 ? 'Kasa Özel • Süre +65% & +₺1.200/bariyer' : 'Kasa Özel • Kelimede +₺12.000 nakit'
-                }))
+                ...Array.from({ length: 20 }, (_, i) => {
+                    const ep = EXTRA_PET_PERKS[i % EXTRA_PET_PERKS.length];
+                    return {
+                        id: `case_p${String(i + 1).padStart(2, '0')}`,
+                        name: `Kasa Özel Pet #${i + 1}`,
+                        price: 0,
+                        caseOnly: true,
+                        ring: ['#00e676', '#fbbf24', '#00f0ff', '#f43f5e', '#c084fc'][i % 5],
+                        perk: i % 3 === 0 ? 'whale_combo' : (i % 3 === 1 ? 'word_bonus' : ep.perk),
+                        val: i % 3 === 0 ? 1.75 : (i % 3 === 1 ? 14500 : ep.val),
+                        badge: i % 3 === 0 ? 'Kasa Özel • Süre +75% & +₺1.500/bariyer' : (i % 3 === 1 ? 'Kasa Özel • Kelimede +₺14.500 nakit' : `Kasa Özel • ${ep.label}`)
+                    };
+                })
             ];
 
             const CASE_TIERS = {
@@ -2238,7 +2346,7 @@
                     title: 'YASTIK ALTI STANDART KASA',
                     subtitle: 'Her kategoriden 20 özel vektör eşya (Toplam 80 Kasa Özel Eşyası)',
                     oddsBadge: '%82 EŞYA',
-                    cashPrice: 185000,
+                    cashPrice: 85000,
                     itemChance: 0.82,
                     cashBonusMult: 1.0
                 },
@@ -2247,7 +2355,7 @@
                     title: 'KAPALIÇARŞI VIP KASASI',
                     subtitle: 'Yüksek Eşya Şansı • 2x Nakit Ödül Havuzu',
                     oddsBadge: '%90 EŞYA',
-                    cashPrice: 420000,
+                    cashPrice: 195000,
                     itemChance: 0.90,
                     cashBonusMult: 2.0
                 },
@@ -2256,7 +2364,7 @@
                     title: 'DOLAR MİLYONERİ KASASI',
                     subtitle: 'Neredeyse Kesin Özel Eşya • +2 Anahtar İhtimali',
                     oddsBadge: '%96 EŞYA',
-                    cashPrice: 780000,
+                    cashPrice: 360000,
                     itemChance: 0.96,
                     cashBonusMult: 3.0
                 }
@@ -2275,7 +2383,13 @@
                 'Dolar yükselirken ₺\'yi bariyerlere çarptırma, yoksa maaş ilk haftadan erir!',
                 'Harfleri toplayıp DÖVİZ, SİMİT, ZAMLAR, REKOR, AYSONU kelimelerini tamamla; anahtar kap!',
                 'Gece 03:00 kur şoklarına dikkat! Roket ile engelleri parçala, Kalkan ile sek!',
-                'Yastık altında biriktirdiğin TL\'lerle Döviz Bürosu\'ndan 50 Skin, 50 Trail, 40 Şapka ve 40 Pet aç!'
+                'Yastık altında biriktirdiğin TL\'lerle Döviz Bürosu\'ndan 50 Skin, 50 Trail, 40 Şapka ve 40 Pet aç!',
+                'SON DAKİKA: Fırından çıkan simidin sıcaklığı ile grafikteki yeşil mumun sıcaklığı yarışıyor!',
+                'PİYASA NOTU: Ayın 23\'ünde cüzdan açan vatandaşlar "Burada kimse yaşamıyor" tabelasıyla karşılaştı.',
+                'KULİS: Enişteden gelen "Bu sefer kesin düşecek" tüyosu yine sabah 09:00\'da güncellendi.',
+                'BÜLTEN: Kredi kartı ekstresi gelen vatandaşta "Asgari ödersem kurtulur muyum?" refleksi tetiklendi.',
+                'KAPALIÇARŞI: Tabeladaki rakama bakarken kahve soğudu, makas aralığı üçüncü kattan selam yolladı.',
+                'AY SONU RAPORU: Makarna stokları stratejik rezerv statüsüne alındı, ketçap birliği alarma geçti.'
             ];
 
             const RIVAL_TRADERS = [
@@ -2288,6 +2402,16 @@
             ];
 
             let currentTheme = localStorage.getItem(STORAGE_KEYS.theme) === 'light' ? 'light' : 'dark';
+            function applyTheme(themeName) {
+                currentTheme = themeName === 'light' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', currentTheme);
+                localStorage.setItem(STORAGE_KEYS.theme, currentTheme);
+                if (themeIcon) {
+                    themeIcon.setAttribute('data-gfx', currentTheme === 'dark' ? 'sun' : 'moon');
+                }
+                renderAllGfxBadges();
+            }
+
             const savedPortfolioRaw = parseInt(localStorage.getItem(STORAGE_KEYS.portfolio) || '0', 10);
             let portfolioTL = Number.isFinite(savedPortfolioRaw) && savedPortfolioRaw >= 0 ? savedPortfolioRaw : 0;
 
@@ -2321,26 +2445,82 @@
             if (!ownedPets.includes(equippedPetId)) ownedPets.push(equippedPetId);
 
             let fxEnabled = localStorage.getItem(STORAGE_KEYS.fxEnabled) !== 'false';
+            let soundEnabled = localStorage.getItem(STORAGE_KEYS.soundEnabled) !== 'false';
+            let shakeEnabled = localStorage.getItem(STORAGE_KEYS.shakeEnabled) !== 'false';
+            let wordHudEnabled = localStorage.getItem(STORAGE_KEYS.wordHudEnabled) !== 'false';
             let activeMarketTab = 'skins';
 
-            let caseKeys = parseInt(localStorage.getItem(STORAGE_KEYS.caseKeys) || '1', 10);
-            if (!Number.isFinite(caseKeys) || caseKeys < 0) caseKeys = 1;
-            let isCaseSpinning = false;
-            let showingCasePoolList = false;
+            const savedKeysRaw = parseInt(localStorage.getItem(STORAGE_KEYS.caseKeys) || '1', 10);
+            let caseKeys = Number.isFinite(savedKeysRaw) && savedKeysRaw >= 0 ? savedKeysRaw : 1;
             let selectedCaseTier = 'standard';
+            let showingCasePoolList = false;
+            let isCaseSpinning = false;
 
-            function applyTheme(theme) {
-                currentTheme = theme === 'light' ? 'light' : 'dark';
-                document.documentElement.setAttribute('data-theme', currentTheme);
-                localStorage.setItem(STORAGE_KEYS.theme, currentTheme);
-                if (themeIcon) {
-                    themeIcon.setAttribute('data-gfx', currentTheme === 'dark' ? 'sun' : 'moon');
+            const savedXpRaw = parseInt(localStorage.getItem(STORAGE_KEYS.xp) || '0', 10);
+            let playerXP = Number.isFinite(savedXpRaw) && savedXpRaw >= 0 ? savedXpRaw : 0;
+            const levelDisplay = document.getElementById('levelDisplay');
+
+            const LEVEL_THRESHOLDS = [0, 150, 360, 650, 1020, 1480, 2040, 2720, 3540, 4500, 5650, 7000];
+
+            function getPlayerLevelInfo() {
+                let level = 1;
+                for (let i = 1; i < LEVEL_THRESHOLDS.length; i++) {
+                    if (playerXP >= LEVEL_THRESHOLDS[i]) {
+                        level = i + 1;
+                    } else {
+                        break;
+                    }
                 }
-                if (themeLabel) themeLabel.textContent = currentTheme === 'dark' ? 'Aydınlık' : 'Karanlık';
-                renderAllGfxBadges();
-                updatePortfolioUI();
-                if (!marketModal.classList.contains('hidden')) {
-                    renderMarketList();
+                if (playerXP >= LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length - 1]) {
+                    const extraXp = playerXP - LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length - 1];
+                    level = LEVEL_THRESHOLDS.length + Math.floor(extraXp / 1500);
+                }
+
+                const currLevelXp = level <= LEVEL_THRESHOLDS.length
+                    ? LEVEL_THRESHOLDS[level - 1]
+                    : LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length - 1] + (level - LEVEL_THRESHOLDS.length) * 1500;
+                const nextLevelXp = (level + 1) <= LEVEL_THRESHOLDS.length
+                    ? LEVEL_THRESHOLDS[level]
+                    : LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length - 1] + (level + 1 - LEVEL_THRESHOLDS.length) * 1500;
+
+                const progressPct = Math.max(0, Math.min(100, Math.round(((playerXP - currLevelXp) / Math.max(1, nextLevelXp - currLevelXp)) * 100)));
+                const cashMult = Number((1 + (level - 1) * 0.05).toFixed(2));
+                const extraBarrierCash = (level - 1) * 200;
+                const buffBonusSec = Math.min(2.5, Number(((level - 1) * 0.2).toFixed(2)));
+                const bonusStartShields = level >= 8 ? 2 : (level >= 3 ? 1 : 0);
+
+                let perkSummary = `Lv.${level} • +${Math.round((cashMult - 1) * 100)}% Nakit, +₺${extraBarrierCash}/bariyer`;
+                if (bonusStartShields > 0) {
+                    perkSummary += `, Tur Başı +${bonusStartShields} Kalkan`;
+                }
+
+                return { level, progressPct, cashMult, extraBarrierCash, buffBonusSec, bonusStartShields, perkSummary };
+            }
+
+            function updateLevelUI() {
+                const info = getPlayerLevelInfo();
+                if (levelDisplay) {
+                    levelDisplay.textContent = `Lv.${info.level}`;
+                    levelDisplay.title = `${info.perkSummary} (Sonraki Seviye: %${info.progressPct})`;
+                }
+            }
+
+            function grantPlayerXP(amount, reasonText) {
+                if (!Number.isFinite(amount) || amount <= 0) return;
+                const prevLv = getPlayerLevelInfo().level;
+                playerXP += Math.round(amount);
+                localStorage.setItem(STORAGE_KEYS.xp, String(playerXP));
+                const nextInfo = getPlayerLevelInfo();
+                updateLevelUI();
+                if (nextInfo.level > prevLv) {
+                    const levelUpCash = nextInfo.level * 4000;
+                    portfolioTL += levelUpCash;
+                    updatePortfolioUI();
+                    spawnFxBurst(player.x, player.y, '#00f0ff', 22);
+                    playSound('score');
+                    showToast(`LEVEL ${nextInfo.level}! ${nextInfo.perkSummary} (+${formatTL(levelUpCash)})`);
+                } else if (reasonText) {
+                    showToast(reasonText);
                 }
             }
             applyTheme(currentTheme);
@@ -2400,6 +2580,8 @@
 
             function renderWordTrackerHUD() {
                 if (!wordTrackerHud) return;
+                wordTrackerHud.classList.toggle('hidden', !wordHudEnabled);
+                if (!wordHudEnabled) return;
                 const word = getActiveWord();
                 const slotsHtml = word.split('').map((ch, idx) => {
                     const done = idx < collectedLetterCount;
@@ -2469,6 +2651,209 @@
                 return makeBadgeSvg('skin', prize.color || '#00e676', '#fbbf24');
             }
 
+            function buildCasePrizePool() {
+                const tierCfg = CASE_TIERS[selectedCaseTier] || CASE_TIERS.standard;
+                const mult = tierCfg.cashBonusMult || 1;
+                const pool = [
+                    { kind: 'cash', amount: Math.round(25000 * mult), name: formatTL(25000 * mult), tag: 'YASTIK ALTI', color: '#00e676' },
+                    { kind: 'cash', amount: Math.round(65000 * mult), name: formatTL(65000 * mult), tag: 'BÜYÜK PRİM', color: '#38bdf8' },
+                    { kind: 'key', amount: 1, name: '+1 Anahtar', tag: 'ANAHTAR', color: '#00f0ff' }
+                ];
+                if (selectedCaseTier === 'quantum') {
+                    pool.push({ kind: 'key', amount: 2, name: '+2 Anahtar', tag: 'ÇİFTE ANAHTAR', color: '#f59e0b' });
+                }
+
+                LIRA_SKINS.filter(s => s.caseOnly).slice(0, 5).forEach(s => {
+                    pool.push({ kind: 'skin', id: s.id, name: s.name, tag: 'ÖZEL SKİN', color: s.ring || '#f59e0b' });
+                });
+                CUSTOM_TRAILS.filter(t => t.caseOnly).slice(0, 5).forEach(t => {
+                    pool.push({ kind: 'trail', id: t.id, name: t.name, tag: 'ÖZEL TRAİL', color: t.color || '#00f0ff' });
+                });
+                LIRA_HATS.filter(h => h.caseOnly).slice(0, 5).forEach(h => {
+                    pool.push({ kind: 'hat', id: h.id, name: h.name, tag: 'ÖZEL ŞAPKA', color: h.color || '#fbbf24' });
+                });
+                LIRA_PETS.filter(p => p.caseOnly).slice(0, 5).forEach(p => {
+                    pool.push({ kind: 'pet', id: p.id, name: p.name, tag: 'ÖZEL PET', color: p.ring || '#10b981' });
+                });
+
+                return pool;
+            }
+
+            function renderCaseReelPreview(highlightPrize) {
+                if (!caseReelTrack) return;
+                const pool = buildCasePrizePool();
+                const displayPool = pool.slice(0, 14);
+                if (highlightPrize) {
+                    displayPool[6] = highlightPrize;
+                }
+                caseReelTrack.style.transition = 'none';
+                caseReelTrack.style.transform = 'translateX(0px)';
+                caseReelTrack.innerHTML = displayPool.map(it => `
+                    <div class="case-reel-chip" style="border-color:${it.color || 'var(--border-color)'};">
+                        <span style="width:26px;height:26px;display:inline-flex;">${getPrizeGraphicHtml(it)}</span>
+                        <span class="case-chip-name">${it.name}</span>
+                        <span class="case-chip-tag" style="color:${it.color || 'var(--text-secondary)'};">${it.tag}</span>
+                    </div>
+                `).join('');
+            }
+
+            function updatePortfolioUI() {
+                const formatted = formatTL(portfolioTL);
+                if (portfolioDisplay) portfolioDisplay.textContent = formatted;
+                if (marketPortfolioVal) marketPortfolioVal.textContent = formatted;
+                if (keysCountText) keysCountText.textContent = String(caseKeys);
+                if (marketKeysVal) marketKeysVal.textContent = String(caseKeys);
+
+                const tierCfg = CASE_TIERS[selectedCaseTier] || CASE_TIERS.standard;
+                if (caseTierTitle) caseTierTitle.textContent = tierCfg.title;
+                if (caseTierSubtitle) caseTierSubtitle.textContent = tierCfg.subtitle;
+                if (caseTierOddsBadge) caseTierOddsBadge.textContent = tierCfg.oddsBadge;
+
+                if (openCaseKeyBtn) {
+                    openCaseKeyBtn.textContent = `Anahtarla Aç (${caseKeys})`;
+                    openCaseKeyBtn.disabled = isCaseSpinning || caseKeys <= 0;
+                }
+                if (buyAndOpenCaseBtn) {
+                    buyAndOpenCaseBtn.textContent = `Kasa Al (${formatTL(tierCfg.cashPrice)})`;
+                    buyAndOpenCaseBtn.disabled = isCaseSpinning || portfolioTL < tierCfg.cashPrice;
+                }
+                if (buySingleKeyBtn) {
+                    const keyCost = 55000;
+                    buySingleKeyBtn.textContent = `+1 Anahtar Al (${formatTL(keyCost)})`;
+                    buySingleKeyBtn.disabled = isCaseSpinning || portfolioTL < keyCost;
+                }
+
+                persistMarketState();
+            }
+
+            function renderMarketList() {
+                if (!marketSkinsList) return;
+                const isCaseTab = activeMarketTab === 'case';
+                if (caseSectionPanel) {
+                    caseSectionPanel.classList.toggle('hidden', !isCaseTab);
+                }
+
+                if (isCaseTab) {
+                    if (!showingCasePoolList) {
+                        const exS = LIRA_SKINS.filter(s => s.caseOnly && ownedSkins.includes(s.id)).length;
+                        const exT = CUSTOM_TRAILS.filter(t => t.caseOnly && ownedTrails.includes(t.id)).length;
+                        const exH = LIRA_HATS.filter(h => h.caseOnly && ownedHats.includes(h.id)).length;
+                        const exP = LIRA_PETS.filter(p => p.caseOnly && ownedPets.includes(p.id)).length;
+                        const totalEx = exS + exT + exH + exP;
+                        marketSkinsList.innerHTML = `
+                            <div class="lb-row">
+                                <div class="lb-left">
+                                    <span class="item-preview-badge">${makeBadgeSvg('crate', '#00f0ff', '#f59e0b')}</span>
+                                    <div>
+                                        <div class="lb-name">Kasa Özel Koleksiyon İlerlemesi</div>
+                                        <div class="lb-meta">Skin: ${exS}/20 • Trail: ${exT}/20 • Şapka: ${exH}/20 • Pet: ${exP}/20</div>
+                                    </div>
+                                </div>
+                                <span class="lb-score" style="color:var(--gold-accent);">${totalEx}/80</span>
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    const caseOnlyItems = [
+                        ...LIRA_SKINS.filter(x => x.caseOnly).map(x => ({ kind: 'skin', name: x.name, sub: 'Kasa Özel Skin', owned: ownedSkins.includes(x.id), svg: createSkinSvg(x) })),
+                        ...CUSTOM_TRAILS.filter(x => x.caseOnly).map(x => ({ kind: 'trail', name: x.name, sub: 'Kasa Özel Trail', owned: ownedTrails.includes(x.id), svg: createTrailSvg(x) })),
+                        ...LIRA_HATS.filter(x => x.caseOnly).map(x => ({ kind: 'hat', name: x.name, sub: 'Kasa Özel Şapka', owned: ownedHats.includes(x.id), svg: createHatSvg(x) })),
+                        ...LIRA_PETS.filter(x => x.caseOnly).map(x => ({ kind: 'pet', name: x.name, sub: 'Kasa Özel Pet', owned: ownedPets.includes(x.id), svg: createPetSvg(x) }))
+                    ];
+
+                    marketSkinsList.innerHTML = caseOnlyItems.map(it => `
+                        <div class="lb-row ${it.owned ? 'is-user' : ''}">
+                            <div class="lb-left">
+                                <span class="item-preview-badge">${it.svg}</span>
+                                <div>
+                                    <div class="lb-name">${it.name}</div>
+                                    <div class="lb-meta">${it.sub}</div>
+                                </div>
+                            </div>
+                            <span class="lb-score" style="color:${it.owned ? 'var(--green-up)' : 'var(--text-secondary)'};">${it.owned ? 'ÇIKTI' : 'KASA'}</span>
+                        </div>
+                    `).join('');
+                    return;
+                }
+
+                let list = [];
+                let ownedArr = [];
+                let equippedId = '';
+                if (activeMarketTab === 'skins') {
+                    list = LIRA_SKINS.filter(s => !s.caseOnly);
+                    ownedArr = ownedSkins;
+                    equippedId = equippedSkinId;
+                } else if (activeMarketTab === 'trails') {
+                    list = CUSTOM_TRAILS.filter(t => !t.caseOnly);
+                    ownedArr = ownedTrails;
+                    equippedId = equippedTrailId;
+                } else if (activeMarketTab === 'hats') {
+                    list = LIRA_HATS.filter(h => !h.caseOnly);
+                    ownedArr = ownedHats;
+                    equippedId = equippedHatId;
+                } else if (activeMarketTab === 'pets') {
+                    list = LIRA_PETS.filter(p => !p.caseOnly);
+                    ownedArr = ownedPets;
+                    equippedId = equippedPetId;
+                }
+
+                marketSkinsList.innerHTML = list.map(item => {
+                    const isOwned = ownedArr.includes(item.id) || item.price === 0;
+                    const isEquipped = equippedId === item.id;
+                    const canAfford = portfolioTL >= item.price;
+
+                    let previewSvg = '';
+                    if (activeMarketTab === 'skins') previewSvg = createSkinSvg(item);
+                    else if (activeMarketTab === 'trails') previewSvg = createTrailSvg(item);
+                    else if (activeMarketTab === 'hats') previewSvg = createHatSvg(item);
+                    else previewSvg = createPetSvg(item);
+
+                    const extraMeta = activeMarketTab === 'skins' && item.perkLabel
+                        ? `${item.badge || ''} • ${item.perkLabel}`
+                        : (item.badge || '');
+
+                    let btnHtml = '';
+                    if (isEquipped) {
+                        btnHtml = `<button type="button" class="hud-btn" style="background:var(--green-up);color:#04130a;border-color:var(--green-up);" data-market-kind="${activeMarketTab}" data-market-id="${item.id}">Kuşanıldı</button>`;
+                    } else if (isOwned) {
+                        btnHtml = `<button type="button" class="hud-btn" data-market-kind="${activeMarketTab}" data-market-id="${item.id}">Kuşan</button>`;
+                    } else {
+                        btnHtml = `<button type="button" class="hud-btn" style="opacity:${canAfford ? '1' : '0.55'};border-color:${canAfford ? 'var(--gold-accent)' : 'var(--border-color)'};" data-market-kind="${activeMarketTab}" data-market-id="${item.id}">${formatTL(item.price)}</button>`;
+                    }
+
+                    return `
+                        <div class="lb-row ${isEquipped ? 'is-user' : ''}">
+                            <div class="lb-left">
+                                <span class="item-preview-badge">${previewSvg}</span>
+                                <div>
+                                    <div class="lb-name">${item.name}</div>
+                                    <div class="lb-meta">${extraMeta}</div>
+                                </div>
+                            </div>
+                            ${btnHtml}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (marketTabs) {
+                marketTabs.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (isCaseSpinning) return;
+                    const tabBtn = e.target.closest('button[data-tab]');
+                    if (!tabBtn) return;
+                    activeMarketTab = tabBtn.dataset.tab || 'skins';
+                    marketTabs.querySelectorAll('.market-tab-btn').forEach(b => b.classList.remove('active'));
+                    tabBtn.classList.add('active');
+                    showingCasePoolList = false;
+                    if (casePoolInfoBtn) casePoolInfoBtn.textContent = 'Kasa İçeriğini Gör';
+                    updatePortfolioUI();
+                    renderMarketList();
+                    playSound('jump');
+                });
+            }
+
             const petFollower = {
                 x: 92,
                 y: 220,
@@ -2493,13 +2878,46 @@
                     localStorage.setItem(STORAGE_KEYS.ownedPets, JSON.stringify(ownedPets));
                     localStorage.setItem(STORAGE_KEYS.equippedPet, equippedPetId);
                     localStorage.setItem(STORAGE_KEYS.fxEnabled, String(fxEnabled));
+                    localStorage.setItem(STORAGE_KEYS.soundEnabled, String(soundEnabled));
+                    localStorage.setItem(STORAGE_KEYS.shakeEnabled, String(shakeEnabled));
+                    localStorage.setItem(STORAGE_KEYS.wordHudEnabled, String(wordHudEnabled));
                 } catch (e) {}
             }
 
+            const settingsModal = document.getElementById('settingsModal');
+            const settingsOpenBtn = document.getElementById('settingsOpenBtn');
+            const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+            const settingsFxToggleBtn = document.getElementById('settingsFxToggleBtn');
+            const settingsSoundToggleBtn = document.getElementById('settingsSoundToggleBtn');
+            const settingsShakeToggleBtn = document.getElementById('settingsShakeToggleBtn');
+            const settingsWordHudToggleBtn = document.getElementById('settingsWordHudToggleBtn');
+            const resetAllDataBtn = document.getElementById('resetAllDataBtn');
+            const resetAllConfirmRow = document.getElementById('resetAllConfirmRow');
+            const confirmResetAllBtn = document.getElementById('confirmResetAllBtn');
+            const cancelResetAllBtn = document.getElementById('cancelResetAllBtn');
+
             function updateFxUI() {
                 const label = fxEnabled ? 'FX: AÇIK' : 'FX: KAPALI';
-                if (fxModalLabel) fxModalLabel.textContent = label;
-                if (topFxLabel) topFxLabel.textContent = label;
+                if (settingsFxToggleBtn) settingsFxToggleBtn.textContent = label;
+                persistMarketState();
+            }
+
+            function updateSoundUI() {
+                const label = soundEnabled ? 'SES: AÇIK' : 'SES: KAPALI';
+                if (settingsSoundToggleBtn) settingsSoundToggleBtn.textContent = label;
+                persistMarketState();
+            }
+
+            function updateShakeUI() {
+                const label = shakeEnabled ? 'SARSINTI: AÇIK' : 'SARSINTI: KAPALI';
+                if (settingsShakeToggleBtn) settingsShakeToggleBtn.textContent = label;
+                persistMarketState();
+            }
+
+            function updateWordHudUI() {
+                const label = wordHudEnabled ? 'KELİME HUD: AÇIK' : 'KELİME HUD: KAPALI';
+                if (settingsWordHudToggleBtn) settingsWordHudToggleBtn.textContent = label;
+                renderWordTrackerHUD();
                 persistMarketState();
             }
 
@@ -2510,181 +2928,101 @@
                 showToast(fxEnabled ? 'Özel efektler açıldı.' : 'Tasarruf modu: FX kapatıldı.');
             }
 
-            if (fxToggleBtn) fxToggleBtn.addEventListener('click', toggleFxSetting);
-            if (topFxToggleBtn) topFxToggleBtn.addEventListener('click', toggleFxSetting);
-
-            function updatePortfolioUI() {
-                portfolioDisplay.textContent = formatTL(portfolioTL);
-                if (keysCountText) keysCountText.textContent = String(caseKeys);
-                if (marketPortfolioVal) marketPortfolioVal.textContent = formatTL(portfolioTL);
-                if (marketKeysVal) marketKeysVal.textContent = String(caseKeys);
-                if (openCaseKeyBtn) openCaseKeyBtn.textContent = `Anahtarla Aç (${caseKeys})`;
-                const tierCfg = CASE_TIERS[selectedCaseTier] || CASE_TIERS.standard;
-                if (buyAndOpenCaseBtn) buyAndOpenCaseBtn.textContent = `Kasa Al & Aç (${formatTL(tierCfg.cashPrice)})`;
-                if (caseTierTitle) caseTierTitle.textContent = tierCfg.title;
-                if (caseTierSubtitle) caseTierSubtitle.textContent = tierCfg.subtitle;
-                if (caseTierOddsBadge) caseTierOddsBadge.textContent = tierCfg.oddsBadge;
-                persistMarketState();
+            function toggleSoundSetting(e) {
+                if (e) e.stopPropagation();
+                soundEnabled = !soundEnabled;
+                updateSoundUI();
+                showToast(soundEnabled ? 'Ses efektleri açıldı.' : 'Ses efektleri kapatıldı.');
             }
 
-            function buildCasePrizePool() {
-                const tierCfg = CASE_TIERS[selectedCaseTier] || CASE_TIERS.standard;
-                const mult = tierCfg.cashBonusMult;
-                const exSkins = LIRA_SKINS.filter(s => s.caseOnly).map(s => ({
-                    kind: 'skin', id: s.id, name: s.name, tag: 'ÖZEL SKİN', color: s.ring, sub: 'Kasa Özel Skin'
-                }));
-                const exTrails = CUSTOM_TRAILS.filter(t => t.caseOnly).map(t => ({
-                    kind: 'trail', id: t.id, name: t.name, tag: 'ÖZEL TRAİL', color: t.color, sub: 'Kasa Özel Trail'
-                }));
-                const exHats = LIRA_HATS.filter(h => h.caseOnly).map(h => ({
-                    kind: 'hat', id: h.id, name: h.name, tag: 'ÖZEL ŞAPKA', color: h.color || '#f59e0b', sub: 'Kasa Özel Şapka'
-                }));
-                const exPets = LIRA_PETS.filter(p => p.caseOnly).map(p => ({
-                    kind: 'pet', id: p.id, name: p.name, tag: 'ÖZEL PET', color: p.ring || '#10b981', sub: 'Kasa Özel Pet'
-                }));
-                const cashAndKeyRewards = [
-                    { kind: 'cash', amount: Math.round(12000 * mult), name: `+${formatTL(12000 * mult)}`, tag: 'HARÇLIK', color: '#00e676', sub: 'Kasa Nakit Ödülü' },
-                    { kind: 'cash', amount: Math.round(24000 * mult), name: `+${formatTL(24000 * mult)}`, tag: 'İKRAMİYE', color: '#fbbf24', sub: 'Büyük Kasa Nakdi' },
-                    { kind: 'key', amount: selectedCaseTier === 'quantum' ? 2 : 1, name: selectedCaseTier === 'quantum' ? '+2 Anahtar' : '+1 Anahtar', tag: 'ANAHTAR', color: '#00f0ff', sub: 'Ekstra Kasa Anahtarı' }
-                ];
-                return [...exSkins, ...exTrails, ...exHats, ...exPets, ...cashAndKeyRewards];
+            function toggleShakeSetting(e) {
+                if (e) e.stopPropagation();
+                shakeEnabled = !shakeEnabled;
+                updateShakeUI();
+                if (!shakeEnabled) screenShake = 0;
+                showToast(shakeEnabled ? 'Ekran sarsıntısı açıldı.' : 'Ekran sarsıntısı kapatıldı.');
             }
 
-            function renderCaseReelPreview(highlightPrize) {
-                if (!caseReelTrack) return;
-                const pool = buildCasePrizePool();
-                const items = [];
-                for (let i = 0; i < 18; i++) {
-                    items.push(pool[i % pool.length]);
-                }
-                if (highlightPrize) {
-                    items[13] = highlightPrize;
-                }
-                caseReelTrack.style.transition = 'none';
-                caseReelTrack.style.transform = 'translateX(0px)';
-                caseReelTrack.innerHTML = items.map(it => `
-                    <div class="case-reel-chip" style="border-color:${it.color || 'var(--border-color)'};">
-                        <span style="width:26px;height:26px;display:inline-flex;">${getPrizeGraphicHtml(it)}</span>
-                        <span class="case-chip-name">${it.name}</span>
-                        <span class="case-chip-tag" style="color:${it.color || 'var(--text-secondary)'};">${it.tag}</span>
-                    </div>
-                `).join('');
+            function toggleWordHudSetting(e) {
+                if (e) e.stopPropagation();
+                wordHudEnabled = !wordHudEnabled;
+                updateWordHudUI();
+                showToast(wordHudEnabled ? 'Kelime takipçisi açıldı.' : 'Kelime takipçisi gizlendi.');
             }
 
-            function renderMarketList() {
-                if (!marketSkinsList) return;
-                const isCaseTab = activeMarketTab === 'case';
-                if (caseSectionPanel) {
-                    caseSectionPanel.classList.toggle('hidden', !isCaseTab);
-                }
+            if (settingsFxToggleBtn) settingsFxToggleBtn.addEventListener('click', toggleFxSetting);
+            if (settingsSoundToggleBtn) settingsSoundToggleBtn.addEventListener('click', toggleSoundSetting);
+            if (settingsShakeToggleBtn) settingsShakeToggleBtn.addEventListener('click', toggleShakeSetting);
+            if (settingsWordHudToggleBtn) settingsWordHudToggleBtn.addEventListener('click', toggleWordHudSetting);
 
-                if (isCaseTab) {
-                    if (!caseReelTrack || !caseReelTrack.children.length) {
-                        renderCaseReelPreview(null);
-                    }
-                    if (!showingCasePoolList) {
-                        marketSkinsList.innerHTML = `
-                            <div class="lb-row">
-                                <div class="lb-left">
-                                    <span class="item-preview-badge"><span style="width:22px;height:22px;display:inline-flex;">${makeBadgeSvg('key', '#00f0ff', '#f59e0b')}</span></span>
-                                    <div>
-                                        <div class="lb-name">Anahtar Nasıl Kazanılır?</div>
-                                        <div class="lb-meta">DÖVİZ, SİMİT, ZAMLAR, REKOR, AYSONU kelimelerini bitirince +1 anahtar gelir.</div>
-                                    </div>
-                                </div>
-                                <span class="lb-score" style="color:var(--gold-accent);">${caseKeys} ANAHTAR</span>
-                            </div>
-                            <div class="lb-row">
-                                <div class="lb-left">
-                                    <span class="item-preview-badge"><span style="width:22px;height:22px;display:inline-flex;">${makeBadgeSvg('crate', '#00f0ff', '#f59e0b')}</span></span>
-                                    <div>
-                                        <div class="lb-name">Her Kategoriden 20 Özel Eşya</div>
-                                        <div class="lb-meta">20 Özel Skin • 20 Özel Trail • 20 Özel Şapka • 20 Özel Pet</div>
-                                    </div>
-                                </div>
-                                <span class="lb-score" style="color:var(--cyan-accent);">80 ÖZEL</span>
-                            </div>
-                        `;
-                        return;
-                    }
-
-                    const pool = buildCasePrizePool();
-                    marketSkinsList.innerHTML = pool.map(p => `
-                        <div class="lb-row">
-                            <div class="lb-left">
-                                <span class="item-preview-badge" style="border-color:${p.color || 'var(--border-color)'};"><span style="width:26px;height:26px;display:inline-flex;">${getPrizeGraphicHtml(p)}</span></span>
-                                <div>
-                                    <div class="lb-name">${p.name}</div>
-                                    <div class="lb-meta">${p.sub || p.tag}</div>
-                                </div>
-                            </div>
-                            <span class="lb-score" style="color:${p.color || 'var(--gold-accent)'};">${p.tag}</span>
-                        </div>
-                    `).join('');
-                    return;
-                }
-
-                let listItems = [];
-                let ownedList = [];
-                let equippedId = '';
-                let kind = activeMarketTab;
-
-                if (activeMarketTab === 'skins') {
-                    listItems = LIRA_SKINS.filter(s => !s.caseOnly || ownedSkins.includes(s.id));
-                    ownedList = ownedSkins;
-                    equippedId = equippedSkinId;
-                } else if (activeMarketTab === 'trails') {
-                    listItems = CUSTOM_TRAILS.filter(t => !t.caseOnly || ownedTrails.includes(t.id));
-                    ownedList = ownedTrails;
-                    equippedId = equippedTrailId;
-                } else if (activeMarketTab === 'hats') {
-                    listItems = LIRA_HATS.filter(h => !h.caseOnly || ownedHats.includes(h.id));
-                    ownedList = ownedHats;
-                    equippedId = equippedHatId;
-                } else if (activeMarketTab === 'pets') {
-                    listItems = LIRA_PETS.filter(p => !p.caseOnly || ownedPets.includes(p.id));
-                    ownedList = ownedPets;
-                    equippedId = equippedPetId;
-                }
-
-                marketSkinsList.innerHTML = listItems.map(item => {
-                    const isOwned = ownedList.includes(item.id) || item.price === 0;
-                    const isEquipped = equippedId === item.id;
-                    const btnText = isEquipped ? 'Kuşanıldı' : (isOwned ? 'Kuşan' : `Al (${formatTL(item.price)})`);
-                    const btnStyle = isEquipped
-                        ? 'background:var(--green-up);color:#04130a;border-color:var(--green-up);'
-                        : '';
-                    let svgPreview = '';
-                    if (kind === 'skins') svgPreview = createSkinSvg(item);
-                    else if (kind === 'trails') svgPreview = createTrailSvg(item);
-                    else if (kind === 'hats') svgPreview = createHatSvg(item);
-                    else if (kind === 'pets') svgPreview = createPetSvg(item);
-
-                    return `
-                        <div class="lb-row">
-                            <div class="lb-left">
-                                <span class="item-preview-badge" style="border-color:${item.ring || item.color || 'var(--border-color)'};">${svgPreview}</span>
-                                <div>
-                                    <div class="lb-name">${item.name}</div>
-                                    <div class="lb-meta">${item.badge || ''}</div>
-                                </div>
-                            </div>
-                            <button type="button" class="lev-btn" data-market-kind="${kind}" data-market-id="${item.id}" style="width:auto;padding:6px 10px;${btnStyle}">${btnText}</button>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            if (marketTabs) {
-                marketTabs.addEventListener('click', (e) => {
+            if (settingsOpenBtn) {
+                settingsOpenBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    const btn = e.target.closest('button[data-tab]');
-                    if (!btn || isCaseSpinning) return;
-                    activeMarketTab = btn.dataset.tab || 'skins';
-                    marketTabs.querySelectorAll('.market-tab-btn').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    renderMarketList();
-                    playSound('jump');
+                    updateFxUI();
+                    updateSoundUI();
+                    updateShakeUI();
+                    updateWordHudUI();
+                    if (resetAllConfirmRow) resetAllConfirmRow.classList.add('hidden');
+                    openModal(settingsModal);
+                });
+            }
+            if (closeSettingsBtn) {
+                closeSettingsBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (resetAllConfirmRow) resetAllConfirmRow.classList.add('hidden');
+                    closeModal(settingsModal);
+                });
+            }
+            if (resetAllDataBtn) {
+                resetAllDataBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (resetAllConfirmRow) resetAllConfirmRow.classList.remove('hidden');
+                });
+            }
+            if (cancelResetAllBtn) {
+                cancelResetAllBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (resetAllConfirmRow) resetAllConfirmRow.classList.add('hidden');
+                });
+            }
+            if (confirmResetAllBtn) {
+                confirmResetAllBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    Object.values(STORAGE_KEYS).forEach(k => {
+                        try { localStorage.removeItem(k); } catch (err) {}
+                    });
+                    portfolioTL = 0;
+                    caseKeys = 1;
+                    playerXP = 0;
+                    score = 0;
+                    highScore = 0;
+                    highScoreDisplay.textContent = '0';
+                    ownedSkins = ['classic'];
+                    equippedSkinId = 'classic';
+                    ownedTrails = [defaultTrailId];
+                    equippedTrailId = defaultTrailId;
+                    ownedHats = ['none'];
+                    equippedHatId = 'none';
+                    ownedPets = ['pet_none'];
+                    equippedPetId = 'pet_none';
+                    shakeEnabled = true;
+                    wordHudEnabled = true;
+                    dailyMissions = loadMissions();
+                    saveAndRenderMissions(null);
+                    updateLevelUI();
+                    updateFxUI();
+                    updateSoundUI();
+                    updateShakeUI();
+                    updateWordHudUI();
+                    updatePortfolioUI();
+                    renderLeaderboards();
+                    if (resetAllConfirmRow) resetAllConfirmRow.classList.add('hidden');
+                    closeModal(settingsModal);
+                    resetGame();
+                    gameState = 'START';
+                    startScreen.classList.remove('hidden');
+                    gameOverScreen.classList.add('hidden');
+                    showToast('Tüm veriler ve ilerleme sıfırlandı.');
                 });
             }
 
@@ -2788,7 +3126,7 @@
                 buySingleKeyBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     if (isCaseSpinning) return;
-                    const keyCost = 110000;
+                    const keyCost = 55000;
                     if (portfolioTL < keyCost) {
                         showToast('Anahtar almak için yeterli TL yok!');
                         return;
@@ -3086,7 +3424,7 @@
 
             function playSound(type) {
                 try {
-                    if (!audioCtx) return;
+                    if (!soundEnabled || !audioCtx) return;
                     const now = audioCtx.currentTime;
                     const osc = audioCtx.createOscillator();
                     const gain = audioCtx.createGain();
@@ -3133,29 +3471,97 @@
 
             let gameState = 'START';
             let pausedByModalPrevState = null;
+            let gameOverLockUntil = 0;
+            const GAME_OVER_LOCK_MS = 650;
 
-            const GRAVITY = 0.44;
-            const JUMP_VELOCITY = -7.6;
-            const MAX_FALL_SPEED = 10.5;
-            const MAX_TRAIL_POINTS = 150;
+            function setGameOverControlsLocked(locked) {
+                const targets = [restartBtn, gameOverMarketBtn, copyScoreBtn, shareCardBtn, shareXBtn, shareWaBtn, viewFullLeaderboardLink];
+                targets.forEach(el => {
+                    if (!el) return;
+                    el.disabled = locked;
+                    el.style.pointerEvents = locked ? 'none' : '';
+                    el.style.opacity = locked ? '0.55' : '';
+                });
+            }
 
-            const player = {
-                x: 130,
-                y: 220,
-                vy: 0,
-                radius: 18,
-                rotation: 0,
-                pulsePhase: 0
-            };
+            function isGameOverLocked() {
+                return gameState === 'GAMEOVER' && performance.now() < gameOverLockUntil;
+            }
 
-            let trailPoints = [];
-            let obstacles = [];
-            let insiderTokens = [];
-            let letterTokens = [];
-            let powerUps = [];
-            let rushCoins = [];
-            let fxParticles = [];
-            let bgCandles = [];
+            function getPetPerkInfo() {
+                const activePet = getActivePet();
+                if (!activePet || activePet.id === 'pet_none') {
+                    return { perk: 'none', val: 0, pet: null };
+                }
+                return { perk: activePet.perk, val: activePet.val || 0, pet: activePet };
+            }
+
+            function findSafeCoinSpawnPosition() {
+                const playableH = Math.max(120, height - bottomAxisHeight);
+                const spawnX = width + 24;
+                let safeY = 48 + Math.random() * Math.max(32, playableH - 96);
+
+                for (let attempt = 0; attempt < 8; attempt++) {
+                    const candidateY = 48 + Math.random() * Math.max(32, playableH - 96);
+                    let overlapsObstacle = false;
+                    for (let obs of obstacles) {
+                        if (spawnX + 26 > obs.x && spawnX - 26 < obs.x + obs.width) {
+                            if (candidateY - 18 < obs.gapTop || candidateY + 18 > obs.gapTop + obs.gapHeight) {
+                                overlapsObstacle = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (!overlapsObstacle) {
+                        safeY = candidateY;
+                        break;
+                    }
+                }
+                return { x: spawnX, y: safeY };
+            }
+
+            function spawnFxBurst(x, y, color, count) {
+                if (!fxEnabled) return;
+                const total = Math.max(1, count || 8);
+                for (let i = 0; i < total; i++) {
+                    const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.4;
+                    const speed = 1.6 + Math.random() * 3.4;
+                    fxParticles.push({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        life: 0.75 + Math.random() * 0.25,
+                        size: 2.2 + Math.random() * 2.5,
+                        color: color || '#00e676'
+                    });
+                }
+            }
+
+            function buildBackgroundCandles() {
+                bgCandles = [];
+                const playableH = Math.max(180, height - bottomAxisHeight);
+                const count = Math.max(18, Math.ceil(width / 26) + 8);
+                let prevClose = playableH * 0.5;
+                for (let i = 0; i < count; i++) {
+                    const openY = prevClose;
+                    const delta = (Math.random() - 0.48) * (playableH * 0.16);
+                    const closeY = Math.max(28, Math.min(playableH - 28, openY + delta));
+                    const topY = Math.min(openY, closeY);
+                    const bodyH = Math.max(6, Math.abs(closeY - openY));
+                    const wickTop = Math.max(12, topY - (6 + Math.random() * 20));
+                    const wickBottom = Math.min(playableH - 12, topY + bodyH + (6 + Math.random() * 20));
+                    bgCandles.push({
+                        x: i * 26,
+                        y: topY,
+                        h: bodyH,
+                        wickTop,
+                        wickBottom,
+                        isGreen: closeY <= openY
+                    });
+                    prevClose = closeY;
+                }
+            }
 
             let shieldCharges = 0;
             let shieldGraceTimer = 0;
@@ -3174,76 +3580,36 @@
             let freezeTimer = 0;
             let dividendTimer = 0;
             let dividendTickAcc = 0;
-
-            let baseSpeedPerFrame = 3.2;
-            let gameSpeedPerFrame = 3.2;
-            let frameCount = 0;
-            let screenShake = 0;
-            let lastTime = performance.now();
             let lastGapCenter = null;
+            let screenShake = 0;
+            let frameCount = 0;
+            let lastTime = performance.now();
 
-            function getPetPerkInfo() {
-                const activePet = getActivePet();
-                if (!activePet || !activePet.perk || activePet.perk === 'none') {
-                    return { perk: 'none', val: 0, pet: activePet };
-                }
-                return { perk: activePet.perk, val: activePet.val || 0, pet: activePet };
-            }
+            const GRAVITY = 0.36;
+            const JUMP_VELOCITY = -6.8;
+            const MAX_FALL_SPEED = 9.5;
+            const MAX_TRAIL_POINTS = 95;
 
-            function findSafeCoinSpawnPosition() {
-                const playableH = Math.max(120, height - bottomAxisHeight);
-                const spawnX = width + 24;
-                let safeY = 48 + Math.random() * Math.max(32, playableH - 96);
+            let baseSpeedPerFrame = 3.35;
+            let gameSpeedPerFrame = 3.35;
 
-                for (let attempt = 0; attempt < 8; attempt++) {
-                    const candidateY = 48 + Math.random() * Math.max(32, playableH - 96);
-                    const insideBarrier = obstacles.some(obs => {
-                        const nearX = spawnX + 18 > obs.x && spawnX - 18 < obs.x + obs.width;
-                        const outsideGap = candidateY - 14 < obs.gapTop || candidateY + 14 > obs.gapTop + obs.gapHeight;
-                        return nearX && outsideGap;
-                    });
-                    if (!insideBarrier) {
-                        safeY = candidateY;
-                        break;
-                    }
-                }
-                return { x: spawnX, y: safeY };
-            }
+            const player = {
+                x: 150,
+                y: 220,
+                vy: 0,
+                radius: 18,
+                rotation: 0,
+                pulsePhase: 0
+            };
 
-            function spawnFxBurst(x, y, color, count) {
-                if (!fxEnabled) return;
-                for (let i = 0; i < count; i++) {
-                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-                    const speed = 1.6 + Math.random() * 3.4;
-                    fxParticles.push({
-                        x,
-                        y,
-                        vx: Math.cos(angle) * speed,
-                        vy: Math.sin(angle) * speed,
-                        life: 1,
-                        size: 2.5 + Math.random() * 3,
-                        color
-                    });
-                }
-            }
-
-            function buildBackgroundCandles() {
-                bgCandles = [];
-                const count = Math.ceil((width - rightAxisWidth) / 26) + 2;
-                for (let i = 0; i < count; i++) {
-                    const playableH = Math.max(120, height - bottomAxisHeight);
-                    const bodyH = 18 + Math.random() * 55;
-                    const bodyY = 20 + Math.random() * Math.max(20, playableH - bodyH - 40);
-                    bgCandles.push({
-                        x: i * 26,
-                        y: bodyY,
-                        h: bodyH,
-                        wickTop: bodyY - (8 + Math.random() * 18),
-                        wickBottom: bodyY + bodyH + (8 + Math.random() * 18),
-                        isGreen: Math.random() > 0.48
-                    });
-                }
-            }
+            let bgCandles = [];
+            let trailPoints = [];
+            const obstacles = [];
+            const insiderTokens = [];
+            const letterTokens = [];
+            const powerUps = [];
+            const rushCoins = [];
+            const fxParticles = [];
 
             function resizeCanvas() {
                 if (!chartContainer || !canvas) return;
@@ -3407,7 +3773,7 @@
                 greenRiseStreak = 0;
                 maxStreakInRun = 0;
                 tokensCollectedInRun = 0;
-                streakDisplay.textContent = '0x';
+                if (streakDisplay) streakDisplay.textContent = '0x';
 
                 collectedLetterCount = 0;
                 renderWordTrackerHUD();
@@ -3458,7 +3824,7 @@
                 player.vy = JUMP_VELOCITY;
                 greenRiseStreak++;
                 if (greenRiseStreak > maxStreakInRun) maxStreakInRun = greenRiseStreak;
-                streakDisplay.textContent = `${greenRiseStreak}x`;
+                if (streakDisplay) streakDisplay.textContent = `${greenRiseStreak}x`;
 
                 const activePet = getActivePet();
                 if (activePet && activePet.id !== 'pet_none') {
@@ -3500,10 +3866,49 @@
                 const bounceUp = player.y > playableH * 0.52;
                 player.vy = bounceUp ? -7.2 : 3.2;
                 player.y = Math.max(player.radius + 16, Math.min(playableH - player.radius - 16, player.y + (bounceUp ? -18 : 16)));
-                screenShake = 6;
+                if (shakeEnabled) screenShake = 6;
                 updateActiveBuffsHUD();
                 playSound('score');
                 showToast('Yastık altı devreye girdi! Bariyer kırıldı.');
+            }
+
+            function triggerGameOver(reason) {
+                if (gameState === 'GAMEOVER') return;
+                gameState = 'GAMEOVER';
+                gameOverLockUntil = performance.now() + GAME_OVER_LOCK_MS;
+                setGameOverControlsLocked(true);
+                if (shakeEnabled) screenShake = 11;
+                playSound('crash');
+
+                const currentRate = yToExchangeRate(player.y);
+                if (score > highScore) {
+                    highScore = score;
+                    localStorage.setItem(STORAGE_KEYS.highScore, String(highScore));
+                    highScoreDisplay.textContent = String(highScore);
+                }
+
+                recordUserScore(score, currentRate);
+                const earnedXp = score * 20 + tokensCollectedInRun * 15 + maxStreakInRun * 10;
+                grantPlayerXP(earnedXp, null);
+                saveAndRenderMissions({
+                    score,
+                    tokens: tokensCollectedInRun,
+                    maxStreak: maxStreakInRun
+                });
+
+                finalScoreVal.textContent = String(score);
+                finalHighScoreVal.textContent = String(highScore);
+                finalRateVal.textContent = `₺${currentRate.toFixed(2)}`;
+                crashReasonText.textContent = reason || 'Maaş eridi ve oyundan düştün!';
+                traderRankText.textContent = getTraderRankTitle(score);
+
+                gameOverScreen.classList.remove('hidden');
+
+                setTimeout(() => {
+                    if (gameState === 'GAMEOVER') {
+                        setGameOverControlsLocked(false);
+                    }
+                }, GAME_OVER_LOCK_MS);
             }
 
             function triggerGameOver(reason) {
@@ -3520,16 +3925,18 @@
                 }
 
                 recordUserScore(score, currentRate);
+                const earnedXp = score * 20 + tokensCollectedInRun * 15 + maxStreakInRun * 10;
+                grantPlayerXP(earnedXp, null);
                 saveAndRenderMissions({
                     score,
                     tokens: tokensCollectedInRun,
                     maxStreak: maxStreakInRun
                 });
 
-                crashReasonText.textContent = reason || 'Psikolojik sınıra çarpıldı.';
                 finalScoreVal.textContent = String(score);
                 finalHighScoreVal.textContent = String(highScore);
                 finalRateVal.textContent = `₺${currentRate.toFixed(2)}`;
+                crashReasonText.textContent = reason || 'Maaş eridi ve oyundan düştün!';
                 traderRankText.textContent = getTraderRankTitle(score);
 
                 gameOverScreen.classList.remove('hidden');
@@ -3539,10 +3946,10 @@
                 if (gameState !== 'PLAYING') return;
                 let buffHudDirty = false;
                 const { perk: petPerk, val: petVal, pet: activePet } = getPetPerkInfo();
-                const petDurationMult = (petPerk === 'whale_combo') ? (petVal || 1.5) : 1.0;
-
-                if (shieldGraceTimer > 0) { shieldGraceTimer = Math.max(0, shieldGraceTimer - stepScale); buffHudDirty = true; }
-                if (magnetTimer > 0) { magnetTimer = Math.max(0, magnetTimer - stepScale); buffHudDirty = true; }
+                const lvInfo = getPlayerLevelInfo();
+                const activeSkin = getActiveSkin();
+                const skinBuffMult = (activeSkin && activeSkin.perk === 'buff_ext') ? (activeSkin.perkVal || 1.25) : 1.0;
+                const petDurationMult = ((petPerk === 'whale_combo') ? (petVal || 1.5) : 1.0) * skinBuffMult;
                 if (slowMotionTimer > 0) { slowMotionTimer = Math.max(0, slowMotionTimer - stepScale); buffHudDirty = true; }
                 if (goldRushTimer > 0) {
                     goldRushTimer = Math.max(0, goldRushTimer - stepScale);
@@ -3593,7 +4000,7 @@
                     if (rocketTimer <= 0) {
                         rocketGraceTimer = 72;
                         player.vy = -2.4;
-                        screenShake = 7;
+                        if (shakeEnabled) screenShake = 7;
                         spawnFxBurst(player.x, player.y, '#fb923c', 18);
                         spawnObstacle(width + 160);
                         showToast('Gece operasyonu bitti! İniş koruması aktif.');
@@ -3672,7 +4079,7 @@
 
                 if (player.vy > 1.8 && greenRiseStreak > 0) {
                     greenRiseStreak = 0;
-                    streakDisplay.textContent = '0x';
+                    if (streakDisplay) streakDisplay.textContent = '0x';
                 }
 
                 if (activePet && activePet.id !== 'pet_none') {
@@ -3807,9 +4214,13 @@
 
                         let barrierCash = 450 * pts;
                         if (rallyTimer > 0) barrierCash += 900 * pts;
-                        if (petPerk === 'barrier_cash') barrierCash += petVal;
+                        if (petPerk === 'barrier_cash' || petPerk === 'cash_surge') barrierCash += petVal;
                         if (petPerk === 'whale_combo') barrierCash += 1200;
-                        portfolioTL += barrierCash;
+                        if (activeSkin && activeSkin.perk === 'barrier_bonus') barrierCash += (activeSkin.perkVal || 0);
+                        barrierCash += lvInfo.extraBarrierCash;
+                        const skinCashMult = (activeSkin && activeSkin.perk === 'cash_mult') ? (activeSkin.perkVal || 1.0) : 1.0;
+                        portfolioTL += Math.round(barrierCash * lvInfo.cashMult * skinCashMult);
+                        grantPlayerXP(12 * pts, null);
                         updatePortfolioUI();
                         playSound('score');
                     }
@@ -3906,9 +4317,11 @@
                             score += 2 * rewardMult;
                             scoreDisplay.textContent = String(score);
                             const starExtra = petPerk === 'star_bonus_tl' ? petVal : 0;
+                            const skinStarExtra = (activeSkin && activeSkin.perk === 'star_bonus') ? (activeSkin.perkVal || 0) : 0;
                             const rallyExtra = rallyTimer > 0 ? 1200 : 0;
-                            portfolioTL += ((goldRushTimer > 0 ? 3000 : 1500) + starExtra + rallyExtra) * rewardMult;
-                            spawnFxBurst(tok.x, tok.y, '#fbbf24', 8);
+                            const skinCashMult = (activeSkin && activeSkin.perk === 'cash_mult') ? (activeSkin.perkVal || 1.0) : 1.0;
+                            portfolioTL += Math.round((((goldRushTimer > 0 ? 3000 : 1500) + starExtra + skinStarExtra + rallyExtra) * rewardMult) * lvInfo.cashMult * skinCashMult);
+                            grantPlayerXP(15, null);
                             updatePortfolioUI();
                             playSound('score');
                         }
@@ -4094,7 +4507,7 @@
                 const playableH = Math.max(100, height - bottomAxisHeight);
                 const isMarketTicker = activeTrail.fxType === 'market_ticker' || !activeTrail.color;
                 const tier = activeTrail.tier || 1;
-                const baseWidth = activeTrail.width || (3.2 + tier * 0.45);
+                const baseWidth = (activeTrail.width || (3.2 + tier * 0.45)) + (fxEnabled ? 0.5 : 0);
 
                 for (let i = 1; i < trailPoints.length; i++) {
                     const p0 = trailPoints[i - 1];
@@ -4104,10 +4517,10 @@
                         ? (segRising ? pal.green : pal.red)
                         : (activeTrail.color || pal.green);
 
-                    const topAlpha = (currentTheme === 'dark' ? 0.34 : 0.25) + tier * 0.02;
+                    const topAlpha = (currentTheme === 'dark' ? 0.38 : 0.28) + tier * 0.02;
                     const grad = ctx.createLinearGradient(0, Math.min(p0.y, p1.y), 0, playableH);
-                    grad.addColorStop(0, hexToRgba(segColor, Math.min(0.46, topAlpha)));
-                    grad.addColorStop(0.65, hexToRgba(segColor, 0.11));
+                    grad.addColorStop(0, hexToRgba(segColor, Math.min(0.5, topAlpha)));
+                    grad.addColorStop(0.65, hexToRgba(segColor, 0.13));
                     grad.addColorStop(1, hexToRgba(segColor, 0.01));
 
                     ctx.save();
@@ -4141,6 +4554,15 @@
                     const strokeCol = isMarketTicker
                         ? (segRising ? pal.green : pal.red)
                         : (i % 2 === 0 && activeTrail.secondaryColor ? activeTrail.color : (activeTrail.color || pal.green));
+
+                    if (fxEnabled && tier >= 2) {
+                        ctx.beginPath();
+                        ctx.moveTo(p0.x, p0.y);
+                        ctx.lineTo(p1.x, p1.y);
+                        ctx.strokeStyle = hexToRgba(strokeCol, 0.24);
+                        ctx.lineWidth = baseWidth + 5.5;
+                        ctx.stroke();
+                    }
 
                     ctx.beginPath();
                     ctx.moveTo(p0.x, p0.y);
@@ -4194,6 +4616,28 @@
                             ctx.textAlign = 'center';
                             ctx.textBaseline = 'middle';
                             ctx.fillText((i % 2 === 0) ? '1' : '0', pt.x, pt.y);
+                        } else if (activeTrail.fxType === 'orbit_satellites' || activeTrail.fxType === 'constellation_web') {
+                            const ox = pt.x + Math.cos(frameCount * 0.1 + i) * (r * 1.4);
+                            const oy = pt.y + Math.sin(frameCount * 0.1 + i) * (r * 1.4);
+                            ctx.beginPath();
+                            ctx.arc(ox, oy, r * 0.75, 0, Math.PI * 2);
+                            ctx.fill();
+                            if (i + step < trailPoints.length) {
+                                const nxt = trailPoints[i + step];
+                                ctx.save();
+                                ctx.globalAlpha = 0.25;
+                                ctx.beginPath();
+                                ctx.moveTo(pt.x, pt.y);
+                                ctx.lineTo(nxt.x, nxt.y);
+                                ctx.stroke();
+                                ctx.restore();
+                            }
+                        } else if (activeTrail.fxType === 'rainbow_ribbon') {
+                            const hue = (i * 18 + frameCount * 4) % 360;
+                            ctx.fillStyle = `hsl(${hue}, 90%, 60%)`;
+                            ctx.beginPath();
+                            ctx.arc(pt.x, pt.y, r * 1.15, 0, Math.PI * 2);
+                            ctx.fill();
                         } else {
                             ctx.beginPath();
                             ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
@@ -4453,6 +4897,13 @@
                         ctx.lineWidth = 2;
                         ctx.stroke();
                     }
+                    const orbitAngle = frameCount * 0.06;
+                    const dotX = Math.cos(orbitAngle) * (r + 7);
+                    const dotY = Math.sin(orbitAngle) * (r + 7);
+                    ctx.beginPath();
+                    ctx.arc(dotX, dotY, 2.8, 0, Math.PI * 2);
+                    ctx.fillStyle = skin.ring || pal.green;
+                    ctx.fill();
                     ctx.restore();
                 }
 
@@ -4460,51 +4911,25 @@
 
                 const bodyGrad = ctx.createRadialGradient(-r * 0.3, -r * 0.3, 2, 0, 0, r);
                 bodyGrad.addColorStop(0, skin.coinStart || pal.coinGradStart);
-                bodyGrad.addColorStop(0.7, skin.coinEnd || pal.coinGradEnd);
-                bodyGrad.addColorStop(1, '#111827');
+                bodyGrad.addColorStop(1, skin.coinEnd || pal.coinGradEnd);
 
                 ctx.beginPath();
                 ctx.arc(0, 0, r, 0, Math.PI * 2);
                 ctx.fillStyle = bodyGrad;
                 ctx.fill();
-                ctx.lineWidth = 2.4;
+                ctx.lineWidth = 2.6;
                 ctx.strokeStyle = skin.ring || pal.green;
                 ctx.stroke();
 
-                ctx.beginPath();
-                ctx.arc(0, 0, r * 0.78, 0, Math.PI * 2);
-                ctx.strokeStyle = currentTheme === 'dark' ? 'rgba(255, 255, 255, 0.24)' : 'rgba(15, 23, 42, 0.16)';
-                ctx.lineWidth = 1.1;
-                ctx.stroke();
+                drawPlayerHat(r);
 
-                ctx.save();
-                ctx.beginPath();
-                ctx.ellipse(-r * 0.18, -r * 0.42, r * 0.46, r * 0.19, -0.22, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
-                ctx.fill();
-                ctx.restore();
-
-                const symColor = skin.symbol || pal.coinSymbol;
-                ctx.font = `800 ${Math.round(r * 1.02)}px "JetBrains Mono", monospace`;
+                ctx.font = `800 ${Math.max(14, Math.round(r * 0.95))}px "JetBrains Mono", monospace`;
+                ctx.fillStyle = skin.symbol || pal.coinSymbol;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
-                ctx.fillText('₺', 0.8, 2.2);
-                ctx.fillStyle = symColor;
-                ctx.fillText('₺', 0, 1.2);
+                ctx.fillText('₺', 0, 1);
 
-                drawPlayerHat(r);
                 ctx.restore();
-
-                for (let pt of fxParticles) {
-                    ctx.save();
-                    ctx.globalAlpha = Math.max(0, Math.min(1, pt.life));
-                    ctx.fillStyle = pt.color;
-                    ctx.beginPath();
-                    ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.restore();
-                }
             }
 
             function drawAxesAndLiveMarker() {
@@ -4512,34 +4937,7 @@
                 const chartW = Math.max(100, width - rightAxisWidth);
                 const playableH = Math.max(100, height - bottomAxisHeight);
 
-                ctx.fillStyle = pal.axisBg;
-                ctx.fillRect(0, playableH, width, bottomAxisHeight);
-                ctx.strokeStyle = pal.axisBorder;
-                ctx.lineWidth = 1;
-                ctx.beginPath();
-                ctx.moveTo(0, playableH + 0.5);
-                ctx.lineTo(width, playableH + 0.5);
-                ctx.stroke();
-
-                ctx.font = '600 10px "JetBrains Mono", monospace';
-                ctx.fillStyle = pal.axisText;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                const timeStep = 130;
-                const offsetX = (frameCount * gameSpeedPerFrame) % timeStep;
-                for (let tx = -offsetX + 56; tx < chartW - 12; tx += timeStep) {
-                    ctx.strokeStyle = pal.axisBorder;
-                    ctx.beginPath();
-                    ctx.moveTo(tx, playableH);
-                    ctx.lineTo(tx, playableH + 4);
-                    ctx.stroke();
-
-                    const mins = Math.floor((frameCount + tx) / 600) % 60;
-                    const secs = Math.floor((frameCount + tx) / 10) % 60;
-                    const label = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-                    ctx.fillText(label, tx, playableH + bottomAxisHeight * 0.5 + 2);
-                }
-
+                ctx.save();
                 ctx.fillStyle = pal.axisBg;
                 ctx.fillRect(chartW, 0, rightAxisWidth, playableH);
                 ctx.strokeStyle = pal.axisBorder;
@@ -4549,110 +4947,80 @@
                 ctx.lineTo(chartW + 0.5, playableH);
                 ctx.stroke();
 
-                const priceTicks = 5;
                 ctx.font = '600 10px "JetBrains Mono", monospace';
+                ctx.fillStyle = pal.axisText;
                 ctx.textAlign = 'left';
                 ctx.textBaseline = 'middle';
-                for (let i = 0; i <= priceTicks; i++) {
-                    const py = Math.round((playableH / priceTicks) * i);
-                    const labelY = Math.max(9, Math.min(playableH - 9, py));
-                    const rateVal = yToExchangeRate(py);
-
-                    ctx.strokeStyle = pal.axisBorder;
-                    ctx.beginPath();
-                    ctx.moveTo(chartW, py + 0.5);
-                    ctx.lineTo(chartW + 4, py + 0.5);
-                    ctx.stroke();
-
-                    ctx.fillStyle = pal.axisText;
-                    ctx.fillText(rateVal.toFixed(2), chartW + 8, labelY);
+                const rows = 6;
+                for (let r = 0; r <= rows; r++) {
+                    const gy = (playableH / rows) * r;
+                    const rateVal = yToExchangeRate(gy);
+                    const yLabel = Math.max(10, Math.min(playableH - 10, gy));
+                    ctx.fillText(`₺${rateVal.toFixed(2)}`, chartW + 6, yLabel);
                 }
 
-                const currentRate = yToExchangeRate(player.y);
-                const isRising = player.vy <= 0;
-                const markerColor = isRising ? pal.green : pal.red;
-                const clampedMarkerY = Math.max(11, Math.min(playableH - 11, player.y));
+                ctx.fillStyle = pal.axisBg;
+                ctx.fillRect(0, playableH, width, bottomAxisHeight);
+                ctx.beginPath();
+                ctx.moveTo(0, playableH + 0.5);
+                ctx.lineTo(width, playableH + 0.5);
+                ctx.stroke();
+
+                const elapsedSec = Math.max(0, Math.floor(frameCount / 60));
+                const mins = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+                const secs = String(elapsedSec % 60).padStart(2, '0');
+                ctx.fillStyle = pal.axisText;
+                ctx.textAlign = 'center';
+                ctx.fillText(`${mins}:${secs}`, chartW * 0.5, playableH + bottomAxisHeight * 0.5 + 1);
+
+                const liveY = Math.max(12, Math.min(playableH - 12, player.y));
+                const liveRate = yToExchangeRate(liveY);
+                const isUp = player.vy <= 0;
+                const badgeColor = isUp ? pal.green : pal.red;
 
                 ctx.save();
-                ctx.setLineDash([3, 4]);
-                ctx.strokeStyle = markerColor;
-                ctx.lineWidth = 1.1;
+                ctx.setLineDash([4, 4]);
+                ctx.strokeStyle = hexToRgba(badgeColor, 0.55);
+                ctx.lineWidth = 1.2;
                 ctx.beginPath();
-                ctx.moveTo(0, clampedMarkerY);
-                ctx.lineTo(chartW, clampedMarkerY);
+                ctx.moveTo(player.x, liveY);
+                ctx.lineTo(chartW, liveY);
                 ctx.stroke();
                 ctx.restore();
 
-                ctx.fillStyle = markerColor;
+                ctx.fillStyle = badgeColor;
                 ctx.beginPath();
-                ctx.roundRect(chartW + 3, clampedMarkerY - 9.5, rightAxisWidth - 6, 19, 4);
+                ctx.roundRect(chartW + 2, liveY - 10, rightAxisWidth - 4, 20, 4);
                 ctx.fill();
 
                 ctx.font = '800 10px "JetBrains Mono", monospace';
-                ctx.fillStyle = currentTheme === 'dark' ? '#071018' : '#ffffff';
+                ctx.fillStyle = '#04130a';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(currentRate.toFixed(2), chartW + rightAxisWidth * 0.5 + 1, clampedMarkerY + 0.5);
-            }
+                ctx.fillText(`₺${liveRate.toFixed(2)}`, chartW + rightAxisWidth * 0.5, liveY + 0.5);
 
-            function renderFrame() {
-                try {
-                    ctx.save();
-                    ctx.scale(dpr * zoomScale, dpr * zoomScale);
-                    if (screenShake > 0.2) {
-                        const sx = (Math.random() - 0.5) * screenShake;
-                        const sy = (Math.random() - 0.5) * screenShake;
-                        ctx.translate(sx, sy);
-                        screenShake *= 0.84;
-                    } else {
-                        screenShake = 0;
-                    }
-
-                    drawGridAndCandles();
-                    drawExchangeTrail();
-                    drawObstaclesAndItems();
-                    drawEquippedPet();
-                    drawPlayer();
-                    drawAxesAndLiveMarker();
-                    ctx.restore();
-                } catch (e) {}
-            }
-
-            function gameLoop(now) {
-                const rawDt = now - lastTime;
-                lastTime = now;
-                const dt = Math.min(rawDt, 50);
-                const stepScale = dt / 16.6667;
-
-                if (gameState === 'PLAYING') {
-                    updatePhysics(stepScale);
-                } else if (gameState === 'START') {
-                    const playableH = Math.max(160, height - bottomAxisHeight);
-                    player.y = playableH * 0.48 + Math.sin(now * 0.003) * 14;
-                    player.rotation = Math.cos(now * 0.003) * 0.08;
-                    player.pulsePhase += 0.08 * stepScale;
-                    petFollower.x = player.x - (isMobileViewport ? 32 : 40);
-                    petFollower.y = player.y - 10 + Math.sin(now * 0.004) * 6;
-                    trailPoints.push({ x: player.x, y: player.y, isRising: Math.cos(now * 0.003) <= 0 });
-                    for (let i = 0; i < trailPoints.length - 1; i++) {
-                        trailPoints[i].x -= 1.8 * stepScale;
-                    }
-                    while (trailPoints.length > 65 || (trailPoints.length > 2 && trailPoints[0].x < -20)) {
-                        trailPoints.shift();
+                if (fxEnabled && fxParticles.length > 0) {
+                    for (let pt of fxParticles) {
+                        ctx.save();
+                        ctx.globalAlpha = Math.max(0, Math.min(1, pt.life));
+                        ctx.fillStyle = pt.color;
+                        ctx.beginPath();
+                        ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
                     }
                 }
 
-                renderFrame();
-                requestAnimationFrame(gameLoop);
+                ctx.restore();
             }
 
             function anyModalOpen() {
-                return !leaderboardModal.classList.contains('hidden') || !marketModal.classList.contains('hidden');
+                return !leaderboardModal.classList.contains('hidden') || !marketModal.classList.contains('hidden') || !settingsModal.classList.contains('hidden');
             }
 
             function openModal(modalEl) {
-                if (!modalEl || !disclaimerAccepted) return;
-                if (gameState === 'PLAYING') {
+                if (!modalEl) return;
+                if (gameState === 'PLAYING' && pausedByModalPrevState === null) {
                     pausedByModalPrevState = 'PLAYING';
                     gameState = 'PAUSED';
                 }
@@ -4669,6 +5037,46 @@
                 }
             }
 
+            function gameLoop(now) {
+                try {
+                    const dtMs = Math.min(50, Math.max(0, (now || performance.now()) - lastTime));
+                    lastTime = now || performance.now();
+                    const stepScale = dtMs / 16.6667;
+                    if (gameState === 'PLAYING') {
+                        updatePhysics(stepScale);
+                    }
+                    renderFrame();
+                } catch (e) {}
+                requestAnimationFrame(gameLoop);
+            }
+
+            function renderFrame() {
+                try {
+                    ctx.save();
+                    ctx.setTransform(1, 0, 0, 1, 0, 0);
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.scale(dpr * zoomScale, dpr * zoomScale);
+                    if (shakeEnabled && screenShake > 0.2) {
+                        const sx = (Math.random() - 0.5) * screenShake;
+                        const sy = (Math.random() - 0.5) * screenShake;
+                        ctx.translate(sx, sy);
+                        screenShake *= 0.84;
+                    } else {
+                        screenShake = 0;
+                    }
+
+                    drawGridAndCandles();
+                    drawExchangeTrail();
+                    drawObstaclesAndItems();
+                    drawEquippedPet();
+                    drawPlayer();
+                    drawAxesAndLiveMarker();
+                    ctx.restore();
+                } catch (e) {
+                    try { ctx.setTransform(1, 0, 0, 1, 0, 0); } catch (err) {}
+                }
+            }
+
             leaderboardOpenBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 renderLeaderboards();
@@ -4681,6 +5089,7 @@
             });
             viewFullLeaderboardLink.addEventListener('click', (e) => {
                 e.stopPropagation();
+                if (isGameOverLocked()) return;
                 renderLeaderboards();
                 openModal(leaderboardModal);
             });
@@ -4706,6 +5115,7 @@
             });
             gameOverMarketBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
+                if (isGameOverLocked()) return;
                 openMarketModal();
             });
             closeMarketBtn.addEventListener('click', (e) => {
@@ -4719,13 +5129,14 @@
             });
             restartBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
+                if (isGameOverLocked()) return;
                 startGame();
             });
 
             window.addEventListener('keydown', (e) => {
                 if (!disclaimerAccepted) return;
                 if (e.code === 'Space' || e.code === 'ArrowUp') {
-                    if (anyModalOpen()) return;
+                    if (anyModalOpen() || isGameOverLocked()) return;
                     if (gameState === 'PLAYING') {
                         e.preventDefault();
                         jump();
@@ -4737,6 +5148,7 @@
                     if (!isCaseSpinning) {
                         closeModal(leaderboardModal);
                         closeModal(marketModal);
+                        closeModal(settingsModal);
                     }
                 }
             });
@@ -4845,6 +5257,10 @@
 
             resizeCanvas();
             updateFxUI();
+            updateSoundUI();
+            updateShakeUI();
+            updateWordHudUI();
+            updateLevelUI();
             updatePortfolioUI();
             renderWordTrackerHUD();
             renderCaseReelPreview(null);
